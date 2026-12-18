@@ -1,0 +1,8 @@
+.env
+.env.*
+build/
+dist/
+__pycache__/
+*.pyc
+i18n/_en/
+i18n/_pending.json

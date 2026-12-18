@@ -1,0 +1,207 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>الحركة <span class="en">Animation &amp; Juice</span></h2>
+    <p>كل ما هنا يُجرَّب باللمس. الفعل واحد، والفرق كلّه في الإحساس.</p>
+  </div>
+
+  <div class="panel" id="lab-ease" data-p="الحركة: عناصر الواجهة تدخل بمنحنى Ease-out، والنوافذ والأزرار المهمّة بتجاوُز خفيف Overshoot، والجوائز الساقطة بارتداد Bounce، ولا تُستخدم الحركة الخطّية Linear إلا في أشرطة التحميل.">
+    <h3>منحنيات الحركة <span class="en">Easing</span></h3>
+    <p>المسافة واحدة والمدّة واحدة. المنحنى وحده يغيّر الإحساس.</p>
+    <div class="chips" id="easeChips">
+      <button class="chip" type="button" data-v="lin">ثابت <small>Linear</small></button>
+      <button class="chip" type="button" data-v="in">تسارُع <small>Ease-in</small></button>
+      <button class="chip on" type="button" data-v="out">تباطُؤ <small>Ease-out</small></button>
+      <button class="chip" type="button" data-v="io">تسارُع ثم تباطُؤ <small>Ease-in-out</small></button>
+      <button class="chip" type="button" data-v="back">تجاوُز <small>Overshoot</small></button>
+      <button class="chip" type="button" data-v="bounce">ارتداد <small>Bounce</small></button>
+      <button class="chip" type="button" data-v="elastic">مرونة <small>Elastic</small></button>
+    </div>
+    <div class="ease-stage">
+      <svg id="easeGraph" viewBox="0 0 120 120" role="img" aria-label="رسم بياني لمنحنى الحركة المختار"><path class="axis" d="M14 100H112M14 100V8"/><path id="easeCurve" d=""/><circle id="easeDot" r="4.5" cx="14" cy="100"/></svg>
+      <div class="ease-run"><div class="track"><i class="ball" id="easeBall"></i></div><div class="ease-box" id="easeBox">نافذة</div></div>
+    </div>
+    <p class="note" id="easeNote"></p>
+    <button class="btn" type="button" id="easeGo">أعِد التشغيل</button>
+  </div>
+
+  <div class="panel" id="p-btn" data-p="لكل زر ردّ فعل Button Feedback: ينضغط ويصغر عند اللمس، ثم يرتدّ بـSquash and Stretch عند الإفلات، ومعه جزيئات صغيرة وصوت خفيف.">
+    <h3>ردّ فعل الزر <span class="en">Button Feedback</span></h3>
+    <p>الزرّان يزيدان العدّاد بالمقدار نفسه. اضغط كلًّا منهما عدّة مرّات.</p>
+    <div class="duo">
+      <div><div class="pad" id="deadPad"><span class="count">العملات: <span id="deadCount">0</span></span><button class="gbtn" type="button" id="deadBtn">اجمع</button></div><small>زر جامد بلا أيّ ردّ فعل</small></div>
+      <div><div class="pad" id="livePad"><span class="count">العملات: <span id="liveCount">0</span></span><button class="gbtn live" type="button" id="liveBtn">اجمع</button></div><small>زر حيّ: ينضغط ويرتدّ ويُطلق شررًا</small></div>
+    </div>
+  </div>
+
+  <div class="panel" data-p="أضِف Juice لكل ضربة: Screen Shake خفيف نحو 0.2 ثانية، وHit Flash أبيض على العدو، وParticles من نقطة الضربة، وارتداد Knockback، ورقم الضرر Floating Text يصعد ويختفي، وشريط الصحة ينقص بحركة ناعمة.">
+    <h3>الضربة <span class="en">Hit Feedback</span></h3>
+    <p>اضغط العدو في الجهتين. ثم أطفئ المؤثّرات واحدًا واحدًا لترى ما يضيفه كلٌّ منها.</p>
+    <div class="duo">
+      <div><button class="arena" type="button" id="plainArena" aria-label="اضرب العدو بلا مؤثّرات"><span class="hp"><i></i></span>
+        <svg class="foe" viewBox="0 0 66 66" aria-hidden="true"><rect x="5" y="9" width="56" height="52" rx="15" fill="#E5544B" stroke="#7A1F1A" stroke-width="4"/><circle cx="24" cy="31" r="6" fill="#FFFFFF"/><circle cx="43" cy="31" r="6" fill="#FFFFFF"/><circle cx="25" cy="32" r="2.6" fill="#17233B"/><circle cx="42" cy="32" r="2.6" fill="#17233B"/><path d="M16 21l12 4M50 21l-12 4" stroke="#7A1F1A" stroke-width="4" stroke-linecap="round"/><path d="M22 47l5-4 6 4 6-4 5 4" fill="none" stroke="#7A1F1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button><small>بلا مؤثّرات</small></div>
+      <div><button class="arena juicy" type="button" id="juicyArena" aria-label="اضرب العدو بالمؤثّرات المختارة"><span class="hp"><i></i></span>
+        <svg class="foe" viewBox="0 0 66 66" aria-hidden="true"><rect x="5" y="9" width="56" height="52" rx="15" fill="#E5544B" stroke="#7A1F1A" stroke-width="4"/><circle cx="24" cy="31" r="6" fill="#FFFFFF"/><circle cx="43" cy="31" r="6" fill="#FFFFFF"/><circle cx="25" cy="32" r="2.6" fill="#17233B"/><circle cx="42" cy="32" r="2.6" fill="#17233B"/><path d="M16 21l12 4M50 21l-12 4" stroke="#7A1F1A" stroke-width="4" stroke-linecap="round"/><path d="M22 47l5-4 6 4 6-4 5 4" fill="none" stroke="#7A1F1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button><small>بالمؤثّرات المختارة</small></div>
+    </div>
+    <div class="chips">
+      <label class="opt"><input type="checkbox" id="fx-shake" checked><span>اهتزاز الشاشة <small>Screen Shake</small></span></label>
+      <label class="opt"><input type="checkbox" id="fx-flash" checked><span>وميض الضربة <small>Hit Flash</small></span></label>
+      <label class="opt"><input type="checkbox" id="fx-part" checked><span>جزيئات <small>Particles</small></span></label>
+      <label class="opt"><input type="checkbox" id="fx-knock" checked><span>ارتداد <small>Knockback</small></span></label>
+      <label class="opt"><input type="checkbox" id="fx-text" checked><span>رقم الضرر <small>Floating Text</small></span></label>
+      <label class="opt"><input type="checkbox" id="fx-stop"><span>توقّف الضربة <small>Hit Stop</small></span></label>
+    </div>
+  </div>
+
+  <h3 class="sub">مبادئ التحريك</h3>
+  <div class="panel" data-p="التحريك بمبدأ Squash and Stretch: العنصر ينضغط عند الاصطدام ويتمدّد عند السرعة، فيبدو له وزن ومرونة.">
+    <h3>انضغاط وتمدّد <span class="en">Squash &amp; Stretch</span></h3>
+    <div class="duo">
+      <div><div class="loop"><i class="orb rigid"></i></div><small>كرة جامدة كأنها حجر</small></div>
+      <div><div class="loop"><i class="orb soft"></i></div><small>تنضغط عند الأرض وتتمدّد في الهواء</small></div>
+    </div>
+  </div>
+  <div class="panel" data-p="التحريك بمبدأ Anticipation: قبل كل قفزة أو ضربة حركة تمهيدية قصيرة في الاتجاه المعاكس، ليتوقّعها اللاعب ويشعر بقوّتها.">
+    <h3>التمهيد <span class="en">Anticipation</span></h3>
+    <div class="duo">
+      <div><div class="loop"><i class="jbox direct"></i></div><small>قفزة مفاجئة بلا تمهيد</small></div>
+      <div><div class="loop"><i class="jbox antic"></i></div><small>ينخفض أولًا ثم يقفز ثم يهبط بثقل</small></div>
+    </div>
+  </div>
+
+  <h3 class="sub">حركات الشخصية</h3>
+  <div class="panel" data-p="حركات الشخصية Animation States المطلوبة: Idle (سكون)، Run (جري)، Jump (قفز)، Attack (هجوم)، Hit (إصابة)، Death (سقوط)؛ كلّها حلقات Loop ما عدا الهجوم والإصابة والسقوط.">
+    <h3>حالات الحركة <span class="en">Animation States</span></h3>
+    <p>لكل ما تفعله الشخصية حركة لها اسم. اختر حالة، أو حرِّك الروبوت بنفسك وراقب الحالة تتبدّل.¦Everything a character does is a named animation. Pick a state, or move the robot yourself and watch the state switch.</p>
+    <div class="scene3d s3-play" data-scene="anim"><div class="s3-fallback">
+    <div class="pad" style="min-height:176px"><svg id="rig" class="rig st-idle" viewBox="0 0 120 120" role="img" aria-label="روبوت يؤدّي الحركة المختارة">
+      <ellipse cx="60" cy="110" rx="26" ry="4" fill="rgba(0,0,0,.35)"/>
+      <g class="root">
+        <g class="leg ll"><rect x="46" y="90" width="10" height="16" rx="3" fill="#1B8F86"/><g class="bones"><line x1="51" y1="92" x2="51" y2="104"/><circle cx="51" cy="92" r="2.2"/><circle cx="51" cy="104" r="2.2"/></g></g>
+        <g class="leg lr"><rect x="64" y="90" width="10" height="16" rx="3" fill="#1B8F86"/><g class="bones"><line x1="69" y1="92" x2="69" y2="104"/><circle cx="69" cy="92" r="2.2"/><circle cx="69" cy="104" r="2.2"/></g></g>
+        <g class="up">
+          <g class="arm al"><rect x="27" y="66" width="10" height="23" rx="5" fill="#1B8F86"/><g class="bones"><line x1="32" y1="69" x2="32" y2="86"/><circle cx="32" cy="69" r="2.2"/><circle cx="32" cy="86" r="2.2"/></g></g>
+          <g class="arm ar"><rect x="83" y="66" width="10" height="23" rx="5" fill="#1B8F86"/><g class="bones"><line x1="88" y1="69" x2="88" y2="86"/><circle cx="88" cy="69" r="2.2"/><circle cx="88" cy="86" r="2.2"/></g></g>
+          <rect x="40" y="63" width="40" height="32" rx="7" fill="#2EC4B6"/><circle cx="60" cy="79" r="6" fill="#FFC83D"/>
+          <line x1="60" y1="24" x2="60" y2="13" stroke="#17324D" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="10" r="5" fill="#FFC83D"/>
+          <rect x="33" y="22" width="54" height="38" rx="9" fill="#2EC4B6"/>
+          <circle cx="48" cy="39" r="7" fill="#FFFFFF"/><circle cx="72" cy="39" r="7" fill="#FFFFFF"/><circle cx="49" cy="40" r="3" fill="#17324D"/><circle cx="73" cy="40" r="3" fill="#17324D"/><rect x="51" y="50" width="18" height="4" rx="2" fill="#17324D"/>
+          <g class="bones"><line x1="60" y1="92" x2="60" y2="62"/><line x1="60" y1="62" x2="60" y2="38"/><line x1="32" y1="69" x2="88" y2="69"/><circle cx="60" cy="92" r="2.6"/><circle cx="60" cy="62" r="2.6"/><circle cx="60" cy="38" r="2.6"/></g>
+        </g>
+      </g>
+    </svg></div>
+    </div><span class="s3-hint s3-touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>حرِّك الروبوت بالعصا¦Move the robot with the stick</span><span class="s3-hint s3-desk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01M8 14.5h8"/></svg>حرِّك الروبوت بالأسهم¦Move the robot with the arrow keys</span><div class="s3-pad"><div class="s3-stick" aria-hidden="true"><i></i></div><div class="s3-acts"><button class="s3-btn" type="button" data-v="attack">هجوم¦Attack</button><button class="s3-btn" type="button" data-v="jump">قفز¦Jump</button></div></div></div>
+    <p class="s3-keys">لوحة المفاتيح: الأسهم للحركة، والمسافة للقفز، وحرف X للهجوم.¦Keyboard: arrow keys to move, Space to jump, X to attack.</p>
+    <div class="chips" id="stChips">
+      <button class="chip on" type="button" data-v="idle">سكون <small>Idle</small></button>
+      <button class="chip" type="button" data-v="run">جري <small>Run</small></button>
+      <button class="chip" type="button" data-v="jump">قفز <small>Jump</small></button>
+      <button class="chip" type="button" data-v="attack">هجوم <small>Attack</small></button>
+      <button class="chip" type="button" data-v="hit">إصابة <small>Hit</small></button>
+      <button class="chip" type="button" data-v="death">سقوط <small>Death</small></button>
+    </div>
+    <div class="row"><label class="opt"><input type="checkbox" id="rigBones"><span>أظهِر الهيكل العظمي <small>Rig</small></span></label></div>
+    <ul class="terms">
+      <li data-p="تحريك الشخصية بالهيكل العظمي Skeletal Animation (مثل Spine): أجزاء منفصلة تتحرّك على عظام، بدلًا من رسم كل إطار."><b>تحريك بالهيكل العظمي</b> <span class="en">Skeletal Animation</span><span class="d">الشخصية أجزاء منفصلة تتحرّك على عظام. رسم واحد يكفي لكل الحركات.</span></li>
+      <li><b>حلقة متكرّرة</b> <span class="en">Loop</span><span class="d">حركة آخرها يتّصل بأوّلها فتتكرّر بلا قفزة ظاهرة، كالسكون والجري.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" data-p="حركة الشخصية ورقة إطارات Sprite Sheet: إطارات متساوية المقاس في صفّ واحد على خلفية شفافة، بمعدّل 12 إطارًا في الثانية.">
+    <h3>ورقة الإطارات <span class="en">Sprite Sheet</span></h3>
+    <p>الطريقة الأخرى للتحريك: صور متتابعة تُعرض بسرعة. غيِّر السرعة وراقب.</p>
+    <svg class="strip" viewBox="0 0 240 44" role="img" aria-label="ستّة إطارات متتابعة لقفزة الروبوت"><g id="stripG">
+      <g fill="none" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 3"><rect x=".5" y=".5" width="39" height="43"/><rect x="40.5" y=".5" width="39" height="43"/><rect x="80.5" y=".5" width="39" height="43"/><rect x="120.5" y=".5" width="39" height="43"/><rect x="160.5" y=".5" width="39" height="43"/><rect x="200.5" y=".5" width="39" height="43"/></g>
+      <use href="#robot" x="4" y="12" width="32" height="32"/><use href="#robot" x="44" y="7" width="32" height="32"/><use href="#robot" x="84" y="2" width="32" height="32"/>
+      <use href="#robot" x="124" y="2" width="32" height="32"/><use href="#robot" x="164" y="7" width="32" height="32"/><use href="#robot" x="204" y="12" width="32" height="32"/>
+    </g></svg>
+    <div class="player"><svg viewBox="0 0 40 44" role="img" aria-label="الإطارات معروضة كحركة"><g class="reel" id="reel"><use href="#stripG"/></g></svg></div>
+    <label class="rng"><span>الإطارات في الثانية</span><input type="range" id="fpsN" min="2" max="30" value="12"><output id="fpsOut">12</output></label>
+    <ul class="terms">
+      <li><b>إطار</b> <span class="en">Frame</span><span class="d">صورة واحدة من صور الحركة.</span></li>
+      <li><b>معدّل الإطارات</b> <span class="en">FPS</span><span class="d">عدد الصور في الثانية. 12 للرسوم اليدوية، و24 إلى 30 للحركة الناعمة.</span></li>
+    </ul>
+  </div>
+
+  <h3 class="sub">المؤثّرات</h3>
+  <div class="panel" data-p="مؤثّرات الجزيئات Particles المطلوبة: Sparkle عند جمع العملات، Dust عند القفز والهبوط، Confetti عند الفوز، Smoke وFire للانفجارات.">
+    <h3>أنواع الجزيئات <span class="en">Particles</span></h3>
+    <p>اختر نوعًا، ثم اضغط في أيّ مكان من اللوحة.</p>
+    <div class="chips" id="ptChips">
+      <button class="chip on" type="button" data-v="sparkle">بريق <small>Sparkle</small></button>
+      <button class="chip" type="button" data-v="dust">غبار <small>Dust</small></button>
+      <button class="chip" type="button" data-v="smoke">دخان <small>Smoke</small></button>
+      <button class="chip" type="button" data-v="fire">نار <small>Fire</small></button>
+      <button class="chip" type="button" data-v="confetti">قصاصات <small>Confetti</small></button>
+      <button class="chip" type="button" data-v="coins">عملات <small>Coin Burst</small></button>
+    </div>
+    <div class="pad" id="ptPad"><canvas id="ptCv"></canvas><span class="hint">اضغط هنا</span></div>
+    <p class="note" id="ptNote"></p>
+  </div>
+
+  <div class="panel" data-p="انتقالات الواجهة Transitions: النوافذ تظهر بتكبير Pop سريع (0.3 ثانية)، والشاشات تنزلق Slide، وعناصر القوائم تدخل بالتتابع Stagger واحدًا بعد الآخر.">
+    <h3>انتقالات الواجهة <span class="en">Transitions</span></h3>
+    <p>الطريقة التي تدخل بها النافذة إلى الشاشة. اضغط لإعادة العرض.</p>
+    <div class="chips" id="trChips">
+      <button class="chip" type="button" data-v="fade">ظهور تدريجي <small>Fade</small></button>
+      <button class="chip" type="button" data-v="slide">انزلاق <small>Slide</small></button>
+      <button class="chip on" type="button" data-v="pop">تكبير <small>Pop</small></button>
+      <button class="chip" type="button" data-v="stagger">تتابُع <small>Stagger</small></button>
+      <button class="chip" type="button" data-v="wipe">مسح <small>Wipe</small></button>
+      <button class="chip" type="button" data-v="iris">قزحية <small>Iris</small></button>
+    </div>
+    <div class="pad tr-pop" id="trPad" style="min-height:190px"><div class="mini"><b>المهامّ اليومية</b><span class="mrow">اجمع 50 عملة</span><span class="mrow">اهزم 3 أعداء</span><span class="mrow">أكمل مستوى واحدًا</span></div></div>
+  </div>
+
+  <div class="panel" data-p="عند المكافأة: العملات تطير من موضعها إلى العدّاد Fly-to-counter، والرقم يتصاعد تدريجيًّا Count-up مع نبضة صغيرة للعدّاد.">
+    <h3>طيران العملات <span class="en">Fly-to-counter</span></h3>
+    <p>المكافأة لا تُضاف بصمت؛ اللاعب يراها تذهب إلى رصيده.</p>
+    <div class="pad" id="flyPad"><span class="cpill" id="flyPill"><i class="coin"></i><b id="flyNum">120</b></span><button class="gbtn live" type="button" id="flyBtn">استلم</button></div>
+    <ul class="terms">
+      <li><b>عدّ تصاعدي</b> <span class="en">Count-up</span><span class="d">الرقم يرتفع تدريجيًّا إلى قيمته الجديدة بدل أن يتبدّل فجأة.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">أدوات التحريك</h3>
+  <div class="panel" data-p="التحريك بالإطارات المفتاحية Keyframes: يُحدَّد الوضع الأول والأخير فقط، والبرنامج يولّد الإطارات البينية Tween بمنحنى Ease-in-out.">
+    <h3>الإطارات المفتاحية <span class="en">Keyframes</span></h3>
+    <p>المعيّنات الثلاثة أوضاع محدّدة يدويًّا. ما بينها يحسبه البرنامج.</p>
+    <svg class="scene onboard" data-a="kf" viewBox="0 0 320 116" role="img" aria-label="كرة تتحرّك بين ثلاثة إطارات مفتاحية"></svg>
+    <label class="rng"><span>الزمن</span><input type="range" id="kfN" min="0" max="100" value="0"><output id="kfOut">إطار مفتاحي</output></label>
+    <div class="row"><label class="opt"><input type="checkbox" id="kfOnion"><span>أظهِر الإطارات البينية <small>Onion Skin</small></span></label></div>
+    <ul class="terms">
+      <li><b>إطار مفتاحي</b> <span class="en">Keyframe</span><span class="d">وضع يحدّده المحرِّك بنفسه في لحظة معيّنة.</span></li>
+      <li><b>إطارات بينية</b> <span class="en">Tween</span><span class="d">ما يولّده البرنامج بين كل مفتاحين.</span></li>
+      <li><b>الخطّ الزمني</b> <span class="en">Timeline</span><span class="d">الشريط الذي تُرتَّب عليه المفاتيح بحسب وقتها.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="مدّة الحركة Duration: 0.2 إلى 0.4 ثانية لعناصر الواجهة، و0.1 ثانية لردّ فعل الأزرار، ولا تتجاوز أيّ حركة تعطّل اللاعب نصف ثانية.">
+    <h3>مدّة الحركة <span class="en">Duration</span></h3>
+    <p>الحركة نفسها بمُدَد مختلفة. اختر مدّة ثم اعرض النافذة.</p>
+    <div class="pad" style="min-height:150px"><div class="mini dur" id="durMini"><b>مكافأة!</b><span class="mrow">+50 عملة</span></div></div>
+    <label class="rng"><span>المدّة</span><input type="range" id="durN" min="0.05" max="1.2" step="0.05" value="0.3"><output id="durOut">0.30s</output></label>
+    <p class="note" id="durNote"></p>
+    <button class="btn" type="button" id="durGo">اعرض النافذة</button>
+  </div>
+  <div class="panel" data-p="أنواع التكرار: حركات السكون والجري Loop متّصلة، والنبض والتأرجح Ping-pong، وحركات الضربة والفوز Once تُعرض مرّة واحدة.">
+    <h3>أنواع التكرار <span class="en">Loop Types</span></h3>
+    <div class="ltb go" id="ltBox">
+      <div class="lane"><span class="lbl">مرّة واحدة <span class="en">Once</span></span><div class="lt once"><i></i></div></div>
+      <div class="lane"><span class="lbl">حلقة <span class="en">Loop</span></span><div class="lt rep"><i></i></div></div>
+      <div class="lane"><span class="lbl">ذهاب وإياب <span class="en">Ping-pong</span></span><div class="lt pp"><i></i></div></div>
+    </div>
+    <button class="btn ghost" type="button" id="ltGo">أعِد التشغيل</button>
+  </div>
+  <div class="panel" data-p="التحريك بمبدأ Follow-through: الأجزاء الخفيفة كالهوائي والذيل والشعر تتأخّر عن الجسم ثم تلحق به وتتأرجح قليلًا.">
+    <h3>المتابعة المتأخّرة <span class="en">Follow-through</span></h3>
+    <div class="duo">
+      <div><div class="loop ft"><svg viewBox="0 0 120 80" aria-hidden="true"><g class="ft-head"><g class="ft-ant"><line x1="60" y1="30" x2="60" y2="11" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="9" r="5.5" fill="#FFC83D"/></g><rect x="36" y="30" width="48" height="36" rx="9" fill="#2EC4B6"/><circle cx="50" cy="46" r="6" fill="#FFFFFF"/><circle cx="70" cy="46" r="6" fill="#FFFFFF"/><circle cx="51" cy="47" r="2.6" fill="#17324D"/><circle cx="71" cy="47" r="2.6" fill="#17324D"/></g></svg></div><small>الهوائي جامد كأنه جزء من الرأس</small></div>
+      <div><div class="loop ft lag"><svg viewBox="0 0 120 80" aria-hidden="true"><g class="ft-head"><g class="ft-ant"><line x1="60" y1="30" x2="60" y2="11" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="9" r="5.5" fill="#FFC83D"/></g><rect x="36" y="30" width="48" height="36" rx="9" fill="#2EC4B6"/><circle cx="50" cy="46" r="6" fill="#FFFFFF"/><circle cx="70" cy="46" r="6" fill="#FFFFFF"/><circle cx="51" cy="47" r="2.6" fill="#17324D"/><circle cx="71" cy="47" r="2.6" fill="#17324D"/></g></svg></div><small>الهوائي يتأخّر ثم يلحق بالرأس</small></div>
+    </div>
+  </div>
+  <div class="panel" data-p="أثر الحركة Trail: خلف كل عنصر سريع نسخ باهتة متتابعة أو خطّ يتلاشى، ليُرى اتجاهه وسرعته.">
+    <h3>أثر الحركة <span class="en">Trail</span></h3>
+    <div class="duo">
+      <div><div class="loop trl"><i class="orb2"></i></div><small>بلا أثر</small></div>
+      <div><div class="loop trl on"><i class="orb2 t4"></i><i class="orb2 t3"></i><i class="orb2 t2"></i><i class="orb2 t1"></i><i class="orb2"></i></div><small>مع أثر يتلاشى خلفها</small></div>
+    </div>
+  </div>

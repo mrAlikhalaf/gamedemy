@@ -1,0 +1,26 @@
+<div class="ch-head plain"><h2>ساهِم في المرجع¦Contribute <span class="en">Open Source</span></h2><p>هذا المرجع مفتوح المصدر. كل مصطلح فيه يمكن تصحيحه، وكل مصطلح ناقص يمكن إضافته.¦This reference is open source. Any term in it can be corrected, and any missing term can be added.</p></div>
+<div class="panel prose">
+  <h3>أسهل طريقة: اقترِح مصطلحًا¦The easiest way: suggest a term</h3>
+  <p>افتح «Issue» جديدة في المستودع واكتب: اسم المصطلح بالإنجليزية، واسمه بالعربية، وشرحًا في سطر واحد، والفصل المناسب له.¦Open a new issue in the repository with: the term in English, its Arabic name, a one-line explanation, and the chapter it belongs to.</p>
+  <p><a class="btn" href="{{repo}}">المستودع على GitHub¦The repository on GitHub</a></p>
+  <h3>أضِف المصطلح بنفسك¦Add the term yourself</h3>
+  <p>كل فصل له ملف في المجلّد¦Each chapter has a file in <code>content/terms/</code> أضِف إليه عنصرًا بهذا الشكل، ثم افتح «Pull Request»:¦— add an entry like this one to it, then open a pull request:</p>
+<pre>{
+  "en": "Coyote Time",
+  "ar": "مهلة القفز",
+  "desc": {
+    "ar": "لحظات قصيرة يُسمح فيها بالقفز بعد مغادرة الحافّة.",
+    "en": "A short grace period to jump after leaving a ledge."
+  },
+  "svg": "&lt;rect x='10' y='70' width='70' height='10' fill='#5DBB63'/&gt;"
+}¦</pre>
+  <p><code>svg</code> حقل اختياري: رسم بسيط داخل لوحة مقاسها 160×100. إن تركتَه فارغًا ظهر الحرف الأول من المصطلح مؤقّتًا.¦is optional: a simple drawing inside a 160×100 board. Leave it out and the first letter of the term is shown for now.</p>
+  <h3>قواعد قصيرة¦A few short rules</h3>
+  <ol>
+    <li>الشرح سطر واحد يفهمه من لا يكتب كودًا.¦The explanation is one line that a non-programmer can follow.</li>
+    <li>الرسم أصلي، وليس مأخوذًا من لعبة منشورة ولا يحمل شعارًا تجاريًّا.¦The drawing is original: not taken from a published game, and without brand logos.</li>
+    <li>العربية بالفصحى، والمصطلح الإنجليزي كما يُكتب في المجال.¦Arabic text is in Modern Standard Arabic; the English term is spelled as the industry spells it.</li>
+  </ol>
+  <h3>الترخيص¦License</h3>
+  <p>الكود مرخّص برخصة MIT، والنصوص والرسوم برخصة CC BY 4.0: استخدمها وعدّلها بحرّية مع ذكر المصدر.¦The code is under the MIT license; the text and drawings are under CC BY 4.0: use and adapt them freely with attribution.</p>
+</div>

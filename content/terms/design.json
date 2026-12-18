@@ -1,0 +1,37 @@
+[
+  {
+    "en": "Coyote Time",
+    "ar": "مهلة القفز",
+    "desc": {
+      "ar": "لحظات قصيرة يُسمح فيها بالقفز بعد مغادرة حافّة المنصّة، فتبدو اللعبة منصفة.",
+      "en": "A short grace period in which a jump is still allowed after leaving a platform's edge, so the game feels fair."
+    },
+    "prompt": {
+      "ar": "أضِف Coyote Time مقداره 0.1 ثانية: يُسمح بالقفز بعد مغادرة الحافّة بلحظات.",
+      "en": "Add 0.1 seconds of Coyote Time: a jump is still allowed just after leaving the edge."
+    },
+    "svg": "<rect width='160' height='100' fill='#BFE3F5'/><rect x='0' y='62' width='78' height='38' fill='#6B4F3A'/><rect x='0' y='58' width='78' height='7' fill='#5DBB63'/><use href='#robot' x='74' y='18' width='42' height='42'/><path d='M82 60h34' stroke='#FFC83D' stroke-width='3' stroke-dasharray='5 4' fill='none'/><path d='M112 52q14-22 26-6' stroke='#17324D' stroke-width='2.5' fill='none' stroke-linecap='round'/>"
+  },
+  {
+    "en": "Input Buffer",
+    "ar": "حفظ اللمسة",
+    "desc": {
+      "ar": "اللعبة تتذكّر الضغطة التي جاءت قبل أوانها بلحظة وتنفّذها عند أوّل فرصة.",
+      "en": "The game remembers a press that came a moment too early and carries it out at the first chance."
+    },
+    "prompt": {
+      "ar": "أضِف Input Buffer مقداره 0.1 ثانية للقفز: الضغطة قبل الهبوط بلحظة تُنفَّذ عند ملامسة الأرض.",
+      "en": "Add a 0.1-second Input Buffer for jumping: a press just before landing is carried out on touching the ground."
+    },
+    "svg": "<rect width='160' height='100' fill='#20264A'/><rect x='14' y='44' width='132' height='6' rx='3' fill='#6D78B8'/><circle cx='58' cy='47' r='9' fill='#FFC83D'/><rect x='84' y='30' width='6' height='34' rx='3' fill='#2FBF6B'/><path d='M62 34q14-16 24-2' stroke='#FFFFFF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-dasharray='4 4'/><text x='58' y='78' font-size='10' fill='#8D97D1' text-anchor='middle' direction='ltr'>tap</text><text x='87' y='78' font-size='10' fill='#2FBF6B' text-anchor='middle' direction='ltr'>land</text>"
+  },
+  {
+    "en": "Invincibility Frames",
+    "ar": "لحظات الحصانة",
+    "desc": {
+      "ar": "مدّة قصيرة بعد الإصابة لا يتلقّى فيها اللاعب ضررًا آخر، وتومض فيها الشخصية.",
+      "en": "A short period after being hit in which the player takes no further damage, while the character blinks."
+    },
+    "svg": "<rect width='160' height='100' fill='#BFE3F5'/><rect x='0' y='78' width='160' height='22' fill='#6B4F3A'/><use href='#robot' x='20' y='28' width='50' height='50' opacity='.35'/><use href='#robot' x='56' y='28' width='50' height='50'/><use href='#robot' x='92' y='28' width='50' height='50' opacity='.35'/><circle cx='81' cy='52' r='30' fill='none' stroke='#FFC83D' stroke-width='3' stroke-dasharray='6 5'/>"
+  }
+]

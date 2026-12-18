@@ -1,0 +1,120 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>الشخصيات <span class="en">Characters</span></h2>
+    <p>ما يجعل الشخصية واضحة ومميَّزة، وما تطلبه من ملفات لكي تُحرَّك.</p>
+  </div>
+
+  <div class="panel" id="p-prop" data-p="نِسَب الشخصية Proportions: الطول الكلّي يساوي 3 رؤوس (نمط Chibi)، لتظهر الملامح بوضوح على شاشة الهاتف.">
+    <h3>نِسَب الشخصية <span class="en">Proportions</span></h3>
+    <p>يُقاس طول الشخصية بعدد الرؤوس. حرِّك المنزلق وراقب كيف يتغيّر طابعها.</p>
+    <svg class="scene onboard" id="propFig" viewBox="0 0 200 150" role="img" aria-label="شخصية تتغيّر نِسَبها بحسب عدد الرؤوس"></svg>
+    <label class="rng"><span>عدد الرؤوس</span><input type="range" id="propN" min="2" max="8" step="1" value="3"><output id="propOut">3</output></label>
+    <ul class="terms">
+      <li><b>تشيبي</b> <span class="en">Chibi</span><span class="d">رأسان إلى ثلاثة. لطيف، وملامحه واضحة على الشاشات الصغيرة.</span></li>
+      <li><b>مُبسَّط</b> <span class="en">Stylized</span><span class="d">أربعة إلى خمسة رؤوس. توازن بين وضوح الوجه وحرّية الحركة.</span></li>
+      <li><b>واقعي</b> <span class="en">Realistic</span><span class="d">سبعة إلى ثمانية رؤوس، كجسم الإنسان الحقيقي.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" data-p="لغة الأشكال Shape Language: الشخصيات الودودة مبنيّة على الدوائر، والقوية الثابتة على المربّعات، والخطِرة على المثلّثات والزوايا الحادّة.">
+    <h3>لغة الأشكال <span class="en">Shape Language</span></h3>
+    <p>الشكل الأساسي يخبر اللاعب بطبع الشخصية قبل أن تتحرّك.</p>
+    <svg class="scene onboard" viewBox="0 0 300 104" role="img" aria-label="ثلاث شخصيات مبنيّة على دائرة ومربّع ومثلّث">
+      <ellipse cx="38" cy="90" rx="10" ry="4.5" fill="#D99A00"/><ellipse cx="62" cy="90" rx="10" ry="4.5" fill="#D99A00"/>
+      <circle cx="50" cy="52" r="36" fill="#FFC83D"/><circle cx="39" cy="45" r="4.8" fill="#17324D"/><circle cx="61" cy="45" r="4.8" fill="#17324D"/>
+      <path d="M37 60q13 11 26 0" fill="none" stroke="#17324D" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="124" y="84" width="18" height="9" rx="2" fill="#2F56C9"/><rect x="158" y="84" width="18" height="9" rx="2" fill="#2F56C9"/>
+      <rect x="116" y="16" width="68" height="70" rx="7" fill="#4D7CFE"/>
+      <circle cx="138" cy="44" r="6" fill="#FFFFFF"/><circle cx="162" cy="44" r="6" fill="#FFFFFF"/><circle cx="138" cy="45" r="2.6" fill="#17324D"/><circle cx="162" cy="45" r="2.6" fill="#17324D"/>
+      <path d="M138 66h24" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+      <polygon points="250,8 292,90 208,90" fill="#E5544B"/>
+      <polygon points="234,52 247,59 234,62" fill="#FFFFFF"/><polygon points="266,52 253,59 266,62" fill="#FFFFFF"/>
+      <path d="M234 76l5.5-6 5.5 6 5-6 5 6 5.5-6 5.5 6" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <div class="cols c3" dir="ltr"><span><b>دائرة</b>ودود ولطيف</span><span><b>مربّع</b>قويّ وثابت</span><span><b>مثلّث</b>خطِر وسريع</span></div>
+  </div>
+
+  <div class="panel" data-p="اختبار الظلّ Silhouette Test: يجب أن تُعرف الشخصية من ظلّها الأسود وحده؛ أطراف واضحة منفصلة عن الجسم، وعنصر مميّز واحد على الأقل.">
+    <h3>اختبار الظلّ <span class="en">Silhouette Test</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene onboard" viewBox="0 0 120 110" role="img" aria-label="ظلّ كتلة واحدة غير مفهومة"><circle cx="60" cy="34" r="21" fill="#0B0F1A"/><rect x="37" y="44" width="46" height="58" rx="21" fill="#0B0F1A"/></svg>
+        <figcaption><span class="tag bad">قبل</span> كتلة واحدة لا يُعرف ما هي</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene onboard v-black" viewBox="0 0 120 110" role="img" aria-label="ظلّ روبوت واضح الأطراف"><use href="#robot" x="5" y="0" width="110" height="110"/></svg>
+        <figcaption><span class="tag good">بعد</span> تُعرف الشخصية من ظلّها وحده</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" data-p="ورقة الشخصية Character Sheet: الشخصية نفسها من ثلاث زوايا (أمامي، جانبي، خلفي) بالمقاس نفسه وعلى خطّ أرض واحد، بخلفية شفافة.">
+    <h3>ورقة الشخصية <span class="en">Character Sheet</span></h3>
+    <p>تُسمّى أيضًا Turnaround. بها يبقى شكل الشخصية ثابتًا في كل ما يُرسم لاحقًا.</p>
+    <svg class="scene onboard" viewBox="0 0 330 124" role="img" aria-label="الروبوت من الأمام والجانب والخلف">
+      <path d="M0 13H330M0 106H330" stroke="#8792AE" stroke-width="1" stroke-dasharray="4 4"/>
+      <use href="#robot" x="-5" y="0" width="120" height="120"/>
+      <ellipse cx="165" cy="110" rx="20" ry="4" fill="rgba(10,20,40,.16)"/>
+      <line x1="165" y1="24" x2="165" y2="13" stroke="#17324D" stroke-width="4" stroke-linecap="round"/><circle cx="165" cy="10" r="5" fill="#FFC83D"/>
+      <rect x="160" y="92" width="10" height="14" rx="3" fill="#1B8F86"/><rect x="151" y="63" width="28" height="32" rx="7" fill="#2EC4B6"/>
+      <rect x="160" y="66" width="10" height="23" rx="5" fill="#1B8F86"/><rect x="143" y="22" width="44" height="38" rx="9" fill="#2EC4B6"/>
+      <circle cx="176" cy="39" r="7" fill="#FFFFFF"/><circle cx="179" cy="40" r="3" fill="#17324D"/><rect x="172" y="50" width="13" height="4" rx="2" fill="#17324D"/>
+      <g transform="translate(215,0)">
+        <ellipse cx="60" cy="110" rx="28" ry="4" fill="rgba(10,20,40,.16)"/>
+        <line x1="60" y1="24" x2="60" y2="13" stroke="#17324D" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="10" r="5" fill="#FFC83D"/>
+        <rect x="27" y="66" width="10" height="23" rx="5" fill="#1B8F86"/><rect x="83" y="66" width="10" height="23" rx="5" fill="#1B8F86"/>
+        <rect x="46" y="92" width="10" height="14" rx="3" fill="#1B8F86"/><rect x="64" y="92" width="10" height="14" rx="3" fill="#1B8F86"/>
+        <rect x="40" y="63" width="40" height="32" rx="7" fill="#2EC4B6"/><rect x="52" y="71" width="16" height="13" rx="2.5" fill="#1B8F86"/>
+        <rect x="33" y="22" width="54" height="38" rx="9" fill="#2EC4B6"/><path d="M48 35h24M48 43h24" stroke="#1B8F86" stroke-width="3.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="cols c3" dir="ltr"><span><b>أمامي</b>Front</span><span><b>جانبي</b>Side</span><span><b>خلفي</b>Back</span></div>
+  </div>
+
+  <div class="panel" data-p="ورقة التعابير Expression Sheet: وجه الشخصية نفسه بأربعة تعابير على الأقل: محايد، سعيد، غاضب، مندهش.">
+    <h3>ورقة التعابير <span class="en">Expression Sheet</span></h3>
+    <svg class="scene onboard" viewBox="0 0 288 68" role="img" aria-label="وجه الروبوت بأربعة تعابير">
+      <g stroke="#17324D" stroke-width="3" stroke-linecap="round"><path d="M36 18v-8M106 18v-8M176 18v-8M246 18v-8"/></g>
+      <g fill="#FFC83D"><circle cx="36" cy="7" r="4"/><circle cx="106" cy="7" r="4"/><circle cx="176" cy="7" r="4"/><circle cx="246" cy="7" r="4"/></g>
+      <g fill="#2EC4B6"><rect x="9" y="18" width="54" height="40" rx="9"/><rect x="79" y="18" width="54" height="40" rx="9"/><rect x="149" y="18" width="54" height="40" rx="9"/><rect x="219" y="18" width="54" height="40" rx="9"/></g>
+      <circle cx="25" cy="35" r="6" fill="#FFFFFF"/><circle cx="47" cy="35" r="6" fill="#FFFFFF"/><circle cx="26" cy="36" r="2.6" fill="#17324D"/><circle cx="48" cy="36" r="2.6" fill="#17324D"/><rect x="27" y="45" width="18" height="4" rx="2" fill="#17324D"/>
+      <path d="M88 38q7-9 14 0M110 38q7-9 14 0" fill="none" stroke="#17324D" stroke-width="3.2" stroke-linecap="round"/><path d="M95 44h22q-11 12-22 0z" fill="#17324D"/>
+      <circle cx="165" cy="38" r="6" fill="#FFFFFF"/><circle cx="187" cy="38" r="6" fill="#FFFFFF"/><circle cx="166" cy="39" r="2.6" fill="#17324D"/><circle cx="186" cy="39" r="2.6" fill="#17324D"/>
+      <path d="M157 27l14 5M195 27l-14 5" stroke="#17324D" stroke-width="3.4" stroke-linecap="round"/><path d="M166 51l5-4 5 4 5-4 5 4" fill="none" stroke="#17324D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="235" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="257" cy="34" r="7.5" fill="#FFFFFF"/><circle cx="235" cy="34" r="2" fill="#17324D"/><circle cx="257" cy="34" r="2" fill="#17324D"/><ellipse cx="246" cy="49" rx="4" ry="4.6" fill="#17324D"/>
+    </svg>
+    <div class="cols c4" dir="ltr"><span><b>محايد</b>Neutral</span><span><b>سعيد</b>Happy</span><span><b>غاضب</b>Angry</span><span><b>مندهش</b>Surprised</span></div>
+  </div>
+  <div class="panel" data-p="أدوار الشخصيات Roles: بطل Hero متوسّط الحجم بألوان فاتحة، وأتباع Minions أصغر منه بلون واحد، وزعيم Boss بثلاثة أضعاف حجمه وبلون داكن، وشخصيات جانبية NPC بألوان هادئة.">
+    <h3>أدوار الشخصيات <span class="en">Roles</span></h3>
+    <p>الحجم واللون يخبران اللاعب مَن الصديق ومَن العدو ومَن الأخطر.</p>
+    <svg class="scene onboard" data-a="roles" viewBox="0 0 330 112" role="img" aria-label="خمس شخصيات بأحجام مختلفة بحسب دورها"></svg>
+    <div class="cols c5" dir="ltr"><span><b>مرافق</b>Companion</span><span><b>البطل</b>Hero</span><span><b>تابع</b>Minion</span><span><b>جانبية</b>NPC</span><span><b>زعيم</b>Boss</span></div>
+  </div>
+  <div class="panel" data-p="أزياء Skins للشخصية: الشكل الأساسي نفسه بألوان وإكسسوارات مختلفة، دون تغيير الحجم أو نقطة الارتكاز.">
+    <h3>الأزياء <span class="en">Skins</span></h3>
+    <p>تغيير الشكل فقط دون القدرات. من أكثر ما يُباع في الألعاب.</p>
+    <svg class="scene onboard" data-a="skins" viewBox="0 0 330 92" role="img" aria-label="الروبوت نفسه بأربعة أزياء"></svg>
+    <div class="cols c4" dir="ltr"><span><b>الأصلي</b>Default</span><span><b>ملكي</b>Royal</span><span><b>رياضي</b>Sport</span><span><b>نينجا</b>Ninja</span></div>
+  </div>
+  <div class="panel" data-p="تبديل الألوان Palette Swap: العدو نفسه بثلاثة ألوان تدلّ على قوّته: أخضر للضعيف، برتقالي للمتوسّط، بنفسجي للقوي.">
+    <h3>تبديل الألوان <span class="en">Palette Swap</span></h3>
+    <p>رسم واحد يتحوّل إلى ثلاثة أعداء بتغيير لونه. يوفّر كثيرًا من الرسم.</p>
+    <svg class="scene onboard" data-a="swap" viewBox="0 0 330 84" role="img" aria-label="العدو نفسه بثلاثة ألوان"></svg>
+    <div class="cols c3" dir="ltr"><span><b>ضعيف</b>المستوى 1</span><span><b>متوسّط</b>المستوى 2</span><span><b>قويّ</b>المستوى 3</span></div>
+  </div>
+  <div class="panel" data-p="مراحل تطوّر الشخصية Evolution: ثلاث مراحل يكبر فيها الحجم وتزيد التفاصيل والتوهّج، مع بقاء الملامح الأساسية.">
+    <h3>مراحل التطوّر <span class="en">Evolution</span></h3>
+    <p>شكل الشخصية يتغيّر مع ترقيتها، فيرى اللاعب تقدّمه بعينه.</p>
+    <svg class="scene onboard" data-a="evo" viewBox="0 0 330 112" role="img" aria-label="الروبوت في ثلاث مراحل تطوّر"></svg>
+  </div>
+  <div class="panel" data-p="سلِّم الشخصية بوضعية T-pose محايدة للتحريك، ومعها رسم واحد بوضعية حركة Action Pose للعرض والإعلانات.">
+    <h3>الوضعيات <span class="en">Poses</span></h3>
+    <svg class="scene onboard" data-a="poses" viewBox="0 0 244 120" role="img" aria-label="الروبوت بوضعية محايدة وبوضعية حركة"></svg>
+    <div class="cols c2" dir="ltr"><span><b>وضعية T</b>T-pose: للتحريك بالهيكل العظمي</span><span><b>وضعية حركة</b>Action Pose: للعرض والأيقونات</span></div>
+  </div>
+  <h3 class="sub">مَن في اللعبة؟¦Who is in the game?</h3>
+  <div class="grid" data-g="chr2"></div>
+  <h3 class="sub">بناء الشخصية¦Building a character</h3>
+  <div class="grid" data-g="chr3"></div>
+  <h3 class="sub">الشخصية داخل اللعبة¦The character in play</h3>
+  <div class="grid" data-g="chr4"></div>

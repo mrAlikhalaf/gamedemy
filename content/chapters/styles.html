@@ -1,0 +1,165 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>أنماط الرسم <span class="en">Art Style</span></h2>
+    <p>الروبوت نفسه مرسومًا بتسعة وعشرين نمطًا. اختر نمطًا واحدًا للعبة كلّها والتزم به.</p>
+  </div>
+
+  <h3 class="sub">مسطّحة ونظيفة</h3>
+  <div class="grid">
+    <article class="card" id="t-flat" data-p="نمط الرسم Flat: ألوان مسطّحة صريحة، بلا حدود خارجية ولا تدرّجات، وأشكال هندسية بسيطة.">
+      <div class="board"><svg viewBox="0 0 120 120" role="img" aria-label="روبوت بالنمط المسطّح"><use href="#robot"/></svg></div>
+      <div class="meta"><h4>مسطّح <span class="en">Flat</span></h4><p>ألوان صريحة بلا حدود ولا تدرّجات. نظيف وسهل التوحيد في اللعبة كلّها.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Minimalist: أشكال أساسية قليلة جدًّا، ولونان أو ثلاثة فقط، ومساحات فارغة واسعة.">
+      <div class="board sun"><svg class="v-minimal" viewBox="0 0 120 120" role="img" aria-label="روبوت بالنمط التبسيطي"><use href="#robot"/></svg></div>
+      <div class="meta"><h4>تبسيطي <span class="en">Minimalist</span></h4><p>أقلّ عدد ممكن من الأشكال والألوان. لونان أو ثلاثة تكفي.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Line Art: خطوط بسُمك موحّد بلا تعبئة لونية، وزوايا مدوّرة.">
+      <div class="board"><svg class="v-line" viewBox="0 0 120 120" role="img" aria-label="روبوت بالنمط الخطّي"><use href="#robot"/></svg></div>
+      <div class="meta"><h4>خطّي <span class="en">Line Art</span></h4><p>خطوط فقط بسُمك واحد، بلا تعبئة لونية. خفيف وأنيق.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Silhouette: الشخصيات والعناصر ظلال سوداء أمام خلفية متدرّجة مضيئة، مع عيون أو تفاصيل قليلة مضيئة.">
+      <div class="board dusk"><svg class="v-sil" viewBox="0 0 120 120" role="img" aria-label="روبوت بالنمط الظلّي"><use href="#robot"/></svg></div>
+      <div class="meta"><h4>ظِلّي <span class="en">Silhouette</span></h4><p>أشكال سوداء أمام خلفية مضيئة. أجواء غامضة بتكلفة رسم قليلة.</p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">كرتونية</h3>
+  <div class="grid">
+    <article class="card" id="t-outline" data-p="نمط الرسم Cartoon بحدود خارجية: حدّ داكن سميك حول كل شكل، وألوان صريحة، وملامح كبيرة واضحة.">
+      <div class="board"><svg class="v-outline" viewBox="0 0 120 120" role="img" aria-label="روبوت كرتوني بحدود داكنة"><use href="#robot"/></svg></div>
+      <div class="meta"><h4>كرتوني بحدود <span class="en">Cartoon Outline</span></h4><p>حدّ داكن سميك حول كل شكل. شديد الوضوح على الشاشات الصغيرة.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Cel Shading: لون أساسي ودرجة ظلّ واحدة بحافّة حادّة بلا تدرّج، مع حدّ خارجي داكن.">
+      <div class="board"><svg class="v-cel" viewBox="0 0 120 120" role="img" aria-label="روبوت بتظليل كرتوني">
+        <use href="#robot"/>
+        <path clip-path="url(#cHead)" fill-rule="evenodd" d="M30 18h60v46h-60z M25 13h55v39h-55z" fill="#0B3B5C" opacity=".34"/>
+        <path clip-path="url(#cBody)" fill-rule="evenodd" d="M38 60h46v38h-46z M34 56h40v31h-40z" fill="#0B3B5C" opacity=".34"/>
+        <rect x="39" y="27" width="14" height="4" rx="2" fill="#FFFFFF" opacity=".75"/><rect x="45" y="67" width="9" height="3" rx="1.5" fill="#FFFFFF" opacity=".75"/>
+      </svg></div>
+      <div class="meta"><h4>تظليل كرتوني <span class="en">Cel Shading</span></h4><p>ظلّ من درجة واحدة بحافّة حادّة، كأفلام الرسوم المتحرّكة.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Comic: حدود سوداء سميكة، وظلال بنقاط Halftone، وألوان أساسية قوية.">
+      <div class="board pop flush"><svg class="v-comic" viewBox="0 0 120 120" role="img" aria-label="روبوت بنمط القصص المصوّرة">
+        <rect width="120" height="120" fill="url(#dotsW)"/>
+        <use href="#robot"/>
+        <path clip-path="url(#cHead)" fill-rule="evenodd" d="M30 18h60v46h-60z M24 12h54v38h-54z" fill="url(#dots)"/>
+        <path clip-path="url(#cBody)" fill-rule="evenodd" d="M38 60h46v38h-46z M32 53h40v32h-40z" fill="url(#dots)"/>
+      </svg></div>
+      <div class="meta"><h4>قصص مصوّرة <span class="en">Comic</span></h4><p>حدود سوداء قوية وظلال منقّطة، كصفحات القصص المصوّرة.</p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">يدوية</h3>
+  <div class="grid">
+    <article class="card" data-p="نمط الرسم Hand-drawn: خطوط مرسومة باليد غير مستقيمة تمامًا، وتهشير خفيف للظلال، وألوان هادئة.">
+      <div class="board paper"><svg class="v-sketch" viewBox="0 0 120 120" role="img" aria-label="روبوت مرسوم باليد">
+        <g filter="url(#wobble)"><use href="#robot"/>
+          <path d="M45 88l7-7M51 91l9-9M59 92l8-8M67 91l7-7M38 55l6-6M44 57l7-7" fill="none" stroke="#2A2A33" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></g>
+      </svg></div>
+      <div class="meta"><h4>مرسوم باليد <span class="en">Hand-drawn</span></h4><p>خطوط مهتزّة قليلًا وتهشير بالقلم. دافئ ويناسب ألعاب الحكايات.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Watercolor: ألوان مائية شفافة بحوافّ ناعمة غير منتظمة على ملمس ورق، بلا حدود خارجية.">
+      <div class="board paper"><svg class="v-water" viewBox="0 0 120 120" role="img" aria-label="روبوت بالألوان المائية"><use href="#robot" filter="url(#water)"/></svg></div>
+      <div class="meta"><h4>ألوان مائية <span class="en">Watercolor</span></h4><p>ألوان شفافة تتفاوت كثافتها، وحوافّ ناعمة غير منتظمة.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Paper Cutout: كل جزء قصاصة ورق مسطّحة لها ظلّ خفيف تحتها، فوق خلفية بملمس الورق المقوّى.">
+      <div class="board kraft"><svg class="cut" viewBox="0 0 120 120" role="img" aria-label="روبوت من قصاصات الورق">
+        <rect x="59" y="13" width="3" height="12" fill="#2B3A4A"/><circle cx="60" cy="10" r="5" fill="#F6B93B"/>
+        <rect x="27" y="66" width="10" height="23" rx="5" fill="#2A8F86"/><rect x="83" y="66" width="10" height="23" rx="5" fill="#2A8F86"/>
+        <rect x="46" y="92" width="10" height="14" rx="3" fill="#2A8F86"/><rect x="64" y="92" width="10" height="14" rx="3" fill="#2A8F86"/>
+        <rect x="40" y="63" width="40" height="32" rx="7" fill="#3DBDB0"/><circle cx="60" cy="79" r="6" fill="#F6B93B"/>
+        <rect x="33" y="22" width="54" height="38" rx="9" fill="#3DBDB0"/>
+        <circle cx="48" cy="39" r="7" fill="#FFF8E7"/><circle cx="72" cy="39" r="7" fill="#FFF8E7"/>
+        <circle cx="49" cy="40" r="3" fill="#2B3A4A"/><circle cx="73" cy="40" r="3" fill="#2B3A4A"/><rect x="51" y="50" width="18" height="4" rx="2" fill="#2B3A4A"/>
+      </svg></div>
+      <div class="meta"><h4>قصاصات ورق <span class="en">Paper Cutout</span></h4><p>طبقات ورقية فوق بعضها، ولكل طبقة ظلّ خفيف يُظهر سُمكها.</p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">رجعية</h3>
+  <div class="grid">
+    <article class="card" data-p="نمط الرسم Pixel Art: مربّعات بكسل ظاهرة، وعدد ألوان قليل، وبلا تنعيم للحوافّ.">
+      <div class="board"><svg data-px="color" viewBox="0 0 120 120" shape-rendering="crispEdges" role="img" aria-label="روبوت بنمط البكسل"></svg></div>
+      <div class="meta"><h4>بكسل <span class="en">Pixel Art</span></h4><p>مربّعات صغيرة ظاهرة وألوان معدودة. روح ألعاب الماضي.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم 1-bit Pixel Art: بكسل بلونين فقط، لون للخلفية ولون للرسم، بلا درجات وسطى.">
+      <div class="board lcd"><svg data-px="mono" viewBox="0 0 120 120" shape-rendering="crispEdges" role="img" aria-label="روبوت بكسل بلونين فقط"></svg></div>
+      <div class="meta"><h4>لونان فقط <span class="en">1-bit</span></h4><p>بكسل بلونين لا غير. أبسط نمط رجعي وأسرعه إنتاجًا.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Neon: خطوط متوهّجة بألوان فسفورية على خلفية داكنة جدًّا، بلا تعبئة لونية.">
+      <div class="board night"><svg class="v-neon" viewBox="0 0 120 120" role="img" aria-label="روبوت بنمط النيون"><use href="#robot" filter="url(#glow)"/></svg></div>
+      <div class="meta"><h4>نيون <span class="en">Neon</span></h4><p>خطوط متوهّجة على خلفية داكنة. أجواء مستقبلية وألعاب إيقاع.</p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">ثلاثية الأبعاد</h3>
+  <div class="grid">
+    <article class="card" data-p="نمط الرسم Glossy Casual: تدرّجات ناعمة، ولمعة في الأعلى، وظلّ خفيف في الأسفل، وحوافّ مدوّرة.">
+      <div class="board"><svg viewBox="0 0 120 120" role="img" aria-label="روبوت بالنمط اللامع">
+        <ellipse cx="60" cy="110" rx="30" ry="5" fill="rgba(10,20,40,.35)" filter="url(#soft)"/>
+        <line x1="60" y1="24" x2="60" y2="13" stroke="#0E776E" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="10" r="5.5" fill="url(#gAcc)" stroke="#C98500" stroke-width="1"/>
+        <g stroke="#0C6860" stroke-width="1.2">
+          <rect x="27" y="66" width="10" height="23" rx="5" fill="url(#gDark)"/><rect x="83" y="66" width="10" height="23" rx="5" fill="url(#gDark)"/>
+          <rect x="46" y="92" width="10" height="14" rx="3" fill="url(#gDark)"/><rect x="64" y="92" width="10" height="14" rx="3" fill="url(#gDark)"/>
+          <rect x="40" y="63" width="40" height="32" rx="9" fill="url(#gBody)"/><rect x="33" y="22" width="54" height="38" rx="12" fill="url(#gBody)"/>
+        </g>
+        <ellipse cx="51" cy="29" rx="15" ry="4.5" fill="#FFFFFF" opacity=".5"/><ellipse cx="52" cy="68.5" rx="9" ry="2.6" fill="#FFFFFF" opacity=".45"/>
+        <circle cx="60" cy="79" r="6.5" fill="url(#gAcc)" stroke="#C98500" stroke-width="1"/>
+        <circle cx="48" cy="40" r="7.5" fill="#FFFFFF"/><circle cx="72" cy="40" r="7.5" fill="#FFFFFF"/>
+        <circle cx="49" cy="41" r="3.6" fill="#17324D"/><circle cx="73" cy="41" r="3.6" fill="#17324D"/>
+        <circle cx="47.6" cy="39.4" r="1.3" fill="#FFFFFF"/><circle cx="71.6" cy="39.4" r="1.3" fill="#FFFFFF"/>
+        <rect x="51" y="51" width="18" height="4" rx="2" fill="#0E5D56"/>
+      </svg></div>
+      <div class="meta"><h4>لامع <span class="en">Glossy Casual</span></h4><p>تدرّج ناعم ولمعة وظلّ. الشكل الشائع في ألعاب الهاتف الخفيفة.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Clay: مجسّمات منتفخة ناعمة بسطح غير لامع كالصلصال، وألوان هادئة، وإضاءة ناعمة.">
+      <div class="board sand"><svg class="v-clay" viewBox="0 0 120 120" role="img" aria-label="روبوت بنمط الصلصال"><use href="#robot" filter="url(#clay)"/></svg></div>
+      <div class="meta"><h4>صلصال <span class="en">Clay</span></h4><p>أشكال منتفخة ناعمة بسطح غير لامع، كأنها مجسّمات صلصال.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Low-poly: مجسّمات بأسطح مضلّعة قليلة، وكل سطح بدرجة لون واحدة، وبلا خامات تفصيلية.">
+      <div class="board"><svg viewBox="0 0 120 120" id="lowpolySvg" role="img" aria-label="روبوت قليل المضلّعات">
+        <polygon points="36,110 60,106 84,110 60,114" fill="rgba(10,20,40,.16)"/>
+        <polygon points="58,24 62,24 60,12" fill="#17324D"/><polygon points="60,5 60,15 55,10" fill="#FFD86B"/><polygon points="60,5 65,10 60,15" fill="#E9A92B"/>
+        <polygon points="27,68 36,66 37,88" fill="#1E9E93"/><polygon points="27,68 37,88 29,90" fill="#146F66"/>
+        <polygon points="84,66 93,68 91,90" fill="#1E9E93"/><polygon points="84,66 91,90 83,88" fill="#146F66"/>
+        <polygon points="46,94 56,94 55,106 45,106" fill="#146F66"/><polygon points="64,94 74,94 75,106 65,106" fill="#105950"/>
+        <polygon points="42,64 78,64 60,80" fill="#52DACD"/><polygon points="78,64 83,94 60,80" fill="#22A99C"/>
+        <polygon points="83,94 37,94 60,80" fill="#178378"/><polygon points="37,94 42,64 60,80" fill="#2EC4B6"/>
+        <polygon points="60,72 60,88 53,80" fill="#FFD86B"/><polygon points="60,72 67,80 60,88" fill="#E9A92B"/>
+        <polygon points="36,24 84,24 60,41" fill="#6FE6DA"/><polygon points="84,24 89,42 60,41" fill="#3FD0C2"/>
+        <polygon points="89,42 82,60 60,41" fill="#22A99C"/><polygon points="82,60 38,60 60,41" fill="#178378"/>
+        <polygon points="38,60 31,42 60,41" fill="#1E9E93"/><polygon points="31,42 36,24 60,41" fill="#52DACD"/>
+        <polygon points="48,33 55,40 48,47 41,40" fill="#FFFFFF"/><polygon points="72,33 79,40 72,47 65,40" fill="#FFFFFF"/>
+        <polygon points="48,37 51,40 48,43 45,40" fill="#17324D"/><polygon points="72,37 75,40 72,43 69,40" fill="#17324D"/>
+        <polygon points="52,51 68,51 66,55 54,55" fill="#17324D"/>
+      </svg></div>
+      <div class="meta"><h4>قليل المضلّعات <span class="en">Low-poly</span></h4><p>أسطح مضلّعة، ولكل سطح درجة لون واحدة. خفيف على الهواتف.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Voxel: كل الشخصيات والعالم مبنيّة من مكعّبات صغيرة متساوية ثلاثية الأبعاد.">
+      <div class="board"><svg id="voxelRobot" viewBox="0 0 120 120" role="img" aria-label="روبوت من المكعّبات"></svg></div>
+      <div class="meta"><h4>مكعّبات <span class="en">Voxel</span></h4><p>العالم كلّه مبنيّ من مكعّبات صغيرة، كأنه بكسل ثلاثي الأبعاد.</p></div>
+    </article>
+    <article class="card" data-p="نمط الرسم Realistic: خامات وإضاءة تحاكي الواقع؛ معدن بانعكاسات، وظلال ناعمة، وتفاصيل دقيقة.">
+      <div class="board studio"><svg viewBox="0 0 120 120" role="img" aria-label="روبوت معدني واقعي">
+        <ellipse cx="60" cy="110" rx="32" ry="5" fill="rgba(0,0,0,.6)" filter="url(#soft)"/>
+        <line x1="60" y1="24" x2="60" y2="13" stroke="#8E9EA7" stroke-width="2.4"/><circle cx="60" cy="10" r="4.5" fill="url(#gRed)"/>
+        <g stroke="#2F3940" stroke-width=".8">
+          <rect x="27" y="66" width="10" height="23" rx="5" fill="url(#gMetalD)"/><rect x="83" y="66" width="10" height="23" rx="5" fill="url(#gMetalD)"/>
+          <rect x="46" y="92" width="10" height="14" rx="3" fill="url(#gMetalD)"/><rect x="64" y="92" width="10" height="14" rx="3" fill="url(#gMetalD)"/>
+          <rect x="40" y="63" width="40" height="32" rx="6" fill="url(#gMetal)"/><rect x="33" y="22" width="54" height="38" rx="8" fill="url(#gMetal)"/>
+        </g>
+        <path d="M33 47h54M40 86h40" stroke="#4A565E" stroke-width=".7" opacity=".7"/>
+        <g fill="#56646C"><circle cx="38" cy="27" r="1.2"/><circle cx="82" cy="27" r="1.2"/><circle cx="38" cy="55" r="1.2"/><circle cx="82" cy="55" r="1.2"/><circle cx="44.5" cy="67.5" r="1"/><circle cx="75.5" cy="67.5" r="1"/></g>
+        <circle cx="48" cy="38" r="7.5" fill="#182329"/><circle cx="72" cy="38" r="7.5" fill="#182329"/>
+        <circle cx="48" cy="38" r="5" fill="url(#gEye)"/><circle cx="72" cy="38" r="5" fill="url(#gEye)"/>
+        <circle cx="46.4" cy="36.4" r="1.2" fill="#FFFFFF"/><circle cx="70.4" cy="36.4" r="1.2" fill="#FFFFFF"/>
+        <rect x="50" y="50.5" width="20" height="5" rx="1.5" fill="#182329"/><path d="M54 51v4M58 51v4M62 51v4M66 51v4" stroke="#7E8D96" stroke-width=".8"/>
+        <circle cx="60" cy="78" r="6.5" fill="#182329"/><circle cx="60" cy="78" r="4.6" fill="url(#gAcc)"/>
+        <ellipse cx="50" cy="27.5" rx="13" ry="2.4" fill="#FFFFFF" opacity=".55"/>
+      </svg></div>
+      <div class="meta"><h4>واقعي <span class="en">Realistic</span></h4><p>خامات وإضاءة تحاكي الواقع. الأعلى تكلفة والأثقل على الهواتف.</p></div>
+    </article>
+  </div>
+  <h3 class="sub">أنماط أخرى</h3>
+  <div class="grid" data-g="styles2"></div>

@@ -1,0 +1,139 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>الألوان <span class="en">Color</span></h2>
+    <p>الفرق بين لعبة تبدو رخيصة وأخرى متقَنة يبدأ غالبًا من الألوان.</p>
+  </div>
+
+  <div class="panel" data-p="الألوان: تشبّع Saturation متوسّط للخلفيات ومرتفع للشخصيات والعناصر التفاعلية، مع تفاوت واضح في السطوع Value بينها.">
+    <h3>مكوّنات اللون <span class="en">HSV</span></h3>
+    <p>كل لون ثلاثة أرقام. حرِّك كل منزلق وحده لتفهم ما يتحكّم به.</p>
+    <svg class="scene onboard" id="hsvScene" viewBox="0 0 160 96" role="img" aria-label="روبوت يتغيّر لونه مع المنزلقات"><use href="#robot" x="35" y="3" width="90" height="90"/></svg>
+    <label class="rng"><span>الصبغة</span><input type="range" id="hsvH" min="0" max="360" value="174"><output id="hsvHo">174</output></label>
+    <label class="rng"><span>التشبّع</span><input type="range" id="hsvS" min="0" max="100" value="62"><output id="hsvSo">62</output></label>
+    <label class="rng"><span>السطوع</span><input type="range" id="hsvL" min="12" max="88" value="47"><output id="hsvLo">47</output></label>
+    <p class="note">رمز اللون الحالي: <span class="en" id="hsvHex">#2EC4B6</span></p>
+    <ul class="terms">
+      <li><b>الصبغة</b> <span class="en">Hue</span><span class="d">اللون نفسه: أحمر، أخضر، أزرق.</span></li>
+      <li><b>التشبّع</b> <span class="en">Saturation</span><span class="d">قوّة اللون. المنخفض رمادي باهت، والمرتفع صارخ.</span></li>
+      <li><b>السطوع</b> <span class="en">Value</span><span class="d">درجة الإضاءة من الداكن إلى الفاتح.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" id="p-harmony" data-p="">
+    <h3>تناسق الألوان <span class="en">Color Harmony</span></h3>
+    <p>اختر قاعدة ولونًا أساسيًّا، والمشهد يُلوَّن بلوحة متناسقة يمكنك نسخ رموزها.</p>
+    <svg class="scene" id="harScene" viewBox="0 0 160 100" role="img" aria-label="مشهد يتلوّن بحسب قاعدة التناسق المختارة">
+      <rect class="s-sky" width="160" height="100"/><circle class="s-cl" cx="128" cy="24" r="12"/><rect class="s-gr" y="76" width="160" height="24"/>
+      <circle class="s-coin" cx="28" cy="60" r="7.5"/><circle class="s-coin" cx="136" cy="60" r="7.5"/>
+      <use href="#robot" x="52" y="22" width="58" height="58"/>
+    </svg>
+    <div class="chips" id="harChips">
+      <button class="chip" type="button" data-v="mono">أحادي <small>Monochromatic</small></button>
+      <button class="chip" type="button" data-v="ana">متجاور <small>Analogous</small></button>
+      <button class="chip on" type="button" data-v="comp">متكامل <small>Complementary</small></button>
+      <button class="chip" type="button" data-v="tri">ثلاثي <small>Triadic</small></button>
+    </div>
+    <label class="rng"><span>اللون الأساسي</span><input type="range" id="harH" min="0" max="360" value="222"><output id="harHo">222</output></label>
+    <div class="sw big" id="harSw" aria-hidden="true"></div>
+    <p class="note" id="harNote"></p>
+  </div>
+
+  <div class="panel" id="p-limited" data-p="لوحة ألوان محدودة Limited Palette: من 4 إلى 5 ألوان فقط للعبة كلّها، ولون واحد مميّز للعناصر المهمّة كالعملات والأزرار.">
+    <h3>لوحة محدودة <span class="en">Limited Palette</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene pal-bad" viewBox="0 0 160 110" role="img" aria-label="مشهد بألوان كثيرة متنافرة"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="13"/><rect class="s-gr" y="84" width="160" height="26"/><circle class="s-coin" cx="28" cy="68" r="8"/><circle class="s-coin" cx="136" cy="68" r="8"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <div class="sw" aria-hidden="true"><i style="background:#00FF66"></i><i style="background:#FF00C8"></i><i style="background:#8A2BE2"></i><i style="background:#FFE600"></i><i style="background:#FF0000"></i><i style="background:#7B3F00"></i><i style="background:#00E5FF"></i></div>
+        <figcaption><span class="tag bad">قبل</span> سبعة ألوان صارخة لا رابط بينها</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene pal-good" viewBox="0 0 160 110" role="img" aria-label="مشهد بأربعة ألوان متناسقة"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="13"/><rect class="s-gr" y="84" width="160" height="26"/><circle class="s-coin" cx="28" cy="68" r="8"/><circle class="s-coin" cx="136" cy="68" r="8"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <div class="sw" aria-hidden="true"><i style="background:#1F2F4F"></i><i style="background:#3E6C8F"></i><i style="background:#FFD166"></i><i style="background:#F26B5E"></i></div>
+        <figcaption><span class="tag good">بعد</span> أربعة ألوان فقط، وواحد منها للعناصر المهمّة</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" id="p-contrast" data-p="التباين Contrast: الشخصية والعناصر التفاعلية بألوان فاتحة مشبعة، والخلفية أغمق وأهدأ منها، ليراها اللاعب من النظرة الأولى.">
+    <h3>تباين الشخصية والخلفية <span class="en">Contrast</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene con-bad" viewBox="0 0 160 110" role="img" aria-label="شخصية لونها قريب من الخلفية"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="13"/><rect class="s-gr" y="84" width="160" height="26"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <figcaption><span class="tag bad">قبل</span> الشخصية ضائعة في الخلفية</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene con-good" viewBox="0 0 160 110" role="img" aria-label="الشخصية نفسها على خلفية داكنة"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="13"/><rect class="s-gr" y="84" width="160" height="26"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <figcaption><span class="tag good">بعد</span> الشخصية نفسها، والخلفية داكنة هادئة</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" data-p="حرارة الألوان Color Temperature: ألوان دافئة Warm (أحمر، برتقالي، أصفر) لمشاهد الحماس والخطر، وباردة Cool (أزرق، بنفسجي) لمشاهد الهدوء والليل.">
+    <h3>دافئ وبارد <span class="en">Warm / Cool</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene tmp-warm" viewBox="0 0 160 110" role="img" aria-label="مشهد بألوان دافئة"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="30" r="15"/><rect class="s-gr" y="84" width="160" height="26"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <figcaption><span class="tag plain">دافئ</span> طاقة وحماس وخطر</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene tmp-cool" viewBox="0 0 160 110" role="img" aria-label="مشهد بألوان باردة"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="11"/><rect class="s-gr" y="84" width="160" height="26"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <figcaption><span class="tag plain">بارد</span> هدوء وغموض وليل</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" data-p="قاعدة 60-30-10: 60٪ من الشاشة لون أساسي هادئ، و 30٪ لون ثانوي، و 10٪ لون مميّز Accent للأزرار والعناصر المهمّة فقط.">
+    <h3>قاعدة التوزيع <span class="en">60-30-10</span></h3>
+    <div class="bar631" role="img" aria-label="شريط مقسّم إلى ستين وثلاثين وعشرة بالمئة"><span style="flex:60;background:#1F2F4F">60</span><span style="flex:30;background:#3E6C8F">30</span><span style="flex:10;background:#F26B5E">10</span></div>
+    <ul class="terms">
+      <li><b>60٪ لون أساسي</b><span class="d">الخلفيات والمساحات الواسعة. هادئ لا يُتعب العين.</span></li>
+      <li><b>30٪ لون ثانوي</b><span class="d">الأرضيات واللوحات والعناصر المساندة.</span></li>
+      <li><b>10٪ لون مميّز</b> <span class="en">Accent</span><span class="d">الأزرار والجوائز وكل ما تريد أن تقع عليه العين أولًا.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="اختبار القيمة Value Check: حوِّل الشاشة إلى أبيض وأسود؛ يجب أن تبقى الشخصية والعناصر المهمّة واضحة عن الخلفية بالسطوع وحده.">
+    <h3>اختبار الأبيض والأسود <span class="en">Value Check</span></h3>
+    <p>الألوان قد تخدع. أزِلها لترى هل تبقى الشخصية واضحة.</p>
+    <div class="pair vc" id="vcBox">
+      <figure><svg class="scene vc-bad" viewBox="0 0 160 110" role="img" aria-label="مشهد ألوانه متقاربة السطوع"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="13"/><rect class="s-gr" y="84" width="160" height="26"/><circle class="s-coin" cx="28" cy="68" r="8"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg><figcaption><span class="tag bad">قبل</span> ألوان مختلفة بسطوع واحد؛ تختفي بلا لون</figcaption></figure>
+      <figure><svg class="scene pal-good" viewBox="0 0 160 110" role="img" aria-label="مشهد ألوانه متفاوتة السطوع"><rect class="s-sky" width="160" height="110"/><circle class="s-cl" cx="128" cy="26" r="13"/><rect class="s-gr" y="84" width="160" height="26"/><circle class="s-coin" cx="28" cy="68" r="8"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg><figcaption><span class="tag good">بعد</span> فاتح على داكن؛ تبقى واضحة بلا لون</figcaption></figure>
+    </div>
+    <div class="row"><label class="opt"><input type="checkbox" id="vcGray"><span>أزِل الألوان</span></label></div>
+  </div>
+  <div class="panel" data-p="درجات اللون: لكل لون أساسي درجات إضاءة Tint للإبراز، ودرجات تعتيم Shade للظلال، ودرجات تهدئة Tone للخلفيات.">
+    <h3>درجات اللون الواحد <span class="en">Tint / Shade / Tone</span></h3>
+    <p>من لون واحد تُشتقّ لوحة كاملة بثلاث طرق.</p>
+    <div id="tst" class="tst"></div>
+  </div>
+  <div class="panel" data-p="دلالات الألوان في اللعب ثابتة: أحمر للخطر والأعداء، أخضر للأمان والشفاء، أزرق للحلفاء والطاقة، ذهبي للعملات والمكافآت، بنفسجي للنادر والسحري، رمادي للمقفل.">
+    <h3>دلالات الألوان <span class="en">Color Meaning</span></h3>
+    <p>اللاعب يفهم اللون قبل الشكل. لا تخالف ما اعتاده.</p>
+    <ul class="mean">
+      <li><i style="background:#E5544B"></i><b>أحمر</b><span>خطر، أعداء، ضرر، حذف</span></li>
+      <li><i style="background:#2FBF6B"></i><b>أخضر</b><span>أمان، شفاء، تأكيد، متابعة</span></li>
+      <li><i style="background:#4D7CFE"></i><b>أزرق</b><span>حلفاء، ماء، طاقة سحرية</span></li>
+      <li><i style="background:#FFC83D"></i><b>ذهبي</b><span>عملات، مكافآت، شراء</span></li>
+      <li><i style="background:#B06BFF"></i><b>بنفسجي</b><span>نادر، سحري، غامض</span></li>
+      <li><i style="background:#9AA3B8"></i><b>رمادي</b><span>مقفل، معطَّل، غير مهمّ</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>الشفافية <span class="en">Opacity</span></h3>
+    <p>تُسمّى أيضًا Alpha. المربّعات الرمادية تعني أن ما خلف الصورة شفاف.</p>
+    <div class="onchecker"><svg id="alBot" viewBox="0 0 160 96" role="img" aria-label="روبوت تتغيّر شفافيته" style="opacity:.6"><use href="#robot" x="35" y="3" width="90" height="90"/></svg></div>
+    <label class="rng"><span>الشفافية</span><input type="range" id="alN" min="0" max="100" value="60"><output id="alOut">60%</output></label>
+  </div>
+  <div class="panel">
+    <h3>رمز اللون وأنواع التعبئة <span class="en">Hex &amp; Fill</span></h3>
+    <p class="hexline" dir="ltr"><span>#</span><span style="color:#D8433B">2E</span><span style="color:#0B8A5F">C4</span><span style="color:#2F5BEA">B6</span></p>
+    <ul class="terms">
+      <li><b>رمز اللون</b> <span class="en">Hex Code</span><span class="d">ستّة رموز تحدّد اللون بدقّة: خانتان للأحمر، وخانتان للأخضر، وخانتان للأزرق. انسخه كما هو في طلبك.</span></li>
+    </ul>
+    <div class="fills" dir="ltr"><span style="background:#2EC4B6"></span><span style="background:linear-gradient(#7AF2E5,#149E91)"></span><span style="background:radial-gradient(circle at 35% 30%,#C9FFF8,#2EC4B6 55%,#0C5F57)"></span></div>
+    <div class="cols c3" dir="ltr"><span><b>لون مصمت</b>Solid</span><span><b>تدرّج خطّي</b>Linear Gradient</span><span><b>تدرّج دائري</b>Radial Gradient</span></div>
+  </div>
+  <h3 class="sub">أصل الألوان¦Where colours come from</h3>
+  <div class="grid" data-g="col3"></div>
+  <h3 class="sub">اللون داخل اللعبة¦Colour inside the game</h3>
+  <div class="grid" data-g="col4"></div>
+  <h3 class="sub">مصطلحات تقنية¦Technical terms</h3>
+  <div class="grid" data-g="col5"></div>

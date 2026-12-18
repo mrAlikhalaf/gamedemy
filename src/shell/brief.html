@@ -1,0 +1,21 @@
+<section class="ch util" id="brief">
+  <div class="ch-head plain"><h2>طلبي <span class="en">Art Brief</span></h2><p>كل ما أضفتَه من الفصول يتجمّع هنا في طلب واحد جاهز للنسخ.</p></div>
+  <div class="panel">
+    <fieldset class="group"><legend>ما المطلوب؟</legend><div class="chips">
+      <label class="opt"><input type="radio" name="bAsset" id="ba-char" value="char" checked><span>شخصية</span></label>
+      <label class="opt"><input type="radio" name="bAsset" id="ba-env" value="env"><span>خلفية وبيئة</span></label>
+      <label class="opt"><input type="radio" name="bAsset" id="ba-ui" value="ui"><span>واجهة</span></label>
+      <label class="opt"><input type="radio" name="bAsset" id="ba-icons" value="icons"><span>أيقونات</span></label>
+      <label class="opt"><input type="radio" name="bAsset" id="ba-game" value="game"><span>لعبة كاملة</span></label>
+    </div></fieldset>
+    <p class="note" id="briefEmpty">لم تُضِف شيئًا بعد. اضغط «أضِف إلى الطلب» تحت أيّ مصطلح، أو ابدأ بالاختيارات المقترحة.</p>
+    <ul class="picked" id="briefList"></ul>
+    <pre id="briefOut" dir="rtl" aria-live="polite" hidden></pre>
+    <div class="row">
+      <button class="btn" type="button" id="briefCopy" hidden>انسخ الطلب كاملًا</button>
+      <button class="btn ghost" type="button" id="briefStart">أضِف اختيارات مقترحة</button>
+      <button class="btn ghost" type="button" id="briefClear" hidden>امسح الكل</button>
+    </div>
+    <p class="note">أرفِق مع الطلب لقطة شاشة من لعبة يعجبك شكلها؛ الصورة المرجعية أوضح من أيّ وصف.</p>
+  </div>
+</section>

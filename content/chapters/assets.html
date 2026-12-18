@@ -1,0 +1,115 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>ملفات التسليم <span class="en">Assets</span></h2>
+    <p>المواصفات التقنية التي تطلب بها الصور، لتدخل اللعبة بلا إعادة عمل.</p>
+  </div>
+
+  <div class="panel" data-p="الملفات بصيغة PNG بخلفية شفافة Transparent، بلا مربّع أبيض ولا ظلّ ملتصق بالخلفية.">
+    <h3>خلفية شفافة <span class="en">Transparent PNG</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene" viewBox="0 0 160 110" role="img" aria-label="شخصية حولها مربّع أبيض فوق مشهد اللعبة"><rect width="160" height="110" fill="#7FC8F0"/><rect y="84" width="160" height="26" fill="#5DBB63"/><rect x="46" y="22" width="68" height="70" fill="#FFFFFF"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <figcaption><span class="tag bad">قبل</span> مربّع أبيض يغطّي المشهد خلف الشخصية</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene" viewBox="0 0 160 110" role="img" aria-label="الشخصية وحدها فوق مشهد اللعبة"><rect width="160" height="110" fill="#7FC8F0"/><rect y="84" width="160" height="26" fill="#5DBB63"/><use href="#robot" x="50" y="28" width="60" height="60"/></svg>
+        <figcaption><span class="tag good">بعد</span> الشخصية وحدها، وما حولها شفاف</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" data-p="الشعار والأيقونات بصيغة متّجهية Vector (SVG) لتبقى حادّة في كل المقاسات، والشخصيات والخلفيات صور نقطية PNG بدقّة عالية.">
+    <h3>نقطي ومتّجهي <span class="en">Raster / Vector</span></h3>
+    <p>كبِّر الصورتين معًا وراقب الحافّة.</p>
+    <div class="duo">
+      <div><div class="zoomv"><canvas id="rasterCv" width="48" height="48"></canvas></div><small>نقطي Raster: مربّعات تظهر عند التكبير</small></div>
+      <div><div class="zoomv"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#FFC83D" stroke="#D99A00" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#E9A92B" stroke-width="2"/><polygon points="24,13 31,24 24,35 17,24" fill="#FFFFFF" opacity=".85"/></svg></div><small>متّجهي Vector: حادّ في كل مقاس</small></div>
+    </div>
+    <label class="rng"><span>التكبير</span><input type="range" id="zoomN" min="1" max="8" step="0.5" value="1"><output id="zoomOut">1×</output></label>
+  </div>
+
+  <div class="grid">
+    <article class="card" data-p="الشخصية أجزاء منفصلة Separated Layers: الرأس، الجسم، كل ذراع، كل ساق، كلٌّ في ملف PNG شفاف مستقلّ، جاهزة للتحريك بالهيكل العظمي.">
+      <div class="board"><svg viewBox="0 0 120 120" role="img" aria-label="روبوت مفكَّك إلى أجزائه">
+        <g fill="none" stroke="#8792AE" stroke-width="1" stroke-dasharray="3 3"><rect x="30" y="15" width="60" height="44"/><rect x="37" y="63" width="46" height="38"/><rect x="13" y="65" width="16" height="29"/><rect x="91" y="65" width="16" height="29"/><rect x="41" y="103" width="16" height="16"/><rect x="63" y="103" width="16" height="16"/><rect x="53" y="0" width="14" height="13"/></g>
+        <line x1="60" y1="11" x2="60" y2="6" stroke="#17324D" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="5" r="3.6" fill="#FFC83D"/>
+        <rect x="33" y="18" width="54" height="38" rx="9" fill="#2EC4B6"/><circle cx="48" cy="35" r="7" fill="#FFFFFF"/><circle cx="72" cy="35" r="7" fill="#FFFFFF"/><circle cx="49" cy="36" r="3" fill="#17324D"/><circle cx="73" cy="36" r="3" fill="#17324D"/><rect x="51" y="46" width="18" height="4" rx="2" fill="#17324D"/>
+        <rect x="40" y="66" width="40" height="32" rx="7" fill="#2EC4B6"/><circle cx="60" cy="82" r="6" fill="#FFC83D"/>
+        <rect x="16" y="68" width="10" height="23" rx="5" fill="#1B8F86"/><rect x="94" y="68" width="10" height="23" rx="5" fill="#1B8F86"/>
+        <rect x="44" y="105" width="10" height="12" rx="3" fill="#1B8F86"/><rect x="66" y="105" width="10" height="12" rx="3" fill="#1B8F86"/>
+      </svg></div>
+      <div class="meta"><h4>أجزاء منفصلة <span class="en">Separated Layers</span></h4><p>كل جزء في ملفّ مستقلّ، ليتحرّك وحده.</p></div>
+    </article>
+    <article class="card" data-p="نقطة الارتكاز Pivot للشخصيات عند القدمين في منتصف الأسفل، وللعناصر الدوّارة في المركز.">
+      <div class="board"><svg viewBox="0 0 120 100" role="img" aria-label="روبوتان يدوران حول نقطتَي ارتكاز مختلفتين">
+        <path d="M4 88H116" stroke="#8792AE" stroke-width="1.5"/>
+        <g class="pv pv-c"><use href="#robot" x="8" y="42" width="46" height="46"/></g>
+        <g class="pv pv-b"><use href="#robot" x="66" y="42" width="46" height="46"/></g>
+        <g fill="none" stroke-width="2"><circle cx="31" cy="65" r="5" stroke="#CC3B33"/><path d="M31 57v16M23 65h16" stroke="#CC3B33"/><circle cx="89" cy="84" r="5" stroke="#0B8A5F"/><path d="M89 76v16M81 84h16" stroke="#0B8A5F"/></g>
+      </svg></div>
+      <div class="meta"><h4>نقطة الارتكاز <span class="en">Pivot</span></h4><p>النقطة التي يدور حولها العنصر. الأخضر عند القدمين صحيح، والأحمر في المركز يرفع الشخصية عن الأرض.</p></div>
+    </article>
+    <article class="card" data-p="مقاس الشاشة Aspect Ratio: التصميم الأساسي 16:9، مع خلفية ممتدّة تغطّي الشاشات الأطول حتى 20:9، وعناصر الواجهة مثبّتة إلى الحوافّ.">
+      <div class="board"><svg viewBox="0 0 120 80" role="img" aria-label="ثلاثة مقاسات شاشة متداخلة">
+        <rect x="7" y="16" width="106" height="47.7" rx="3" fill="#4D7CFE" fill-opacity=".22" stroke="#4D7CFE" stroke-width="1.5"/>
+        <rect x="17.6" y="16" width="84.8" height="47.7" rx="3" fill="#4D7CFE" fill-opacity=".28" stroke="#2F56C9" stroke-width="1.5"/>
+        <rect x="28.2" y="16" width="63.6" height="47.7" rx="3" fill="#4D7CFE" fill-opacity=".35" stroke="#12172B" stroke-width="1.5"/>
+        <text class="lbl" x="60" y="42.5" text-anchor="middle" font-size="9">4:3</text>
+        <text class="lbl" transform="translate(25.5,40) rotate(-90)" text-anchor="middle">16:9</text>
+        <text class="lbl" transform="translate(14.8,40) rotate(-90)" text-anchor="middle">20:9</text>
+      </svg></div>
+      <div class="meta"><h4>نسبة الأبعاد <span class="en">Aspect Ratio</span></h4><p>نسبة عرض الشاشة إلى ارتفاعها. الهواتف الحديثة أطول من 16:9.</p></div>
+    </article>
+    <article class="card" data-p="مقاسات الصور من قوى العدد 2 (512، 1024، 2048)، والشخصية الرئيسية 1024×1024 بكسل.">
+      <div class="board"><svg viewBox="0 0 120 100" role="img" aria-label="ثلاثة مربّعات بمقاسات متضاعفة">
+        <rect x="18" y="8" width="84" height="84" fill="#2EC4B6" fill-opacity=".2" stroke="#1B8F86" stroke-width="1.5"/>
+        <rect x="18" y="50" width="42" height="42" fill="#2EC4B6" fill-opacity=".35" stroke="#1B8F86" stroke-width="1.5"/>
+        <rect x="18" y="71" width="21" height="21" fill="#2EC4B6" fill-opacity=".6" stroke="#1B8F86" stroke-width="1.5"/>
+        <text class="lbl" x="98" y="19" text-anchor="end" font-size="8">2048</text><text class="lbl" x="56" y="60" text-anchor="end" font-size="8">1024</text><text class="lbl" x="28.5" y="84" text-anchor="middle" font-size="6.5">512</text>
+      </svg></div>
+      <div class="meta"><h4>مقاس الصورة <span class="en">Texture Size</span></h4><p>المحرّكات تفضّل مقاسات تتضاعف: 512 ثم 1024 ثم 2048.</p></div>
+    </article>
+    <article class="card" data-p="كل العناصر الصغيرة مجمّعة في صورة واحدة Sprite Atlas، مع مسافة Padding مقدارها بكسلان بين كل عنصر وآخر.">
+      <div class="board"><svg viewBox="0 0 120 100" role="img" aria-label="صورة واحدة تضمّ عناصر كثيرة متراصّة">
+        <rect x="10" y="6" width="100" height="88" rx="3" fill="#20264A"/>
+        <g fill="none" stroke="rgba(255,255,255,.4)" stroke-dasharray="2 2"><rect x="14" y="10" width="40" height="40"/><rect x="58" y="10" width="22" height="22"/><rect x="84" y="10" width="22" height="22"/><rect x="58" y="36" width="48" height="14"/><rect x="14" y="54" width="26" height="36"/><rect x="44" y="54" width="30" height="18"/><rect x="44" y="76" width="30" height="14"/><rect x="78" y="54" width="28" height="36"/></g>
+        <use href="#robot" x="15" y="11" width="38" height="38" style="--rs:transparent"/>
+        <circle cx="69" cy="21" r="8" fill="#FFC83D" stroke="#D99A00" stroke-width="1.5"/><use href="#star" x="86" y="12" width="18" height="18" fill="#FFE27A"/>
+        <rect x="61" y="39" width="42" height="8" rx="4" fill="#2FBF6B"/>
+        <path d="M27 84l-9-9a5.4 5.4 0 0 1 9-6a5.4 5.4 0 0 1 9 6z" fill="#FF5D5D"/>
+        <rect x="47" y="58" width="24" height="10" rx="3" fill="#4D7CFE"/><rect x="47" y="79" width="24" height="8" rx="4" fill="#FF7A59"/>
+        <polygon points="92,58 102,70 92,86 82,70" fill="#B06BFF"/><polygon points="92,58 102,70 92,70" fill="#D2A8FF"/>
+      </svg></div>
+      <div class="meta"><h4>أطلس الصور <span class="en">Sprite Atlas</span></h4><p>صور صغيرة كثيرة في ملفّ واحد، فتُحمَّل اللعبة أسرع.</p></div>
+    </article>
+  </div>
+  <div class="grid" data-g="assets2"></div>
+  <div class="panel" data-p="تسمية الملفات Naming Convention: حروف إنجليزية صغيرة وشرطات سفلية، بالترتيب نوع_اسم_حالة_رقم، مثل char_hero_run_01.png.">
+    <h3>تسمية الملفات <span class="en">Naming Convention</span></h3>
+    <p>اسم الملفّ يخبرك بمحتواه دون أن تفتحه.</p>
+    <ul class="files" dir="ltr">
+      <li><i style="background:#2EC4B6"></i>char_hero_idle_01.png</li>
+      <li><i style="background:#2EC4B6"></i>char_hero_run_01.png</li>
+      <li><i style="background:#E5544B"></i>enemy_slime_hit_01.png</li>
+      <li><i style="background:#4D7CFE"></i>ui_btn_play_pressed.png</li>
+      <li><i style="background:#5DBB63"></i>bg_forest_far.png</li>
+      <li><i style="background:#FFC83D"></i>sfx_coin_pickup.ogg</li>
+    </ul>
+  </div>
+  <div class="panel" data-p="صيغ الملفات: PNG شفاف للشخصيات والواجهة، وJPG أو WebP للخلفيات الكبيرة، وSVG للشعار والأيقونات، وOGG للأصوات، مع ملفّ المصدر بطبقاته.">
+    <h3>صيغ الملفات <span class="en">File Formats</span></h3>
+    <ul class="terms">
+      <li><b>صورة بشفافية</b> <span class="en">PNG</span><span class="d">للشخصيات والواجهة وكل ما حوله فراغ.</span></li>
+      <li><b>صورة مضغوطة</b> <span class="en">JPG</span><span class="d">للخلفيات الكبيرة. بلا شفافية وبحجم أصغر.</span></li>
+      <li><b>صيغة حديثة</b> <span class="en">WebP</span><span class="d">شفافية مع حجم أصغر من PNG.</span></li>
+      <li><b>رسم متّجهي</b> <span class="en">SVG</span><span class="d">للشعار والأيقونات. يكبر بلا تشوّه.</span></li>
+      <li><b>بيانات التحريك</b> <span class="en">JSON</span><span class="d">ملفّ نصّي يصف عظام الشخصية وحركاتها.</span></li>
+      <li><b>مجسّم ثلاثي الأبعاد</b> <span class="en">FBX / GLB</span><span class="d">للشخصيات والعناصر في ألعاب 3D.</span></li>
+      <li><b>ملفّ الخطّ</b> <span class="en">TTF / OTF</span><span class="d">يُرفق مع اللعبة، ويُتأكَّد أنه يدعم العربية.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">ملفّات الصوت والفيديو¦Sound and video files</h3>
+  <div class="grid" data-g="ast3"></div>
+  <h3 class="sub">تجهيز الملفّ¦Preparing a file</h3>
+  <div class="grid" data-g="ast4"></div>
+  <h3 class="sub">تنظيم الأصول¦Organising assets</h3>
+  <div class="grid" data-g="ast5"></div>

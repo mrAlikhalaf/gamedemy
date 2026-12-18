@@ -1,0 +1,77 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>التقنية <span class="en">Tech</span></h2>
+    <p>ما يكفي لتفهم المبرمج أو الذكاء الاصطناعي، وتوجّهه دون أن تكتب سطرًا.</p>
+  </div>
+  <div class="panel" data-p="بنية المشروع في المحرّك: كل شاشة مشهد Scene مستقلّ، وكل عنصر متكرّر (عدو، عملة، زر) قالب Prefab واحد يُعدَّل من مكان واحد.">
+    <h3>محرّك اللعبة <span class="en">Game Engine</span></h3>
+    <p>البرنامج الذي تُبنى فيه اللعبة. داخله كل شيء شجرة من العناصر.</p>
+    <svg class="scene onboard" data-a="tree" viewBox="0 0 320 124" role="img" aria-label="شجرة عناصر المشهد"></svg>
+    <ul class="terms">
+      <li><b>المحرّك</b> <span class="en">Engine</span><span class="d">مثل Unity وGodot وUnreal. يتولّى الرسم والفيزياء والصوت.</span></li>
+      <li><b>مشهد</b> <span class="en">Scene</span><span class="d">شاشة أو مرحلة واحدة بكل ما فيها.</span></li>
+      <li><b>عنصر</b> <span class="en">GameObject</span><span class="d">أيّ شيء في المشهد: لاعب، عدو، زر، كاميرا.</span></li>
+      <li><b>مكوّن</b> <span class="en">Component</span><span class="d">خاصّية تُضاف للعنصر: صورته، حركته، تصادمه.</span></li>
+      <li><b>قالب</b> <span class="en">Prefab</span><span class="d">عنصر جاهز يُنسخ مرارًا، وتعديله يغيّر كل النسخ.</span></li>
+      <li><b>سكربت</b> <span class="en">Script</span><span class="d">ملفّ كود يحدّد سلوك عنصر واحد.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="اللعب الجماعي بخادم مركزي Server يملك الحالة الحقيقية للمباراة، والهواتف Clients ترسل الأفعال وتعرض النتيجة، مع غرف Rooms ومطابقة تلقائية Matchmaking.">
+    <h3>اللعب عبر الشبكة <span class="en">Multiplayer</span></h3>
+    <p>الهواتف لا تكلّم بعضها مباشرة؛ بينها خادم يقرّر ما حدث فعلًا.</p>
+    <svg class="scene onboard" data-a="net" viewBox="0 0 320 152" role="img" aria-label="هاتفان يتّصلان بخادم وقاعدة بيانات"></svg>
+    <ul class="terms">
+      <li><b>العميل</b> <span class="en">Client</span><span class="d">نسخة اللعبة على هاتف اللاعب.</span></li>
+      <li><b>الخادم</b> <span class="en">Server</span><span class="d">حاسوب دائم التشغيل يدير المباريات ويمنع الغشّ.</span></li>
+      <li><b>الواجهة الخلفية</b> <span class="en">Backend</span><span class="d">كل ما يعمل على الخادم: الحسابات، الحفظ، الترتيب.</span></li>
+      <li><b>قاعدة البيانات</b> <span class="en">Database</span><span class="d">حيث تُخزَّن بيانات اللاعبين بصفة دائمة.</span></li>
+      <li><b>المطابقة</b> <span class="en">Matchmaking</span><span class="d">جمع لاعبين متقاربي المستوى في مباراة.</span></li>
+      <li><b>غرفة</b> <span class="en">Room</span><span class="d">مباراة واحدة بلاعبيها. قد تكون عامّة أو برمز دعوة.</span></li>
+      <li><b>لاعب آلي</b> <span class="en">Bot</span><span class="d">خصم يحرّكه الحاسوب، يملأ الغرف حين يقلّ اللاعبون.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="زمن الاستجابة Ping: اللعبة تعرض أثر اللمسة فورًا على هاتف اللاعب (Client Prediction) ثم يصحّحها الخادم، حتى لا يشعر بالتأخير.">
+    <h3>التأخير <span class="en">Ping / Lag</span></h3>
+    <p>الوقت بين لمستك ووصولها إلى خصمك. غيِّره ثم اضرب.</p>
+    <div class="duo">
+      <div><div class="pad ping" id="pingMe"><button class="gbtn" type="button" id="pingBtn">اضرب</button></div><small>هاتفك</small></div>
+      <div><div class="pad ping" id="pingOther"><svg viewBox="0 0 66 66" width="62" height="62" aria-hidden="true"><rect x="5" y="9" width="56" height="52" rx="15" fill="#E5544B" stroke="#7A1F1A" stroke-width="4"/><circle cx="24" cy="31" r="6" fill="#FFFFFF"/><circle cx="43" cy="31" r="6" fill="#FFFFFF"/><circle cx="25" cy="32" r="2.6" fill="#17233B"/><circle cx="42" cy="32" r="2.6" fill="#17233B"/></svg></div><small>هاتف الخصم</small></div>
+    </div>
+    <label class="rng"><span>التأخير</span><input type="range" id="pingN" min="20" max="600" step="20" value="60"><output id="pingOut">60ms</output></label>
+    <p class="note" id="pingNote">ممتاز: اللعب يبدو فوريًّا.</p>
+  </div>
+  <div class="panel" data-p="الأداء: اللعبة تعمل بمعدّل 60 إطارًا في الثانية على الهواتف المتوسّطة، ولا تهبط عن 30 في أيّ مشهد، وحجم التثبيت أقلّ من 150 ميغابايت.">
+    <h3>الأداء <span class="en">Performance</span></h3>
+    <p>الكرتان تقطعان المسافة نفسها في الوقت نفسه. الفرق في عدد الصور.</p>
+    <div class="lane"><span class="lbl">سلس <span class="en">60 FPS</span></span><div class="lt fps a"><i></i></div></div>
+    <div class="lane"><span class="lbl">متقطّع <span class="en">10 FPS</span></span><div class="lt fps b"><i></i></div></div>
+    <ul class="terms">
+      <li><b>هبوط الإطارات</b> <span class="en">Frame Drop</span><span class="d">تقطّع مفاجئ حين يزدحم المشهد بالعناصر والمؤثّرات.</span></li>
+      <li><b>حجم اللعبة</b> <span class="en">Build Size</span><span class="d">كلّما كبر قلّ من يحمّلها. الصور والصوت أثقل ما فيها.</span></li>
+      <li><b>زمن التحميل</b> <span class="en">Loading Time</span><span class="d">أكثر من خمس ثوانٍ قبل اللعب يُفقدك لاعبين.</span></li>
+      <li><b>التحسين</b> <span class="en">Optimization</span><span class="d">تخفيف اللعبة لتعمل على الهواتف الضعيفة.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="حفظ التقدّم سحابيًّا Cloud Save مربوطًا بحساب اللاعب، مع دخول كضيف Guest يمكن ربطه بحساب لاحقًا.">
+    <h3>حفظ التقدّم <span class="en">Save Data</span></h3>
+    <svg class="scene onboard" data-a="save" viewBox="0 0 320 94" role="img" aria-label="هاتفان يحفظان التقدّم في السحابة"></svg>
+    <ul class="terms">
+      <li><b>حفظ محلّي</b> <span class="en">Local Save</span><span class="d">على الهاتف فقط. يضيع بحذف اللعبة.</span></li>
+      <li><b>حفظ سحابي</b> <span class="en">Cloud Save</span><span class="d">على الخادم. ينتقل مع اللاعب إلى أيّ هاتف.</span></li>
+      <li><b>دخول كضيف</b> <span class="en">Guest Login</span><span class="d">لعب فوري بلا تسجيل، مع إمكان ربط الحساب لاحقًا.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="كل نسخة تُسلَّم بناءً Build مرقّمًا (مثل 1.2.0) بصيغة AAB للمتجر وAPK للتجربة، مع قائمة بما تغيّر فيها.">
+    <h3>من المشروع إلى المتجر <span class="en">Build</span></h3>
+    <svg class="scene onboard" data-a="build" viewBox="0 0 320 58" role="img" aria-label="مراحل تحويل المشروع إلى ملفّ يُرفع إلى المتجر"></svg>
+    <ul class="terms">
+      <li><b>بناء</b> <span class="en">Build</span><span class="d">تحويل المشروع إلى ملفّ واحد يعمل على الهاتف.</span></li>
+      <li><b>ملفّ أندرويد</b> <span class="en">APK / AAB</span><span class="d">APK للتثبيت المباشر والتجربة، وAAB للرفع إلى المتجر.</span></li>
+      <li><b>رقم الإصدار</b> <span class="en">Version</span><span class="d">يزيد مع كل تحديث، مثل 1.2.0.</span></li>
+      <li><b>حزمة خارجية</b> <span class="en">SDK</span><span class="d">مكتبة جاهزة تُضاف للّعبة: إعلانات، تحليلات، دفع.</span></li>
+      <li><b>سجلّ النسخ</b> <span class="en">Version Control</span><span class="d">مثل Git. يحفظ كل تعديل ويتيح الرجوع عنه.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">لبنات البرمجة¦Building blocks of code</h3>
+  <div class="grid" data-g="tech1"></div>
+  <h3 class="sub">الحركة والمكان¦Movement and space</h3>
+  <div class="grid" data-g="tech2"></div>

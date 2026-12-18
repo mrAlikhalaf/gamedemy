@@ -1,0 +1,82 @@
+{
+  "langs": [
+    "ar",
+    "en"
+  ],
+  "site_url": "https://company.loloappspro.com/gamedemy/",
+  "noindex": false,
+  "clean_urls": true,
+  "analytics_src": "/assets/ga.js?v=1",
+  "repo_url": "https://github.com/mrAlikhalaf/gamedemy",
+  "name": "Gamedemy: قاموس المبتدئين في صناعة الألعاب بالذكاء الاصطناعي¦Gamedemy: The beginner's dictionary of making games with AI",
+  "brand": "Gamedemy¦",
+  "tagline": "قاموس المبتدئين في صناعة الألعاب بالذكاء الاصطناعي.¦The beginner's dictionary of making games with AI.",
+  "search_blurb": "Gamedemy: قاموس المبتدئين في صناعة الألعاب بالذكاء الاصطناعي. مرجع بصري تفاعلي مفتوح المصدر لصناعة ألعاب الهاتف بالذكاء الاصطناعي: العمل مع الذكاء الاصطناعي وصيغ الطلب والأدوات، ثم الأنواع وتصميم اللعب والرسم والواجهة والحركة والصوت والتقنية والاختبار والنشر والربح. لكل مصطلح رسم أو مختبر حيّ يُجرَّب باللمس وجملة جاهزة للنسخ، مع فهرس أبجدي وبحث واختبار.¦Gamedemy: the beginner's dictionary of making games with AI. An open-source, interactive visual reference for making mobile games with AI: working with AI, prompt patterns and tools, then genres, game design, art, interface, motion, audio, tech, testing, launch and monetization. Every term has a drawing or a live lab and a ready phrase to copy, with an A–Z index, search and a quiz.",
+  "search_placeholder": "ابحث عن مصطلح بالعربية أو الإنجليزية¦Search for a term",
+  "search_label": "ابحث في المرجع¦Search the reference",
+  "home_lede": "الفصول مرتّبة بترتيب صناعة اللعبة نفسه. ابدأ من أيّ مرحلة تعمل عليها الآن.¦The chapters follow the order of making a game. Start at the stage you are working on now.",
+  "foot": "كل الرسوم هنا توضيحية أُعدّت لهذا المرجع، وليست مأخوذة من ألعاب منشورة.¦Every drawing here was made for this reference; none is taken from a published game.",
+  "phases": [
+    {
+      "title": "ابدأ من هنا¦Start here",
+      "chapters": [
+        "guides",
+        "engines"
+      ]
+    },
+    {
+      "title": "الذكاء الاصطناعي¦Working with AI",
+      "chapters": [
+        "ai-basics",
+        "ai-prompts",
+        "ai-tools"
+      ]
+    },
+    {
+      "title": "الفكرة والتخطيط¦Idea and planning",
+      "chapters": [
+        "genres",
+        "design",
+        "levels",
+        "documents"
+      ]
+    },
+    {
+      "title": "الفنّ¦Art",
+      "chapters": [
+        "styles",
+        "characters",
+        "environment",
+        "models3d",
+        "lighting",
+        "camera",
+        "colors"
+      ]
+    },
+    {
+      "title": "الواجهة والإحساس¦Interface and feel",
+      "chapters": [
+        "interface",
+        "motion",
+        "audio"
+      ]
+    },
+    {
+      "title": "البناء والاختبار¦Build and test",
+      "chapters": [
+        "assets",
+        "tech",
+        "testing"
+      ]
+    },
+    {
+      "title": "الإطلاق والنموّ¦Launch and growth",
+      "chapters": [
+        "store",
+        "money",
+        "metrics",
+        "liveops"
+      ]
+    }
+  ]
+}

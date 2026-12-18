@@ -1,0 +1,25 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Build (links that open from disk) and check phone widths
+        run: |
+          LOCAL=1 python build.py
+          python tools/check.py | tee check.log
+          grep -q "problems: 0" check.log
+      - name: Build the site as published
+        run: python build.py site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist

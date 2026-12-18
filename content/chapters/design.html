@@ -1,0 +1,56 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>تصميم اللعب <span class="en">Game Design</span></h2>
+    <p>القواعد التي تجعل اللعبة ممتعة قبل أن يُرسم فيها شيء.</p>
+  </div>
+  <div class="panel" data-p="خطّة اللعبة: فكرة أساسية Core Concept في جملة واحدة، وعنصر جذب Hook واضح، ولعبة مرجعية Reference Game، ونسخة دنيا MVP تُبنى أولًا ثم تُضاف إليها المزايا.">
+    <h3>من الفكرة إلى الخطّة <span class="en">Concept</span></h3>
+    <p>ابدأ من قاعدة الهرم. ما فوقها يُضاف بعد أن تُلعب اللعبة فعلًا.</p>
+    <svg class="scene onboard" data-a="mvp" viewBox="0 0 320 138" role="img" aria-label="هرم من ثلاث طبقات: الأساس ثم المهمّ ثم ما يؤجَّل"></svg>
+    <ul class="terms">
+      <li><b>الفكرة الأساسية</b> <span class="en">Core Concept</span><span class="d">جملة واحدة تشرح اللعبة: بمن تلعب، وماذا تفعل، ولماذا تعود.</span></li>
+      <li><b>عنصر الجذب</b> <span class="en">Hook</span><span class="d">ما يميّز لعبتك عن مثيلاتها في أول عشر ثوانٍ.</span></li>
+      <li><b>الجمهور المستهدف</b> <span class="en">Target Audience</span><span class="d">من سيلعبها: عمره، وما يلعبه الآن، وكم دقيقة يلعب في المرّة.</span></li>
+      <li><b>لعبة مرجعية</b> <span class="en">Reference Game</span><span class="d">لعبة منشورة قريبة ممّا تريد. تُدرس ولا تُنسخ.</span></li>
+      <li><b>نطاق العمل</b> <span class="en">Scope</span><span class="d">حجم ما ستبنيه فعلًا. كلّما صغر، اكتملت اللعبة.</span></li>
+      <li><b>النسخة الدنيا</b> <span class="en">MVP</span><span class="d">أصغر نسخة تُلعب وتُختبر، بلا متجر ولا زينة.</span></li>
+    </ul>
+  </div>
+  <div class="panel" data-p="الحلقة الأساسية Core Loop: العب، ثم اكسب مكافأة، ثم طوِّر شخصيتك، ثم واجه تحدّيًا أصعب؛ وكل دورة لا تتجاوز دقائق.">
+    <h3>الحلقة الأساسية <span class="en">Core Loop</span></h3>
+    <p>ما يفعله اللاعب مرّة بعد مرّة. إن لم تكن الحلقة ممتعة فلن ينقذها الرسم.</p>
+    <svg class="scene onboard" data-a="core" viewBox="0 0 320 172" role="img" aria-label="حلقة من أربع خطوات تتكرّر"></svg>
+  </div>
+  <div class="panel" data-p="حالات اللعبة Game States: بداية، ثم قائمة رئيسية، ثم لعب يمكن إيقافه مؤقّتًا، ثم نتيجة تعيد إلى القائمة أو إلى مرحلة تالية.">
+    <h3>حالات اللعبة <span class="en">Game States</span></h3>
+    <p>اللعبة في حالة واحدة في كل لحظة، ولكل حالة شاشتها.</p>
+    <svg class="scene onboard" data-a="flow" viewBox="0 0 320 120" role="img" aria-label="مخطّط انتقال بين حالات اللعبة"></svg>
+  </div>
+  <div class="panel" data-p="منحنى الصعوبة Difficulty Curve: تصاعد تدريجي مع مرحلة أسهل بعد كل ذروة، وبلا قفزات مفاجئة.">
+    <h3>منحنى الصعوبة <span class="en">Difficulty Curve</span></h3>
+    <p>كيف تزداد الصعوبة عبر المراحل. اختر شكلًا لترى أثره.</p>
+    <svg class="scene onboard" data-a="diff" viewBox="0 0 320 142" role="img" aria-label="رسم بياني لتغيّر الصعوبة عبر المراحل"></svg>
+    <div class="chips" id="diffChips">
+      <button class="chip on" type="button" data-v="saw">تصاعد مع استراحات</button>
+      <button class="chip" type="button" data-v="lin">خطّي</button>
+      <button class="chip" type="button" data-v="spike">قفزة مفاجئة</button>
+      <button class="chip" type="button" data-v="flat">مسطّح</button>
+    </div>
+    <p class="note" id="diffNote"></p>
+  </div>
+  <div class="panel" data-p="صناديق التصادم: Hurtbox اللاعب أصغر قليلًا من رسمه، وHitbox العدو يطابق جسمه، ومنطقة التقاط Trigger المقتنيات أوسع منها.">
+    <h3>صناديق التصادم <span class="en">Hitbox</span></h3>
+    <p>اللعبة لا ترى الرسم، بل مستطيلات غير ظاهرة حوله.</p>
+    <svg class="scene" id="hitSv" data-a="hit" viewBox="0 0 320 150" role="img" aria-label="شخصية وعدو وعملة مع صناديق التصادم"></svg>
+    <div class="row"><label class="opt"><input type="checkbox" id="hbOn"><span>أظهِر الصناديق</span></label></div>
+    <ul class="terms">
+      <li><b>صندوق الإصابة</b> <span class="en">Hurtbox</span><span class="d">الأخضر: حيث يتلقّى اللاعب الضرر. أصغر من رسمه ليشعر بالإنصاف.</span></li>
+      <li><b>صندوق الضربة</b> <span class="en">Hitbox</span><span class="d">الأحمر: المساحة التي تُحدث الضرر.</span></li>
+      <li><b>منطقة الالتقاط</b> <span class="en">Trigger</span><span class="d">الأزرق: أوسع من العملة، فتُلتقط بسهولة.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">آليّات شائعة</h3>
+  <div class="grid" data-g="mechanics"></div>
+  <h3 class="sub">الفوز والتقدّم¦Winning and progress</h3>
+  <div class="grid" data-g="des2"></div>
+  <h3 class="sub">عناصر اللعب¦Play elements</h3>
+  <div class="grid" data-g="des3"></div>

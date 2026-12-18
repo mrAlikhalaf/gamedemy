@@ -1,0 +1,321 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>الواجهة <span class="en">UI</span></h2>
+    <p>لكل عنصر على الشاشة اسم. اعرف الاسم واطلبه به.</p>
+  </div>
+
+  <div class="panel" data-p="شاشة اللعب فيها HUD كامل: Health Bar مع صورة اللاعب، وTimer، وCurrency Counter، وزر Pause، وMini-map، وJoystick في جهة وAction Buttons في الجهة الأخرى، وكل العناصر داخل الـSafe Area.">
+    <h3>عناصر شاشة اللعب <span class="en">HUD</span></h3>
+    <p>كل ما يُعرض فوق اللعب أثناء الجولة يُسمّى HUD. اضغط أيّ عنصر لتعرف اسمه.</p>
+    <svg class="hud" id="hud" viewBox="0 0 320 190" role="img" aria-label="شاشة لعب وعليها عناصر الواجهة">
+      <defs>
+        <linearGradient id="hudSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DBDEB"/><stop offset="1" stop-color="#CDEBFA"/></linearGradient>
+        <clipPath id="hudClip"><rect width="320" height="190" rx="14"/></clipPath>
+      </defs>
+      <g clip-path="url(#hudClip)"><rect width="320" height="190" fill="url(#hudSky)"/><path d="M0 138 Q60 96 120 130 T240 122 T320 134 V190 H0Z" fill="#8FD694"/><rect y="150" width="320" height="40" fill="#5DBB63"/></g>
+      <use class="v-outline" href="#robot" x="96" y="92" width="64" height="64"/>
+      <rect x="174" y="116" width="34" height="34" rx="9" fill="#E5544B" stroke="#7A1F1A" stroke-width="3"/><circle cx="185" cy="130" r="3" fill="#FFFFFF"/><circle cx="198" cy="130" r="3" fill="#FFFFFF"/><path d="M183 140h17" stroke="#7A1F1A" stroke-width="3" stroke-linecap="round"/>
+      <g class="hot" data-k="safe"><rect x="12" y="10" width="296" height="170" rx="10" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="5 4"/><rect x="12" y="10" width="296" height="170" rx="10" fill="none" stroke="transparent" stroke-width="12"/></g>
+      <g class="hot" data-k="health"><rect x="40" y="21" width="68" height="12" rx="6" fill="#17233B" opacity=".6"/><rect x="42" y="23" width="42" height="8" rx="4" fill="#FF5D5D"/><circle cx="30" cy="27" r="11" fill="#2EC4B6" stroke="#FFFFFF" stroke-width="2"/><circle cx="26.5" cy="26" r="2" fill="#17324D"/><circle cx="33.5" cy="26" r="2" fill="#17324D"/></g>
+      <g class="hot" data-k="map"><rect x="19" y="46" width="36" height="36" rx="6" fill="#17233B" fill-opacity=".62" stroke="#FFFFFF" stroke-width="1.5"/><path d="M24 74h12v-14h14" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".6"/><circle cx="29" cy="74" r="3" fill="#2EC4B6"/><circle cx="49" cy="60" r="3" fill="#FF5D5D"/></g>
+      <g class="hot" data-k="timer"><rect x="134" y="16" width="52" height="20" rx="10" fill="#17233B" opacity=".65"/><text x="160" y="30.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="ui-monospace,Menlo,monospace">01:24</text></g>
+      <g class="hot" data-k="coins"><rect x="198" y="16" width="64" height="20" rx="10" fill="#17233B" opacity=".65"/><circle cx="210" cy="26" r="7" fill="#FFC83D" stroke="#D99A00" stroke-width="1.5"/><text x="240" y="30.5" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF" font-family="ui-monospace,Menlo,monospace">250</text></g>
+      <g class="hot" data-k="pause"><rect x="272" y="15" width="24" height="22" rx="6" fill="#FFFFFF" opacity=".92"/><rect x="279" y="20" width="3.5" height="12" rx="1" fill="#17233B"/><rect x="285.5" y="20" width="3.5" height="12" rx="1" fill="#17233B"/></g>
+      <g class="hot" data-k="stick"><circle cx="52" cy="140" r="27" fill="#FFFFFF" fill-opacity=".3" stroke="#FFFFFF" stroke-width="2"/><circle cx="60" cy="132" r="12" fill="#FFFFFF" opacity=".9"/></g>
+      <g class="hot" data-k="action"><circle cx="270" cy="142" r="22" fill="#FF7A59" stroke="#FFFFFF" stroke-width="3"/><circle cx="226" cy="160" r="14" fill="#4D7CFE" stroke="#FFFFFF" stroke-width="3"/></g>
+    </svg>
+    <p class="hud-cap" id="hudCap">اضغط أيّ عنصر في الشاشة، أو أيّ اسم في القائمة.</p>
+    <div class="chips" id="hudKeys">
+      <button class="chip" type="button" data-k="health" data-d="يعرض ما بقي من طاقة اللاعب، وبجانبه صورته غالبًا.">شريط الصحة <small>Health Bar</small></button>
+      <button class="chip" type="button" data-k="map" data-d="صورة مصغّرة للمرحلة تبيّن موقع اللاعب والأهداف.">الخريطة المصغّرة <small>Mini-map</small></button>
+      <button class="chip" type="button" data-k="timer" data-d="الوقت الباقي أو المنقضي في الجولة.">المؤقّت <small>Timer</small></button>
+      <button class="chip" type="button" data-k="coins" data-d="رصيد اللاعب من العملة، وبجانبه غالبًا زر + للشراء.">عدّاد العملات <small>Currency Counter</small></button>
+      <button class="chip" type="button" data-k="pause" data-d="يوقف اللعب ويفتح قائمة الإيقاف.">زر الإيقاف <small>Pause Button</small></button>
+      <button class="chip" type="button" data-k="stick" data-d="دائرة يحرّكها الإبهام لتوجيه الشخصية.">عصا التحكّم <small>Joystick</small></button>
+      <button class="chip" type="button" data-k="action" data-d="القفز والهجوم واستخدام الأدوات. الأهمّ هو الأكبر.">أزرار الفعل <small>Action Buttons</small></button>
+      <button class="chip" type="button" data-k="safe" data-d="الخطّ المنقّط. كل زر يجب أن يقع داخله، بعيدًا عن حوافّ الشاشة والنتوء.">المنطقة الآمنة <small>Safe Area</small></button>
+    </div>
+  </div>
+
+  <h3 class="sub">أسماء الشاشات</h3>
+  <div class="grid scr">
+    <article class="card" data-p="شاشة البداية Splash Screen: شعار اللعبة في المنتصف، وشريط تحميل في الأسفل، وخلفية بلون واحد.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="شاشة بداية فيها شعار وشريط تحميل"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <polygon points="45,40 64,60 45,84 26,60" fill="#FFC83D"/><polygon points="45,40 64,60 45,60" fill="#FFE27A"/><polygon points="26,60 45,60 45,84" fill="#E9A92B"/>
+        <rect x="20" y="94" width="50" height="9" rx="4.5" fill="#FFFFFF"/><rect x="30" y="107" width="30" height="5" rx="2.5" fill="#6D78B8"/>
+        <rect x="20" y="128" width="50" height="5" rx="2.5" fill="#3A4277"/><rect x="20" y="128" width="31" height="5" rx="2.5" fill="#2FBF6B"/></svg></div>
+      <div class="meta"><h4>شاشة البداية <span class="en">Splash Screen</span></h4><p>أول ما يظهر عند فتح اللعبة: الشعار وشريط التحميل.</p></div>
+    </article>
+    <article class="card" data-p="القائمة الرئيسية Main Menu: شعار اللعبة في الأعلى، زر «العب» كبير في المنتصف، أزرار ثانوية تحته، وعدّاد العملات في الزاوية.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="قائمة رئيسية فيها زر لعب كبير"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <rect x="52" y="10" width="26" height="9" rx="4.5" fill="#3A4277"/><circle cx="57" cy="14.5" r="3" fill="#FFC83D"/><rect x="18" y="28" width="54" height="18" rx="5" fill="#FFC83D"/>
+        <rect x="15" y="62" width="60" height="22" rx="8" fill="#2FBF6B"/><polygon points="41,67 41,79 52,73" fill="#FFFFFF"/>
+        <rect x="15" y="90" width="60" height="13" rx="6" fill="#4D5AA8"/><rect x="15" y="107" width="60" height="13" rx="6" fill="#4D5AA8"/>
+        <circle cx="22" cy="134" r="6" fill="#6D78B8"/><circle cx="45" cy="134" r="6" fill="#6D78B8"/><circle cx="68" cy="134" r="6" fill="#6D78B8"/></svg></div>
+      <div class="meta"><h4>القائمة الرئيسية <span class="en">Main Menu</span></h4><p>زر اللعب هو الأكبر، وحوله المتجر والإعدادات.</p></div>
+    </article>
+    <article class="card" data-p="شاشة اختيار المستوى Level Select: مسار متعرّج من الدوائر؛ المكتملة ذهبية، والحالية أكبر ومضيئة، والمقفلة رمادية.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="خريطة مستويات على مسار متعرّج"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <rect x="18" y="10" width="54" height="8" rx="4" fill="#FFFFFF"/>
+        <path d="M26 128 Q62 120 56 104 T32 80 T58 58 T36 36" fill="none" stroke="#6D78B8" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/>
+        <circle cx="26" cy="128" r="8" fill="#FFC83D"/><circle cx="56" cy="104" r="8" fill="#FFC83D"/>
+        <circle cx="32" cy="80" r="10.5" fill="#2FBF6B" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="58" cy="58" r="8" fill="#4A5180"/><circle cx="36" cy="36" r="8" fill="#4A5180"/>
+        <rect x="55" y="56" width="6" height="5" rx="1" fill="#8D97D1"/><rect x="33" y="34" width="6" height="5" rx="1" fill="#8D97D1"/></svg></div>
+      <div class="meta"><h4>اختيار المستوى <span class="en">Level Select</span></h4><p>مسار من الدوائر: المكتمل ذهبي، والحالي بارز، والمقفل رمادي.</p></div>
+    </article>
+    <article class="card" data-p="شاشة المتجر Shop: تبويبات للأقسام في الأعلى، وشبكة بطاقات لكل عنصر صورة واسم وزر سعر أخضر، ورصيد اللاعب ظاهر دائمًا.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="متجر فيه بطاقات عناصر وأسعار"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <rect x="12" y="10" width="34" height="9" rx="4.5" fill="#FFFFFF"/><rect x="54" y="10" width="24" height="9" rx="4.5" fill="#3A4277"/><circle cx="59" cy="14.5" r="3" fill="#FFC83D"/>
+        <rect x="12" y="26" width="20" height="7" rx="3.5" fill="#FFC83D"/><rect x="35" y="26" width="20" height="7" rx="3.5" fill="#3A4277"/><rect x="58" y="26" width="20" height="7" rx="3.5" fill="#3A4277"/>
+        <g fill="#313A72"><rect x="12" y="40" width="30" height="44" rx="5"/><rect x="48" y="40" width="30" height="44" rx="5"/><rect x="12" y="90" width="30" height="44" rx="5"/><rect x="48" y="90" width="30" height="44" rx="5"/></g>
+        <circle cx="27" cy="55" r="8" fill="#FF7A59"/><circle cx="63" cy="55" r="8" fill="#4D7CFE"/><circle cx="27" cy="105" r="8" fill="#A259FF"/><circle cx="63" cy="105" r="8" fill="#FFC83D"/>
+        <g fill="#2FBF6B"><rect x="17" y="71" width="20" height="8" rx="4"/><rect x="53" y="71" width="20" height="8" rx="4"/><rect x="17" y="121" width="20" height="8" rx="4"/><rect x="53" y="121" width="20" height="8" rx="4"/></g></svg></div>
+      <div class="meta"><h4>المتجر <span class="en">Shop</span></h4><p>بطاقات عناصر، ولكل بطاقة صورة وسعر وزر شراء.</p></div>
+    </article>
+    <article class="card" data-p="شاشة الإعدادات Settings: صفوف بسيطة؛ مفاتيح Toggle للصوت والموسيقى والاهتزاز، ومنزلق لمستوى الصوت، وزر إغلاق واضح.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="إعدادات فيها مفاتيح ومنزلق"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <rect x="14" y="12" width="44" height="9" rx="4.5" fill="#FFFFFF"/><circle cx="74" cy="16" r="5.5" fill="#E5544B"/>
+        <g fill="#8D97D1"><rect x="14" y="40" width="30" height="6" rx="3"/><rect x="14" y="62" width="24" height="6" rx="3"/><rect x="14" y="84" width="28" height="6" rx="3"/><rect x="14" y="106" width="20" height="6" rx="3"/></g>
+        <rect x="54" y="37" width="22" height="12" rx="6" fill="#2FBF6B"/><circle cx="70" cy="43" r="4.5" fill="#FFFFFF"/>
+        <rect x="54" y="59" width="22" height="12" rx="6" fill="#2FBF6B"/><circle cx="70" cy="65" r="4.5" fill="#FFFFFF"/>
+        <rect x="54" y="81" width="22" height="12" rx="6" fill="#4A5180"/><circle cx="60" cy="87" r="4.5" fill="#FFFFFF"/>
+        <rect x="14" y="122" width="62" height="4" rx="2" fill="#4A5180"/><rect x="14" y="122" width="38" height="4" rx="2" fill="#FFC83D"/><circle cx="52" cy="124" r="5" fill="#FFFFFF"/></svg></div>
+      <div class="meta"><h4>الإعدادات <span class="en">Settings</span></h4><p>مفاتيح للصوت والموسيقى والاهتزاز، ومنزلق للمستوى.</p></div>
+    </article>
+    <article class="card" data-p="شاشة النتيجة Results: ثلاث نجوم في الأعلى، ثم النقاط والمكافأة، ثم زر «التالي» الأساسي وزرّا «إعادة» و«القائمة» الثانويان.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="شاشة نتيجة فيها نجوم ونقاط وأزرار"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <use href="#star" x="13" y="24" width="21" height="21" fill="#FFC83D"/><use href="#star" x="33" y="14" width="24" height="24" fill="#FFC83D"/><use href="#star" x="56" y="24" width="21" height="21" fill="#4A5180"/>
+        <rect x="24" y="54" width="42" height="14" rx="4" fill="#FFFFFF"/><rect x="28" y="74" width="34" height="10" rx="5" fill="#3A4277"/><circle cx="34" cy="79" r="3.5" fill="#FFC83D"/>
+        <rect x="15" y="96" width="60" height="18" rx="7" fill="#2FBF6B"/><rect x="15" y="119" width="28" height="14" rx="6" fill="#4D7CFE"/><rect x="47" y="119" width="28" height="14" rx="6" fill="#4D5AA8"/></svg></div>
+      <div class="meta"><h4>النتيجة <span class="en">Results</span></h4><p>النجوم والنقاط والمكافأة، ثم زر التالي.</p></div>
+    </article>
+    <article class="card" data-p="لوحة الصدارة Leaderboard: قائمة صفوف فيها الترتيب والصورة والاسم والنقاط؛ المركز الأول ذهبي، وصفّ اللاعب نفسه مميّز بلون مختلف.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="لوحة صدارة فيها صفوف اللاعبين"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <rect x="22" y="10" width="46" height="9" rx="4.5" fill="#FFFFFF"/>
+        <rect x="11" y="28" width="68" height="18" rx="5" fill="#FFC83D"/><rect x="11" y="50" width="68" height="18" rx="5" fill="#313A72"/><rect x="11" y="72" width="68" height="18" rx="5" fill="#313A72"/><rect x="11" y="94" width="68" height="18" rx="5" fill="#2FBF6B"/><rect x="11" y="116" width="68" height="18" rx="5" fill="#313A72"/>
+        <g fill="#FFFFFF"><g opacity=".92"><circle cx="21" cy="37" r="5.5"/><circle cx="21" cy="59" r="5.5"/><circle cx="21" cy="81" r="5.5"/><circle cx="21" cy="103" r="5.5"/><circle cx="21" cy="125" r="5.5"/></g>
+        <g opacity=".7"><rect x="31" y="34" width="26" height="6" rx="3"/><rect x="31" y="56" width="22" height="6" rx="3"/><rect x="31" y="78" width="26" height="6" rx="3"/><rect x="31" y="100" width="20" height="6" rx="3"/><rect x="31" y="122" width="24" height="6" rx="3"/></g>
+        <g opacity=".45"><rect x="62" y="34" width="12" height="6" rx="3"/><rect x="62" y="56" width="12" height="6" rx="3"/><rect x="62" y="78" width="12" height="6" rx="3"/><rect x="62" y="100" width="12" height="6" rx="3"/><rect x="62" y="122" width="12" height="6" rx="3"/></g></g></svg></div>
+      <div class="meta"><h4>لوحة الصدارة <span class="en">Leaderboard</span></h4><p>ترتيب اللاعبين بالنقاط، وصفّك أنت مميَّز بلون.</p></div>
+    </article>
+    <article class="card" data-p="شاشة المكافأة اليومية Daily Reward: سبعة مربّعات للأيام؛ المستلَمة باهتة بعلامة صح، ومربّع اليوم مضيء، واليوم السابع أكبر، وزر «استلم» في الأسفل.">
+      <div class="board"><svg viewBox="0 0 90 150" role="img" aria-label="مكافأة يومية فيها سبعة أيام"><rect x="5" y="3" width="80" height="144" rx="10" fill="#20264A"/>
+        <rect x="20" y="10" width="50" height="9" rx="4.5" fill="#FFFFFF"/>
+        <rect x="12" y="28" width="20" height="26" rx="4" fill="#2FBF6B" opacity=".45"/><rect x="35" y="28" width="20" height="26" rx="4" fill="#2FBF6B" opacity=".45"/>
+        <path d="M17 41l4 4 7-8M40 41l4 4 7-8" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="58" y="28" width="20" height="26" rx="4" fill="#FFC83D" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="68" cy="41" r="5" fill="#FFFFFF"/>
+        <g fill="#313A72"><rect x="12" y="60" width="20" height="26" rx="4"/><rect x="35" y="60" width="20" height="26" rx="4"/><rect x="58" y="60" width="20" height="26" rx="4"/></g>
+        <g fill="#6D78B8"><circle cx="22" cy="73" r="4.5"/><circle cx="45" cy="73" r="4.5"/><circle cx="68" cy="73" r="4.5"/></g>
+        <rect x="12" y="92" width="66" height="22" rx="5" fill="#4A3D85" stroke="#A259FF" stroke-width="2"/><use href="#star" x="37" y="95" width="16" height="16" fill="#FFC83D"/>
+        <rect x="15" y="122" width="60" height="16" rx="7" fill="#2FBF6B"/></svg></div>
+      <div class="meta"><h4>المكافأة اليومية <span class="en">Daily Reward</span></h4><p>سبعة أيام: ما استُلم باهت، واليوم مضيء، والسابع أكبر.</p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">قواعد التصميم</h3>
+  <div class="panel" id="p-uirules" data-p="الواجهة: تسلسل بصري Hierarchy واضح (العنوان أكبر عنصر ثم المعلومة ثم الزر)، ومسافات Padding مريحة حول كل عنصر، وزر أساسي Primary واحد ملوّن في كل شاشة والبقية Secondary أهدأ، وكل زر مساحة لمسه Touch Target لا تقلّ عن 48 بكسل.">
+    <h3>نافذة المكافأة <span class="en">Popup</span></h3>
+    <div class="pair">
+      <figure>
+        <div class="mock"><div class="pop is-bad"><div>مبروك لقد أنهيت المستوى وحصلت على 50 عملة ماذا تريد الآن</div><div class="r"><span>التالي</span><span>القائمة</span><span>ضاعف</span></div></div></div>
+        <figcaption><span class="tag bad">قبل</span> كل شيء بالحجم نفسه، والعناصر ملتصقة</figcaption>
+      </figure>
+      <figure>
+        <div class="mock"><div class="pop is-good"><div class="t">أحسنت!</div><div class="reward"><i class="coin"></i>50</div><span class="primary">المستوى التالي</span><span class="secondary">ضاعِف المكافأة بإعلان</span><span class="link">القائمة</span></div></div>
+        <figcaption><span class="tag good">بعد</span> العين تذهب إلى العنوان، ثم المكافأة، ثم الزر الأخضر</figcaption>
+      </figure>
+    </div>
+    <ul class="terms">
+      <li data-p="تسلسل بصري Hierarchy واضح في كل شاشة: العنوان أكبر عنصر، ثم المعلومة الأهمّ، ثم الزر الأساسي."><b>التسلسل البصري</b> <span class="en">Hierarchy</span><span class="d">الأهمّ أكبر وأوضح: العنوان، ثم المكافأة، ثم الزر.</span></li>
+      <li data-p="مسافات Padding مريحة: 16 بكسل على الأقل بين حافّة أي لوحة ومحتواها، و8 بكسل بين العناصر المتجاورة."><b>المسافات</b> <span class="en">Padding</span><span class="d">فراغ حول كل عنصر يمنحه مساحة ليُقرأ.</span></li>
+      <li data-p="زر أساسي Primary واحد ملوّن وكبير في كل شاشة، وبقية الأزرار Secondary بلون أهدأ أو بإطار فقط."><b>زر أساسي وثانوي</b> <span class="en">Primary / Secondary</span><span class="d">زر واحد فقط ملوّن وكبير، والبقية أهدأ منه.</span></li>
+      <li data-p="مساحة اللمس Touch Target لكل زر لا تقلّ عن 48×48 بكسل، مع مسافة 8 بكسل بين الأزرار المتجاورة."><b>مساحة اللمس</b> <span class="en">Touch Target</span><span class="d">الزر يجب أن يسع الإصبع: 48 بكسل على الأقل.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" data-p="منطقة الإبهام Thumb Zone: الأزرار الأساسية في الثلث السفلي من الشاشة حيث يصل الإبهام بسهولة، والمعلومات التي تُقرأ فقط في الأعلى.">
+    <h3>منطقة الإبهام <span class="en">Thumb Zone</span></h3>
+    <div class="side">
+      <svg viewBox="0 0 90 150" role="img" aria-label="هاتف مقسّم إلى مناطق بحسب سهولة وصول الإبهام">
+        <defs><clipPath id="tzClip"><rect x="8" y="8" width="74" height="134" rx="8"/></clipPath></defs>
+        <rect x="3" y="3" width="84" height="144" rx="12" fill="#12172B"/>
+        <g clip-path="url(#tzClip)"><rect x="8" y="8" width="74" height="134" fill="#F4B6B0"/><ellipse cx="78" cy="150" rx="92" ry="108" fill="#FBE39A"/><ellipse cx="78" cy="150" rx="60" ry="68" fill="#A9E5BD"/></g>
+        <circle cx="58" cy="118" r="9" fill="#FFFFFF" stroke="#12172B" stroke-width="2"/>
+        <g font-size="9.5" font-weight="600" fill="#12172B" text-anchor="middle" font-family="inherit"><text x="34" y="26">صعب</text><text x="28" y="72">متوسّط</text><text x="52" y="100">سهل</text></g>
+      </svg>
+      <ul class="terms">
+        <li><b>الأخضر</b><span class="d">يصله الإبهام بلا جهد. هنا زر اللعب وأزرار الفعل.</span></li>
+        <li><b>الأصفر</b><span class="d">يحتاج مدًّا خفيفًا. للأزرار الثانوية.</span></li>
+        <li><b>الأحمر</b><span class="d">بعيد عن الإبهام. للمعلومات التي تُقرأ ولا تُلمس كثيرًا.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel" data-p="النصوص فوق مشهد اللعب بحدّ خارجي داكن Text Outline وظلّ خفيف، لتُقرأ فوق أيّ خلفية.">
+    <h3>النص فوق اللعب <span class="en">Text Outline</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene" viewBox="0 0 150 70" role="img" aria-label="نص باهت فوق خلفية مزدحمة"><rect width="150" height="70" fill="#BFE3F5"/><circle cx="34" cy="20" r="16" fill="#FFFFFF"/><circle cx="56" cy="24" r="12" fill="#FFFFFF"/><circle cx="118" cy="16" r="13" fill="#FFF3B0"/><path d="M0 52Q38 26 76 50T150 44V70H0Z" fill="#B7E08A"/>
+          <text x="75" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#FFF3B0" font-family="inherit">المستوى 5</text></svg>
+        <figcaption><span class="tag bad">قبل</span> النص يذوب في الخلفية</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene" viewBox="0 0 150 70" role="img" aria-label="نص بحدّ داكن واضح فوق الخلفية نفسها"><rect width="150" height="70" fill="#BFE3F5"/><circle cx="34" cy="20" r="16" fill="#FFFFFF"/><circle cx="56" cy="24" r="12" fill="#FFFFFF"/><circle cx="118" cy="16" r="13" fill="#FFF3B0"/><path d="M0 52Q38 26 76 50T150 44V70H0Z" fill="#B7E08A"/>
+          <text x="75" y="46.5" text-anchor="middle" font-size="22" font-weight="600" fill="#17233B" opacity=".35" font-family="inherit">المستوى 5</text>
+          <text x="75" y="44" text-anchor="middle" font-size="22" font-weight="600" fill="#FFFFFF" stroke="#17233B" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="inherit">المستوى 5</text></svg>
+        <figcaption><span class="tag good">بعد</span> حدّ داكن وظلّ، فيُقرأ فوق أيّ خلفية</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="panel" data-p="طقم أيقونات موحّد Icon Set: كل الأيقونات بالنمط نفسه، وسُمك الخطّ نفسه، واستدارة الزوايا نفسها، والمقاس نفسه، ولون واحد.">
+    <h3>طقم الأيقونات <span class="en">Icon Set</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene onboard" viewBox="0 0 150 46" role="img" aria-label="أربع أيقونات كل واحدة بنمط مختلف">
+          <path d="M14 24l8-8 8 8M17 23v8h10v-8" fill="none" stroke="#17233B" stroke-width="1.1"/>
+          <circle cx="57" cy="23" r="17" fill="#E5544B"/><use href="#star" x="44" y="10" width="26" height="26" fill="#FFE600" stroke="#000000" stroke-width="1.6"/>
+          <path d="M92 37l-13-13a7.6 7.6 0 0 1 13-8a7.6 7.6 0 0 1 13 8z" fill="#FF6FA5" stroke="#B0235A" stroke-width="1"/><ellipse cx="86" cy="18" rx="3.4" ry="2" fill="#FFFFFF" opacity=".7"/>
+          <rect x="117" y="13" width="20" height="20" fill="#2FBF6B"/><path d="M123 17h3v3h3v3h3v0h-3v3h-3v3h-3z" fill="#0D3B20"/>
+        </svg>
+        <figcaption><span class="tag bad">قبل</span> كل أيقونة من عالم مختلف</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene onboard" viewBox="0 0 150 46" role="img" aria-label="أربع أيقونات بنمط واحد">
+          <g fill="#4D7CFE"><rect x="7" y="8" width="30" height="30" rx="8"/><rect x="42" y="8" width="30" height="30" rx="8"/><rect x="77" y="8" width="30" height="30" rx="8"/><rect x="112" y="8" width="30" height="30" rx="8"/></g>
+          <g fill="#FFFFFF"><path d="M13 23l9-8 9 8h-3v8h-12v-8z"/><use href="#star" x="47" y="13" width="20" height="20"/><path d="M92 32l-8-8a4.7 4.7 0 0 1 8-5a4.7 4.7 0 0 1 8 5z"/><polygon points="122,15 135,23 122,31"/></g>
+        </svg>
+        <figcaption><span class="tag good">بعد</span> نمط واحد ومقاس واحد ولون واحد</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3 class="sub">مكوّنات الواجهة</h3>
+  <div class="grid g2">
+    <article class="card" data-p="لكل زر ثلاث حالات Button States مرسومة: عادي Normal، ومضغوط Pressed أغمق ومنخفض قليلًا، ومعطَّل Disabled رمادي.">
+      <div class="board ui"><div class="bs"><span class="gb">عادي</span><span class="gb pressed">مضغوط</span><span class="gb off">معطَّل</span></div></div>
+      <div class="meta"><h4>حالات الزر <span class="en">Button States</span></h4><p>لكل زر ثلاث صور: عادي، ومضغوط، ومعطَّل.</p></div>
+    </article>
+    <article class="card" data-p="مفتاح تبديل Toggle للإعدادات بحالتين واضحتين: تشغيل بلون أخضر، وإيقاف بلون رمادي.">
+      <div class="board ui"><label class="tg"><input type="checkbox" id="c-toggle" checked aria-label="مفتاح تبديل تجريبي"><i></i></label></div>
+      <div class="meta"><h4>مفتاح تبديل <span class="en">Toggle</span></h4><p>تشغيل أو إيقاف بلمسة. للصوت والموسيقى والاهتزاز.</p></div>
+    </article>
+    <article class="card" data-p="منزلق Slider لاختيار قيمة متدرّجة مثل مستوى الصوت، بمقبض كبير يسهل سحبه بالإصبع.">
+      <div class="board ui"><input class="gs" type="range" id="c-slider" value="60" aria-label="منزلق تجريبي"></div>
+      <div class="meta"><h4>منزلق <span class="en">Slider</span></h4><p>اختيار قيمة على خطّ، كمستوى الصوت.</p></div>
+    </article>
+    <article class="card" data-p="شريط تقدّم Progress Bar يمتلئ بحركة ناعمة، ومعه رقم يوضّح المنجَز مثل 3 من 5.">
+      <div class="board ui"><div class="pg"><i></i></div></div>
+      <div class="meta"><h4>شريط التقدّم <span class="en">Progress Bar</span></h4><p>يوضّح كم أُنجز من مهمّة أو مستوى أو تحميل.</p></div>
+    </article>
+    <article class="card" data-p="تبويبات Tabs أعلى الشاشة لتقسيم المحتوى، والتبويب المختار مميّز بلون مختلف.">
+      <div class="board ui"><div class="ctabs" id="c-tabs"><button type="button" class="on">الكل</button><button type="button">أزياء</button><button type="button">أدوات</button></div></div>
+      <div class="meta"><h4>تبويبات <span class="en">Tabs</span></h4><p>تقسّم محتوى الشاشة الواحدة إلى أقسام.</p></div>
+    </article>
+    <article class="card" data-p="شارة إشعار Notification Badge: دائرة حمراء صغيرة برقم على زاوية الأيقونة، تنبّه إلى جديد لم يُفتح.">
+      <div class="board ui"><span class="ib"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="#FFFFFF"/><path d="M4 8l8 6 8-6" fill="none" stroke="#4D5AA8" stroke-width="2"/></svg><b>3</b></span></div>
+      <div class="meta"><h4>شارة الإشعار <span class="en">Notification Badge</span></h4><p>نقطة حمراء برقم تنبّه إلى جديد لم يُفتح.</p></div>
+    </article>
+    <article class="card" data-p="تلميح Tooltip: فقاعة صغيرة بسهم تشرح العنصر عند لمسه مطوّلًا.">
+      <div class="board ui"><div class="tipw"><span class="tipb">يزيد سرعتك 20٪</span><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#FFC83D"/><polygon points="19,6 10,19 16,19 14,28 24,14 18,14" fill="#4A3200"/></svg></div></div>
+      <div class="meta"><h4>تلميح <span class="en">Tooltip</span></h4><p>فقاعة صغيرة تشرح العنصر عند لمسه.</p></div>
+    </article>
+    <article class="card" data-p="إشعار عابر Toast: رسالة قصيرة تنزلق من الأعلى ثم تختفي وحدها بعد ثانيتين، دون أن توقف اللعب.">
+      <div class="board ui"><span class="tdemo" id="c-toast">حُفظ تقدّمك</span><button class="chip" type="button" id="c-toastBtn">أظهِر الإشعار</button></div>
+      <div class="meta"><h4>إشعار عابر <span class="en">Toast</span></h4><p>رسالة قصيرة تظهر ثم تختفي وحدها دون أن توقف اللعب.</p></div>
+    </article>
+  </div>
+
+  <h3 class="sub">أعراف الألوان في الواجهة</h3>
+  <div class="panel" data-p="ألوان الأزرار ثابتة المعنى في كل اللعبة: أخضر للتأكيد والمتابعة، أحمر للإلغاء والحذف، ذهبي للمكافآت والشراء، أزرق للإجراءات الثانوية، رمادي للمعطَّل.">
+    <h3>ألوان الدلالة <span class="en">Semantic Colors</span></h3>
+    <p>اللون نفسه يعني الشيء نفسه في كل شاشة، فيفهم اللاعب الزر قبل أن يقرأه.</p>
+    <div class="sem">
+      <div><span class="gb">متابعة</span><small>تأكيد وإيجاب</small></div>
+      <div><span class="gb red">حذف</span><small>إلغاء وخطر</small></div>
+      <div><span class="gb gold">اشترِ</span><small>مكافأة وشراء</small></div>
+      <div><span class="gb blue">تفاصيل</span><small>إجراء ثانوي</small></div>
+      <div><span class="gb off">مقفل</span><small>غير متاح</small></div>
+    </div>
+  </div>
+  <div class="panel" data-p="ألوان الندرة Rarity لإطارات العناصر: رمادي للشائع Common، أزرق للنادر Rare، بنفسجي للملحمي Epic، ذهبي متوهّج للأسطوري Legendary.">
+    <h3>ألوان الندرة <span class="en">Rarity</span></h3>
+    <p>عُرف شائع في الألعاب: لون الإطار يخبر اللاعب بقيمة العنصر.</p>
+    <div class="rar" dir="ltr">
+      <div><div class="rf" style="--c:#9AA3B8"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg></div><small>شائع<span>Common</span></small></div>
+      <div><div class="rf" style="--c:#4D7CFE"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg></div><small>نادر<span>Rare</span></small></div>
+      <div><div class="rf" style="--c:#B06BFF"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg></div><small>ملحمي<span>Epic</span></small></div>
+      <div><div class="rf leg" style="--c:#FFC83D"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#star"/></svg></div><small>أسطوري<span>Legendary</span></small></div>
+    </div>
+  </div>
+
+  <div class="panel" data-p="إطارات الواجهة بتقنية 9-Slice: الزوايا ثابتة لا تتمدّد، والأضلاع والوسط فقط تتمدّد، ليصلح الإطار الواحد لكل المقاسات.">
+    <h3>التقطيع التساعي <span class="en">9-Slice</span></h3>
+    <p>وسِّع الإطارين معًا، وراقب الزوايا والحدود في كلٍّ منهما.</p>
+    <div class="nine" id="nineBox">
+      <span class="note">تمديد عادي: الزوايا تتشوّه</span>
+      <div class="nine-row"><svg class="nine-st" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><rect x="3" y="3" width="94" height="54" rx="13" fill="#FFE9B0" stroke="#B5651D" stroke-width="6"/><circle cx="14" cy="14" r="5" fill="#7A3E0C"/><circle cx="86" cy="14" r="5" fill="#7A3E0C"/><circle cx="14" cy="46" r="5" fill="#7A3E0C"/><circle cx="86" cy="46" r="5" fill="#7A3E0C"/></svg></div>
+      <span class="note">9-Slice: الزوايا ثابتة مهما تغيّر العرض</span>
+      <div class="nine-row"><div class="nine-ok"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <label class="rng"><span>عرض الإطار</span><input type="range" id="nineW" min="30" max="100" value="45"><output id="nineOut">45%</output></label>
+  </div>
+  <h3 class="sub">شاشات أخرى</h3>
+  <div class="grid scr" data-g="screens2"></div>
+  <h3 class="sub">إيماءات اللمس</h3>
+  <div class="grid ges" data-g="gestures"></div>
+  <h3 class="sub">مكوّنات أخرى</h3>
+  <div class="grid g2">
+    <article class="card" data-p="عدّاد كمّية Stepper بزرّين كبيرين للزيادة والنقصان، والرقم بينهما.">
+      <div class="board ui"><div class="stp" id="stp"><button type="button" data-d="-1" aria-label="أنقص">−</button><b id="stpV">1</b><button type="button" data-d="1" aria-label="زد">+</button></div></div>
+      <div class="meta"><h4>عدّاد كمّية <span class="en">Stepper</span></h4><p>زرّان للزيادة والنقصان، لاختيار عدد.</p></div>
+    </article>
+    <article class="card" data-p="تقييم بالنجوم Star Rating من ثلاث نجوم في نهاية كل مرحلة، تمتلئ واحدة بعد الأخرى بحركة.">
+      <div class="board ui"><div class="stars" id="stars"><button type="button" data-n="1" class="on" aria-label="نجمة واحدة"><svg viewBox="0 0 20 20"><use href="#star"/></svg></button><button type="button" data-n="2" class="on" aria-label="نجمتان"><svg viewBox="0 0 20 20"><use href="#star"/></svg></button><button type="button" data-n="3" aria-label="ثلاث نجوم"><svg viewBox="0 0 20 20"><use href="#star"/></svg></button></div></div>
+      <div class="meta"><h4>تقييم بالنجوم <span class="en">Star Rating</span></h4><p>يلخّص أداء اللاعب في المرحلة بنظرة.</p></div>
+    </article>
+    <article class="card" data-p="مؤشّر تحميل Spinner دائري صغير يظهر عند أيّ انتظار يتجاوز نصف ثانية.">
+      <div class="board ui"><i class="spin"></i></div>
+      <div class="meta"><h4>مؤشّر التحميل <span class="en">Spinner</span></h4><p>دائرة تدور لتخبر اللاعب أن اللعبة تعمل ولم تتجمّد.</p></div>
+    </article>
+    <article class="card" data-p="حلقة تهدئة Cooldown Ring فوق زر القدرة: غطاء داكن ينحسر دائريًّا حتى تعود القدرة متاحة.">
+      <div class="board ui"><svg class="cdr" viewBox="0 0 60 60" width="64" height="64" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="#4D7CFE"/><polygon points="32,14 20,32 28,32 25,46 40,26 31,26" fill="#FFFFFF"/><circle class="cd-arc" cx="30" cy="30" r="13" fill="none" stroke="rgba(18,23,43,.72)" stroke-width="26"/></svg></div>
+      <div class="meta"><h4>حلقة التهدئة <span class="en">Cooldown Ring</span></h4><p>غطاء ينحسر عن الزر حتى تعود القدرة متاحة.</p></div>
+    </article>
+    <article class="card" data-p="صورة اللاعب Avatar داخل إطار دائري، وعلى زاويته شارة المستوى Level Badge برقم واضح.">
+      <div class="board ui"><span class="ava"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#robot" x="0" y="8" width="120" height="120" style="--rs:transparent"/></svg><b>12</b></span></div>
+      <div class="meta"><h4>صورة اللاعب <span class="en">Avatar</span></h4><p>وجه اللاعب في إطار، ومعه شارة مستواه.</p></div>
+    </article>
+    <article class="card" data-p="فقاعة حوار Speech Bubble بذيل يشير إلى المتكلّم، ونصّ قصير لا يتجاوز سطرين.">
+      <div class="board ui"><div class="bub">مرحبًا! هل أنت جاهز؟</div></div>
+      <div class="meta"><h4>فقاعة الحوار <span class="en">Speech Bubble</span></h4><p>كلام الشخصيات في القصة والشرح.</p></div>
+    </article>
+  </div>
+  <div class="panel" data-p="تثبيت عناصر الواجهة Anchoring: كل عنصر مثبّت إلى أقرب زاوية أو حافّة، فيبقى في مكانه الصحيح على كل مقاسات الشاشات.">
+    <h3>التثبيت إلى الحوافّ <span class="en">Anchoring</span></h3>
+    <p>غيِّر عرض الشاشتين معًا، وراقب العناصر عند الحافّة.</p>
+    <div class="anc" id="ancBox">
+      <span class="note">بلا تثبيت: العناصر تبقى في مواضعها القديمة</span>
+      <div class="anc-box fixed"><span class="a-hp"></span><span class="a-coin"></span><span class="a-joy"></span><span class="a-act"></span></div>
+      <span class="note">مع التثبيت: كل عنصر يتبع زاويته</span>
+      <div class="anc-box"><span class="a-hp"></span><span class="a-coin"></span><span class="a-joy"></span><span class="a-act"></span></div>
+    </div>
+    <label class="rng"><span>عرض الشاشة</span><input type="range" id="ancW" min="55" max="100" value="100"><output id="ancOut">100%</output></label>
+  </div>
+  <div class="panel" data-p="الواجهة العربية بتخطيط RTL: كل الشاشات معكوسة أفقيًّا؛ زر الرجوع يمينًا، والنصوص بمحاذاة اليمين، والأشرطة تمتلئ من اليمين إلى اليسار، والأرقام والشعارات لا تُعكس.">
+    <h3>اتجاه الواجهة <span class="en">RTL Layout</span></h3>
+    <div class="pair">
+      <figure><svg class="scene" data-a="rtlA" viewBox="0 0 150 90" role="img" aria-label="شاشة بتخطيط من اليسار إلى اليمين"></svg><figcaption><span class="tag plain">LTR</span> للإنجليزية: كل شيء يبدأ من اليسار</figcaption></figure>
+      <figure><svg class="scene" data-a="rtlB" viewBox="0 0 150 90" role="img" aria-label="الشاشة نفسها معكوسة للعربية"></svg><figcaption><span class="tag good">RTL</span> للعربية: الشاشة نفسها معكوسة</figcaption></figure>
+    </div>
+  </div>
+  <div class="panel" data-p="الخطوط: خطّ عناوين Display Font عريض ومميّز للشعار والعناوين فقط، وخطّ نصوص Body Font بسيط واضح لكل ما عداها، وأصغر حجم نصّ 14 بكسل.">
+    <h3>الخطوط <span class="en">Typography</span></h3>
+    <div class="typo"><div class="t-d">مملكة الروبوتات</div><div class="t-b">اجمع القطع، وطوِّر روبوتك، وتحدَّ أصدقاءك في مباريات سريعة.</div></div>
+    <ul class="terms">
+      <li><b>خطّ العناوين</b> <span class="en">Display Font</span><span class="d">خطّ له شخصية، للشعار والعناوين الكبيرة فقط.</span></li>
+      <li><b>خطّ النصوص</b> <span class="en">Body Font</span><span class="d">خطّ بسيط سهل القراءة، لكل ما يُقرأ من جمل وأرقام.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">أدوات التحكّم¦Controls</h3>
+  <div class="grid" data-g="ctl"></div>

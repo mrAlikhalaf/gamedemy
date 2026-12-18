@@ -1,0 +1,94 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>الإضاءة <span class="en">Lighting</span></h2>
+    <p>الضوء والظلّ هما ما يجعل الرسم المسطّح يبدو مجسَّمًا ومتماسكًا.</p>
+  </div>
+
+  <div class="panel">
+    <h3>مختبر الضوء <span class="en">Light Lab</span></h3>
+    <p>حرِّك مصدر الضوء حول الكرة، وشغِّل كل مؤثّر على حدة.</p>
+    <div class="scene3d" data-scene="light"><div class="s3-fallback">
+    <svg class="scene" id="lightScene" viewBox="0 0 240 150" role="img" aria-label="كرة مُضاءة يتغيّر اتجاه ضوئها">
+      <defs>
+        <radialGradient id="lg" cx=".5" cy=".5" r=".62" fx=".28" fy=".28"><stop offset="0" stop-color="#C9FFF8"/><stop offset=".45" stop-color="#2EC4B6"/><stop offset="1" stop-color="#0C5F57"/></radialGradient>
+        <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <rect width="240" height="150" fill="#2B2350"/><rect y="112" width="240" height="38" fill="#3B2F6B"/>
+      <circle id="lGlow" cx="120" cy="72" r="50" fill="#5FFBF1" opacity=".6" filter="url(#blur8)" style="display:none"/>
+      <ellipse id="lShadow" cx="120" cy="117" rx="36" ry="7" fill="rgba(0,0,0,.5)"/>
+      <circle cx="120" cy="72" r="38" fill="url(#lg)"/>
+      <path id="lRim" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".92" style="display:none"/>
+      <circle id="lSun" r="8" fill="#FFE27A" stroke="#FFFFFF" stroke-width="2"/>
+    </svg>
+    </div><span class="s3-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>اسحب لتدير المشهد¦Drag to turn the scene</span></div>
+    <label class="rng"><span>اتجاه الضوء</span><input type="range" id="lightA" min="0" max="360" step="5" value="135"><output id="lightOut">135°</output></label>
+    <div class="chips">
+      <label class="opt"><input type="checkbox" id="lt-shadow" checked><span>الظلّ الساقط</span></label>
+      <label class="opt"><input type="checkbox" id="lt-rim"><span>ضوء الحافّة</span></label>
+      <label class="opt"><input type="checkbox" id="lt-glow"><span>التوهّج</span></label>
+    </div>
+    <ul class="terms">
+      <li data-p="الإضاءة: مصدر ضوء واحد من أعلى اليسار لكل العناصر، فتقع اللمعة Highlight في الجهة نفسها والظلّ في الجهة المقابلة."><b>اتجاه الضوء</b> <span class="en">Light Direction</span><span class="d">مصدر واحد ثابت لكل عناصر اللعبة، ويُفضَّل من أعلى اليسار.</span></li>
+      <li data-p="ظلّ ساقط Drop Shadow بيضوي ناعم تحت كل شخصية وعنصر، ليبدو ثابتًا على الأرض."><b>الظلّ الساقط</b> <span class="en">Drop Shadow</span><span class="d">ظلّ بيضوي تحت العنصر يثبّته على الأرض، فلا يبدو طافيًا.</span></li>
+      <li data-p="ضوء حافّة Rim Light رفيع على الجهة المعاكسة لمصدر الضوء، يفصل الشخصية عن الخلفية الداكنة."><b>ضوء الحافّة</b> <span class="en">Rim Light</span><span class="d">خطّ ضوء رفيع على الحافّة المعاكسة يفصل العنصر عن الخلفية.</span></li>
+      <li data-p="توهّج Glow ناعم حول العناصر المهمّة فقط: العملات والجوائز والأزرار الرئيسية."><b>التوهّج</b> <span class="en">Glow</span><span class="d">هالة ضوء حول العناصر المهمّة كالعملات والجوائز.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" data-p="إضاءة موحّدة Consistent Lighting: كل العناصر مُضاءة من الجهة نفسها وبالشدّة نفسها، وظلالها في اتجاه واحد.">
+    <h3>إضاءة موحّدة <span class="en">Consistent Lighting</span></h3>
+    <div class="pair">
+      <figure>
+        <svg class="scene onboard" viewBox="0 0 150 70" role="img" aria-label="ثلاث كرات مُضاءة من جهات مختلفة">
+          <defs><radialGradient id="cl2" fx=".72" fy=".72"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".5" stop-color="#FF9F43"/><stop offset="1" stop-color="#A8530E"/></radialGradient>
+          <radialGradient id="cl3" fx=".72" fy=".28"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".5" stop-color="#FF9F43"/><stop offset="1" stop-color="#A8530E"/></radialGradient>
+          <radialGradient id="cl1" fx=".28" fy=".28"><stop offset="0" stop-color="#FFE9B0"/><stop offset=".5" stop-color="#FF9F43"/><stop offset="1" stop-color="#A8530E"/></radialGradient></defs>
+          <ellipse cx="34" cy="56" rx="17" ry="4" fill="rgba(10,20,40,.25)"/><ellipse cx="75" cy="56" rx="17" ry="4" fill="rgba(10,20,40,.25)"/><ellipse cx="116" cy="56" rx="17" ry="4" fill="rgba(10,20,40,.25)"/>
+          <circle cx="28" cy="34" r="19" fill="url(#cl1)"/><circle cx="75" cy="34" r="19" fill="url(#cl2)"/><circle cx="122" cy="34" r="19" fill="url(#cl3)"/></svg>
+        <figcaption><span class="tag bad">قبل</span> كل كرة مُضاءة من جهة، فتبدو من ألعاب مختلفة</figcaption>
+      </figure>
+      <figure>
+        <svg class="scene onboard" viewBox="0 0 150 70" role="img" aria-label="ثلاث كرات مُضاءة من جهة واحدة">
+          <ellipse cx="34" cy="56" rx="17" ry="4" fill="rgba(10,20,40,.25)"/><ellipse cx="81" cy="56" rx="17" ry="4" fill="rgba(10,20,40,.25)"/><ellipse cx="128" cy="56" rx="17" ry="4" fill="rgba(10,20,40,.25)"/>
+          <circle cx="28" cy="34" r="19" fill="url(#cl1)"/><circle cx="75" cy="34" r="19" fill="url(#cl1)"/><circle cx="122" cy="34" r="19" fill="url(#cl1)"/></svg>
+        <figcaption><span class="tag good">بعد</span> ضوء واحد من أعلى اليسار، وظلال في اتجاه واحد</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="panel" data-p="تظليل المجسّمات بخمس درجات: لمعة Highlight، ولون أساسي Midtone، وظلّ ذاتي Core Shadow، وضوء منعكس Reflected Light، وظلّ ساقط Cast Shadow.">
+    <h3>تشريح الظلّ <span class="en">Shading</span></h3>
+    <p>خمس مناطق تجعل الدائرة المسطّحة كرة.</p>
+    <svg class="scene onboard" data-a="shade" viewBox="0 0 320 150" role="img" aria-label="كرة مرقّمة عليها مناطق الضوء والظلّ"></svg>
+    <ol class="steps">
+      <li><b>اللمعة</b> <span class="en">Highlight</span><span class="d">أسطع نقطة، حيث يسقط الضوء مباشرة.</span></li>
+      <li><b>اللون الأساسي</b> <span class="en">Midtone</span><span class="d">لون الجسم الحقيقي بلا ضوء زائد ولا ظلّ.</span></li>
+      <li><b>الظلّ الذاتي</b> <span class="en">Core Shadow</span><span class="d">أغمق منطقة على الجسم نفسه، في الجهة البعيدة عن الضوء.</span></li>
+      <li><b>الضوء المنعكس</b> <span class="en">Reflected Light</span><span class="d">ضوء خافت يرتدّ من الأرض على حافّة الظلّ.</span></li>
+      <li><b>الظلّ الساقط</b> <span class="en">Cast Shadow</span><span class="d">ظلّ الجسم على الأرض.</span></li>
+    </ol>
+  </div>
+  <div class="panel" data-p="مؤثّرات الصورة Post-processing: تعتيم طرفي Vignette خفيف، وتدريج لوني Color Grading دافئ، وضبابية خفيفة للخلفية Depth of Field؛ بلا حُبيبات ولا خطوط شاشة.">
+    <h3>مؤثّرات الصورة <span class="en">Post-processing</span></h3>
+    <p>طبقة أخيرة تُضاف فوق اللعبة كلّها. شغِّل كل مؤثّر وحده.</p>
+    <div class="pfx" id="pfxBox"><svg data-a="pfx" viewBox="0 0 320 150" role="img" aria-label="مشهد لعبة تُطبَّق عليه مؤثّرات الصورة"></svg><i class="p-vig"></i><i class="p-scan"></i></div>
+    <div class="chips">
+      <label class="opt"><input type="checkbox" id="pf-vig"><span>تعتيم طرفي <small>Vignette</small></span></label>
+      <label class="opt"><input type="checkbox" id="pf-dof"><span>عمق الميدان <small>Depth of Field</small></span></label>
+      <label class="opt"><input type="checkbox" id="pf-grain"><span>حُبيبات <small>Film Grain</small></span></label>
+      <label class="opt"><input type="checkbox" id="pf-scan"><span>خطوط الشاشة <small>Scanlines</small></span></label>
+    </div>
+    <div class="chips" id="pfxChips">
+      <button class="chip on" type="button" data-v="none">ألوان طبيعية</button>
+      <button class="chip" type="button" data-v="warm">دافئ <small>Warm</small></button>
+      <button class="chip" type="button" data-v="cold">بارد <small>Cool</small></button>
+      <button class="chip" type="button" data-v="noir">أبيض وأسود <small>Noir</small></button>
+    </div>
+    <ul class="terms">
+      <li><b>التعتيم الطرفي</b> <span class="en">Vignette</span><span class="d">حوافّ الشاشة أغمق، فتتّجه العين إلى الوسط.</span></li>
+      <li><b>عمق الميدان</b> <span class="en">Depth of Field</span><span class="d">الخلفية ضبابية والشخصية حادّة، فتبرز عنها.</span></li>
+      <li><b>التدريج اللوني</b> <span class="en">Color Grading</span><span class="d">صبغة واحدة فوق الصورة كلّها تحدّد مزاج المشهد.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">أنواع الأضواء¦Kinds of light</h3>
+  <div class="grid" data-g="lit2"></div>
+  <h3 class="sub">مؤثّرات الضوء¦Light effects</h3>
+  <div class="grid" data-g="lit3"></div>

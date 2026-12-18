@@ -1,0 +1,133 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>الأدلّة العملية¦Step-by-step guides <span class="en">Guides</span></h2>
+    <p>خطوات قصيرة مرتّبة. اضغط أيّ خطوة لترى شرحها والجملة الجاهزة.¦Short ordered steps. Tap any step for its explanation and ready phrase.</p>
+  </div>
+  <div class="board flush banner"><svg data-a="guidecover" viewBox="0 0 120 100" role="img" aria-label="مسار من خطوات مرقّمة ينتهي بعلَم¦A path of numbered steps ending at a flag"></svg></div>
+  <div class="panel">
+    <h3>أوّل لعبة لك في عشر خطوات¦Your first game in ten steps <span class="en">First Game Roadmap</span></h3>
+    <ol class="guide">
+      <li><b>اختر فكرة صغيرة¦Pick a small idea</b><span class="d">لعبة بآليّة واحدة تُشرح في جملة. الصغير يكتمل.¦A game with one mechanic that fits in one sentence. Small gets finished.<span class="pp">ساعدني على تحويل هذه الفكرة إلى لعبة هاتف صغيرة بآليّة واحدة: [الفكرة]. اقترح ثلاث صيغ، واذكر أصغر نسخة تُلعب من كلٍّ منها.¦Help me turn this idea into a small mobile game with one mechanic: [idea]. Suggest three versions, and name the smallest playable version of each.</span></span></li>
+      <li><b>اختر لعبة مرجعية¦Choose a reference game</b><span class="d">لعبة منشورة قريبة ممّا تريد. خذ منها لقطات شاشة.¦A published game close to what you want. Take screenshots of it.</span></li>
+      <li><b>اختر المحرّك¦Choose the engine</b><span class="d">Unity أو Godot لأغلب ألعاب الهاتف. التفاصيل في فصل المحرّكات.¦Unity or Godot for most mobile games. Details are in the engines chapter.</span></li>
+      <li><b>اكتب وثيقة قصيرة¦Write a short design doc</b><span class="d">صفحة واحدة: الفكرة، والحلقة الأساسية، والشاشات.¦One page: the idea, the core loop and the screens.<span class="pp">اكتب وثيقة تصميم من صفحة واحدة للعبة: [الوصف]. الأقسام: الفكرة في جملة، والحلقة الأساسية، وقائمة الشاشات، والنسخة الدنيا. اسألني عمّا ينقصك أوّلًا.¦Write a one-page design document for the game: [description]. Sections: the idea in one sentence, the core loop, the list of screens, the MVP. Ask me what you are missing first.</span></span></li>
+      <li><b>ابنِ نموذجًا بمربّعات¦Build a prototype with boxes</b><span class="d">مربّعات ملوّنة بلا رسم، لتعرف هل اللعب ممتع.¦Coloured boxes with no art, to find out whether it is fun.<span class="pp">ابنِ نموذجًا أوّليًّا للحلقة الأساسية بمربّعات ملوّنة فقط، بلا رسوم ولا قوائم. ثم أخبرني كيف أشغّله.¦Build a prototype of the core loop with coloured boxes only, no art and no menus. Then tell me how to run it.</span></span></li>
+      <li><b>جرِّب على الهاتف¦Test on a phone</b><span class="d">العب بنفسك، ثم دع شخصًا آخر يلعب وأنت صامت.¦Play it yourself, then let someone else play while you stay silent.</span></li>
+      <li><b>ثبِّت النمط¦Lock the style</b><span class="d">نمط رسم واحد ولوحة ألوان واحدة، وعنصر واحد معتمد نموذجًا.¦One art style, one palette, and one approved sample asset.</span></li>
+      <li><b>استبدِل المربّعات بالرسوم¦Replace the boxes with art</b><span class="d">الشخصية، ثم الخلفية، ثم الواجهة. دفعة بعد دفعة بالنمط نفسه.¦The character, then the background, then the interface. Batch after batch in the same style.</span></li>
+      <li><b>أضِف الإحساس¦Add the feel</b><span class="d">حركة وصوت واهتزاز لكل فعل. التفاصيل في فصل الحركة.¦Motion, sound and vibration for every action. Details are in the motion chapter.</span></li>
+      <li><b>انشر نسخة تجريبية¦Release a test build</b><span class="d">اختبار مغلق لعدد قليل قبل الإطلاق للجميع.¦A closed test for a few people before launching to everyone.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>جهِّز أدواتك¦Set up your tools <span class="en">Tool Setup</span></h3>
+    <ol class="guide">
+      <li><b>ثبِّت المحرّك¦Install the engine</b><span class="d">آخر نسخة مستقرّة، لا التجريبية.¦The latest stable version, not a beta.</span></li>
+      <li><b>ثبِّت وكيل البرمجة¦Install a coding agent</b><span class="d">أداة تكتب الكود داخل مجلّد مشروعك.¦A tool that writes code inside your project folder.</span></li>
+      <li><b>اربط الوكيل بالمحرّك¦Connect the agent to the engine</b><span class="d">عبر جسر MCP، ليرى المشهد والأخطاء بنفسه.¦Through an MCP bridge, so it can see the scene and the errors itself.</span></li>
+      <li><b>فعِّل حفظ النسخ¦Turn on version control</b><span class="d">مستودع Git من أوّل يوم، ونسخة بعد كل خطوة ناجحة.¦A Git repository from day one, and a commit after every step that works.<span class="pp">أنشئ مستودع Git لهذا المشروع مع ملف تجاهل مناسب للمحرّك، واحفظ النسخة الأولى.¦Create a Git repository for this project with an ignore file suited to the engine, and save the first commit.</span></span></li>
+      <li><b>اكتب ملف التعليمات¦Write the rules file</b><span class="d">قواعد المشروع التي يقرؤها الوكيل كل مرّة. القالب في اللوحة التالية.¦The project rules the agent reads every time. The template is in the next panel.</span></li>
+      <li><b>جرِّب الدورة كاملة¦Try the whole loop</b><span class="d">اطلب تغييرًا صغيرًا، وشغِّل، واحفظ. إن نجحت الدورة فأنت جاهز.¦Ask for a small change, run it, and commit. If the loop works, you are ready.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>ملف التعليمات الجاهز¦A ready rules file <span class="en">Rules File Template</span></h3>
+    <p class="note">انسخه إلى مشروعك واملأ ما بين القوسين.¦Copy it into your project and fill in the brackets.</p>
+<pre class="pp rules"># قواعد المشروع
+- اللعبة: [الاسم]، لعبة هاتف من نوع [النوع] بالوضع [الرأسي أو الأفقي].
+- المحرّك: [المحرّك والإصدار]. لا تغيّر الإصدار.
+- قبل أيّ تعديل: اعرض الخطّة وانتظر موافقتي.
+- نفِّذ خطوة واحدة، ثم أخبرني كيف أجرّبها.
+- لا تحذف ملفات ولا تغيّر ما لم أطلبه.
+- إن لم تكن متأكّدًا فاسألني ولا تخمّن.
+- بعد كل خطوة ناجحة: احفظ نسخة واذكر ما تغيّر.
+- أسماء الملفات: حروف إنجليزية صغيرة وشرطات سفلية.
+- الأداء: 60 إطارًا في الثانية على هاتف متوسّط.¦# Project rules
+- The game: [name], a [genre] mobile game in [portrait or landscape].
+- The engine: [engine and version]. Do not change the version.
+- Before any change: show the plan and wait for my approval.
+- Do one step, then tell me how to test it.
+- Do not delete files or change anything I did not ask for.
+- If you are not sure, ask me; do not guess.
+- After every step that works: commit and say what changed.
+- File names: lowercase English letters and underscores.
+- Performance: 60 frames per second on a mid-range phone.</pre>
+  </div>
+  <div class="panel">
+    <h3>شخصية متّسقة من الذكاء الاصطناعي¦A consistent character from AI <span class="en">Consistent Character</span></h3>
+    <ol class="guide">
+      <li><b>اجمع ثلاث صور مرجعية¦Collect three reference images</b><span class="d">بالنمط الذي تريده بالضبط.¦In exactly the style you want.</span></li>
+      <li><b>اكتب المواصفات¦Write the specs</b><span class="d">النمط والنِّسب والألوان، بمصطلحاتها من فصول الفنّ.¦Style, proportions and colours, in the terms from the art chapters.</span></li>
+      <li><b>اطلب نموذجًا واحدًا¦Ask for one sample</b><span class="d">وضعية واحدة فقط حتى تعتمد الشكل.¦One pose only, until you approve the look.<span class="pp">ارسم الشخصية واقفة من الأمام فقط، بخلفية شفّافة. لا تكمل حتى أعتمدها.¦Draw the character standing, front view only, with a transparent background. Do not continue until I approve it.</span></span></li>
+      <li><b>اطلب ورقة الشخصية¦Ask for the character sheet</b><span class="d">بعد الاعتماد، وبالشكل نفسه تمامًا.¦After approval, and in exactly the same look.<span class="pp">بالشكل المعتمد نفسه تمامًا، ارسم ورقة الشخصية: أمامي وجانبي وخلفي، بالمقاس نفسه وعلى خطّ أرض واحد.¦In exactly the approved look, draw the character sheet: front, side and back, at the same size and on one ground line.</span></span></li>
+      <li><b>اطلب التعابير والحركات¦Ask for expressions and animations</b><span class="d">أرفِق الصورة المعتمدة مع كل طلب جديد.¦Attach the approved image with every new request.</span></li>
+      <li><b>راجِع الاتّساق¦Check consistency</b><span class="d">ضع الصور كلّها جنبًا إلى جنب. ما اختلف يُعاد.¦Put all the images side by side. Redo whatever differs.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>إصلاح خطأ مع الوكيل¦Fixing a bug with the agent <span class="en">Bug Fixing</span></h3>
+    <ol class="guide">
+      <li><b>أعِد الخطأ¦Reproduce the bug</b><span class="d">اعرف الخطوات التي تُظهره في كل مرّة.¦Find the steps that make it appear every time.</span></li>
+      <li><b>صِفه بدقّة¦Describe it precisely</b><span class="d">ماذا فعلت، وماذا حدث، وماذا توقّعت.¦What you did, what happened, and what you expected.<span class="pp">ما فعلتُه: [الخطوات]. ما حدث: [النتيجة]. ما توقّعتُه: [الصحيح]. ابحث عن السبب واشرحه لي قبل أيّ تعديل.¦What I did: [steps]. What happened: [result]. What I expected: [correct result]. Find the cause and explain it to me before changing anything.</span></span></li>
+      <li><b>اطلب السبب قبل الحلّ¦Ask for the cause before the fix</b><span class="d">الحلّ دون فهم السبب يُخفي الخطأ ولا يزيله.¦A fix without the cause hides the bug; it does not remove it.</span></li>
+      <li><b>جرِّب الإصلاح¦Test the fix</b><span class="d">الخطوات نفسها، ثم جرِّب ما حولها.¦The same steps, then try what is around them.</span></li>
+      <li><b>احفظ أو تراجع¦Commit or roll back</b><span class="d">نجح: احفظ نسخة. فشل: ارجع إلى النسخة السابقة وأعِد الوصف.¦It worked: commit. It failed: go back to the previous version and describe it again.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>من اللعبة إلى المتجر¦From the game to the store <span class="en">Store Release</span></h3>
+    <ol class="guide">
+      <li><b>حساب المطوّر¦Developer account</b><span class="d">حساب في Google Play، وآخر في App Store.¦An account on Google Play, and another on the App Store.</span></li>
+      <li><b>ابنِ النسخة¦Make the build</b><span class="d">ملف AAB لأندرويد، وأرشيف عبر Xcode لـiOS.¦An AAB file for Android, and an archive through Xcode for iOS.</span></li>
+      <li><b>جهِّز صفحة المتجر¦Prepare the store page</b><span class="d">أيقونة ولقطات شاشة ووصف قصير. التفاصيل في فصل المتجر.¦An icon, screenshots and a short description. Details are in the store chapter.</span></li>
+      <li><b>انشر سياسة الخصوصية¦Publish a privacy policy</b><span class="d">صفحة تشرح ما تجمعه اللعبة من بيانات.¦A page explaining what data the game collects.</span></li>
+      <li><b>اختبار مغلق¦Closed test</b><span class="d">عدد قليل من المختبِرين قبل الجميع.¦A few testers before everyone.</span></li>
+      <li><b>أطلِق وتابِع¦Launch and follow up</b><span class="d">راقب الانهيارات والتقييمات في الأسبوع الأوّل.¦Watch crashes and reviews in the first week.</span></li>
+    </ol>
+  </div>
+  <!-- guides added 2026-12-17: 3D pipelines and learning -->
+  <div class="panel">
+    <h3>مجسّم ثلاثي الأبعاد من الصورة إلى اللعبة¦A 3D model from picture to game <span class="en">3D Model Pipeline</span></h3>
+    <ol class="guide">
+      <li><b>حدِّد النمط والميزانية¦Set the style and the budget</b><span class="d">نمط واحد لكل المجسّمات، وحدّ أعلى للمثلّثات وأبعاد الملامس، قبل أيّ توليد.¦One style for all models, and a limit on triangles and texture sizes, before generating anything.<span class="pp">أريد مجسّمات لعبة هاتف بنمط [النمط]. اقترح Triangle Budget وأبعاد الملامس لكلٍّ من: الشخصية الرئيسية، والعدوّ، والعنصر الصغير، وقطعة البيئة.¦I want models for a mobile game in the [style] style. Suggest a Triangle Budget and texture sizes for each of: the main character, an enemy, a small prop, and an environment piece.</span></span></li>
+      <li><b>جهِّز صورة نظيفة¦Prepare a clean image</b><span class="d">عنصر واحد كامل في وسط الصورة، بخلفية بيضاء وإضاءة مسطّحة بلا ظلال قويّة.¦One whole item in the middle of the picture, on a white background with flat lighting and no strong shadows.<span class="pp">ارسم [العنصر] وحده كاملًا في وسط الصورة، من زاوية ثلاثة أرباع، بخلفية بيضاء وإضاءة مسطّحة بلا ظلال. لا تقصّ أيّ جزء منه.¦Draw [item] alone and whole in the middle of the picture, from a three-quarter angle, on a white background with flat lighting and no shadows. Do not crop any part of it.</span></span></li>
+      <li><b>ولِّد المجسّم¦Generate the model</b><span class="d">ارفع الصورة إلى أداة Image-to-3D، واختر أعلى جودة، ونزِّل النتيجة بصيغة GLB.¦Upload the image to an Image-to-3D tool, pick the highest quality, and download the result as GLB.</span></li>
+      <li><b>افحصه من كل الجهات¦Inspect it from every side</b><span class="d">أدِره ببطء وابحث عن ثقوب وأوجه مقلوبة وأجزاء ملتصقة لا يصحّ التصاقها.¦Turn it slowly and look for holes, flipped faces, and parts fused together that should not be.<span class="pp">افحص هذا المجسّم واكتب تقريرًا قصيرًا: عدد المثلّثات، وهل هو Watertight Mesh، وهل فيه Flipped Normals أو N-gon، وعدد الخامات وأبعاد ملامسها.¦Inspect this model and write a short report: the triangle count, whether it is a Watertight Mesh, whether it has Flipped Normals or an N-gon, and the number of materials and their texture sizes.</span></span></li>
+      <li><b>خفِّفه للهاتف¦Lighten it for a phone</b><span class="d">Decimation للعناصر الثابتة، و Retopology لكل ما سيتحرّك. ثم اخبز التفاصيل في Normal Map.¦Decimation for static props, Retopology for anything that will move. Then bake the detail into a Normal Map.<span class="pp">خفِّف هذا المجسّم إلى [العدد] مثلّث مع الحفاظ على شكله الخارجي، واخبز تفاصيل النسخة الأصلية في Normal Map بالأبعاد 1024×1024.¦Lighten this model to [number] triangles while keeping its outline, and bake the detail of the original into a Normal Map at 1024×1024.</span></span></li>
+      <li><b>ثبِّت المقياس ونقطة الارتكاز¦Fix the scale and the pivot</b><span class="d">وحدة واحدة تساوي مترًا، ونقطة الارتكاز عند القاعدة، ثم Apply Transforms.¦One unit equals one metre, the pivot at the base, then Apply Transforms.</span></li>
+      <li><b>صدِّر واستورد¦Export and import</b><span class="d">GLB أو FBX بمحور أعلى صحيح. ضعه في المحرّك بجانب مكعّب بطول متر لتتأكّد من حجمه.¦GLB or FBX with the right Up Axis. Place it in the engine beside a one-metre cube to check its size.<span class="pp">استورد الملف [الاسم] إلى المشروع، واضبط المقياس ليكون طوله [الطول] مترًا، وأنشئ منه Prefab مع Collider مبسّط.¦Import the file [name] into the project, set the scale so it is [height] metres tall, and make a Prefab from it with a simple Collider.</span></span></li>
+      <li><b>اختبره داخل اللعبة¦Test it inside the game</b><span class="d">بإضاءة المشهد الحقيقية ومن مسافة الكاميرا الحقيقية، وعلى الهاتف لا على الحاسوب فقط.¦Under the real scene lighting and from the real camera distance, on the phone and not only on the computer.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>شخصية ثلاثية الأبعاد تتحرّك¦A 3D character that moves <span class="en">3D Character Pipeline</span></h3>
+    <ol class="guide">
+      <li><b>ارسم ورقة الدوران¦Draw the turnaround sheet</b><span class="d">أمام وجانب وخلف في وقفة A-Pose أو T-Pose، بالحجم نفسه.¦Front, side and back in an A-Pose or a T-Pose, at the same size.<span class="pp">ارسم Turnaround Sheet لهذه الشخصية في A-Pose: أمام وجانب وخلف، بالحجم نفسه، على خلفية بيضاء، والأصابع متباعدة والذراعان بعيدتان عن الجسم.¦Draw a Turnaround Sheet of this character in an A-Pose: front, side and back, at the same size, on a white background, with the fingers apart and the arms away from the body.</span></span></li>
+      <li><b>ولِّد المجسّم ونظِّفه¦Generate the model and clean it</b><span class="d">اتبع الدليل السابق حتى خطوة التخفيف. الشخصية تحتاج Retopology برباعيات، لا Decimation.¦Follow the previous guide up to the lightening step. A character needs Retopology with quads, not Decimation.</span></li>
+      <li><b>ابنِ الهيكل¦Build the rig</b><span class="d">هيكل بشري قياسي بأداة Auto-rigging أو يدويًّا، وعظمة الجذر عند القدمين.¦A standard humanoid skeleton, by an Auto-rigging tool or by hand, with the root bone at the feet.</span></li>
+      <li><b>اختبر الانثناء¦Test the bending</b><span class="d">اثنِ الكوع والركبة والكتف إلى أقصاها. إن انكسر السطح فأصلِح Weight Painting.¦Bend the elbow, the knee and the shoulder all the way. If the surface collapses, fix the Weight Painting.<span class="pp">اثنِ كل مفصل في الشخصية إلى أقصى زاوية وصوِّر النتيجة، ثم أصلِح Weight Painting في كل موضع ينكسر فيه السطح أو يفقد حجمه.¦Bend every joint of the character to its limit and capture the result, then fix the Weight Painting wherever the surface collapses or loses volume.</span></span></li>
+      <li><b>أضِف الحركات¦Add the animations</b><span class="d">ابدأ بأربع: وقوف، ومشي، وجري، وقفز. انقل الجاهز منها بطريقة Animation Retargeting.¦Start with four: idle, walk, run and jump. Bring in ready ones by Animation Retargeting.<span class="pp">أضِف للشخصية حركات: Idle و Walk و Run و Jump، كلّها تتكرّر بلا قفزة ظاهرة، وبسرعة 30 إطارًا في الثانية.¦Give the character these animations: Idle, Walk, Run and Jump, all looping with no visible jump, at 30 frames per second.</span></span></li>
+      <li><b>صدِّر إلى المحرّك¦Export to the engine</b><span class="d">FBX واحد فيه المجسّم والهيكل والحركات. في المحرّك اختر Humanoid Rig وجرِّب كل حركة.¦One FBX with the mesh, the rig and the animations. In the engine choose Humanoid Rig and try every animation.</span></li>
+      <li><b>اربطها بالتحكّم¦Connect it to the controls</b><span class="d">اطلب من الوكيل ربط الحركات بحالة اللاعب، وراقب انزلاق القدمين عند المشي.¦Ask the agent to connect the animations to the player state, and watch for feet sliding while walking.<span class="pp">اربط حركات الشخصية بالتحكّم: Idle عند التوقّف، و Walk ثم Run بحسب السرعة، و Jump عند القفز، بانتقال ناعم مدّته 0.15 ثانية.¦Connect the character animations to the controls: Idle when stopped, Walk then Run by speed, Jump when jumping, with a smooth 0.15 second blend.</span></span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>خطّة تعلّم في أربعة أسابيع¦A four-week learning plan <span class="en">Learning Path</span></h3>
+    <ol class="guide">
+      <li><b>الأسبوع الأوّل: الأساس¦Week one: the basics</b><span class="d">اقرأ فصول الذكاء الاصطناعي والمحرّكات، وجهِّز أدواتك، وشغِّل مشروعًا فارغًا على هاتفك.¦Read the AI and engine chapters, set up your tools, and run an empty project on your phone.</span></li>
+      <li><b>الأسبوع الثاني: لعبة بالمربّعات¦Week two: a game in boxes</b><span class="d">اقرأ تصميم اللعب والمراحل. ابنِ الحلقة الأساسية بمربّعات ملوّنة حتى تصير ممتعة.¦Read game design and level design. Build the core loop with coloured boxes until it is fun.</span></li>
+      <li><b>الأسبوع الثالث: الشكل¦Week three: the look</b><span class="d">اقرأ فصول الفنّ والواجهة. ثبِّت نمطًا واحدًا، واستبدل المربّعات برسوم أو مجسّمات.¦Read the art and interface chapters. Lock one style, and replace the boxes with drawings or models.</span></li>
+      <li><b>الأسبوع الرابع: الإحساس والنشر¦Week four: feel and release</b><span class="d">اقرأ الحركة والصوت والاختبار والمتجر. أضِف الإحساس، وانشر نسخة تجريبية مغلقة.¦Read motion, audio, testing and store. Add the feel, and release a closed test build.</span></li>
+      <li><b>عشرة مصطلحات كل يوم¦Ten terms a day</b><span class="d">افتح فصل مرحلتك، واقرأ عشر بطاقات، ثم جرِّب صفحة «اختبار».¦Open the chapter of your stage, read ten cards, then try the Quiz page.</span></li>
+      <li><b>طبِّق ما قرأته في اليوم نفسه¦Apply what you read the same day</b><span class="d">انسخ جملة واحدة على الأقلّ إلى أداتك، وانظر ماذا تغيّر في لعبتك.¦Copy at least one phrase into your tool, and see what changed in your game.</span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>اجعل الذكاء الاصطناعي معلّمك¦Make AI your teacher <span class="en">Learning with AI</span></h3>
+    <ol class="guide">
+      <li><b>اطلب شرحًا على قدر مستواك¦Ask for an explanation at your level</b><span class="d">اذكر أنّك مبتدئ، واطلب مثالًا من لعبة تعرفها.¦Say that you are a beginner, and ask for an example from a game you know.<span class="pp">اشرح لي [المصطلح] كأنّي مبتدئ لم يكتب كودًا من قبل، في ثلاث جمل، مع مثال من لعبة هاتف مشهورة، ومتى أحتاج إليه في لعبتي.¦Explain [term] to me as a beginner who has never written code, in three sentences, with an example from a well-known mobile game, and when I would need it in my game.</span></span></li>
+      <li><b>اطلب خطّة قبل التنفيذ¦Ask for a plan before the work</b><span class="d">ليشرح لك الوكيل ما سيفعله ولماذا، قبل أن يغيّر أيّ ملف.¦So the agent explains what it will do and why, before it changes any file.<span class="pp">قبل أن تنفّذ: اشرح لي الخطّة في خطوات قصيرة، وما الذي سيتغيّر في اللعبة بعد كل خطوة، وكيف أتأكّد منه بنفسي.¦Before you start: explain the plan to me in short steps, what will change in the game after each step, and how I can check it myself.</span></span></li>
+      <li><b>اسأل عن السبب بعد كل تغيير¦Ask why after every change</b><span class="d">لا تكتفِ بأنّ التغيير يعمل. افهم ما الذي تغيّر.¦Do not stop at "it works". Understand what changed.<span class="pp">اشرح لي ما غيّرته الآن بلغة بسيطة: ما المشكلة، وما الحلّ، وما المصطلح الذي يصفه، لأتعلّمه.¦Explain what you just changed in plain language: what the problem was, what the fix is, and which term describes it, so I learn it.</span></span></li>
+      <li><b>اطلب اختبارًا قصيرًا¦Ask for a short quiz</b><span class="d">خمسة أسئلة عمّا تعلّمته اليوم، سؤالًا بعد سؤال.¦Five questions about what you learned today, one at a time.<span class="pp">اختبرني في خمسة أسئلة عن [الموضوع]، سؤالًا واحدًا في كل مرّة، وصحِّح إجابتي واشرح الخطأ قبل السؤال التالي.¦Quiz me with five questions on [topic], one at a time, and correct my answer and explain the mistake before the next question.</span></span></li>
+      <li><b>اطلب مراجعة لعملك¦Ask for a review of your work</b><span class="d">أرفِق لقطة شاشة واطلب ثلاث ملاحظات مرتّبة بالأهمّية.¦Attach a screenshot and ask for three notes in order of importance.<span class="pp">هذه لقطة من لعبتي. اذكر أهمّ ثلاثة أشياء أحسّنها، مرتّبةً بالأهمّية، واذكر لكلٍّ منها المصطلح الصحيح والجملة التي أطلبه بها.¦This is a screenshot of my game. Name the three most important things to improve, in order of importance, and for each give the right term and the phrase to ask for it.</span></span></li>
+    </ol>
+  </div>
