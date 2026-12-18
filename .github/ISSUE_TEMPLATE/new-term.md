@@ -1,13 +1,13 @@
 ---
-name: New term · مصطلح جديد
-about: Suggest a term that is missing from the reference
+name: مصطلح جديد · New term
+about: اقترِح مصطلحًا ناقصًا من القاموس · Suggest a term that is missing from the dictionary
 labels: new term
 ---
 
-**English term:**
+**المصطلح بالإنجليزية · English term:**
 
-**الاسم بالعربية:**
+**الاسم بالعربية · Arabic name:**
 
-**Explanation in one line (either language):**
+**الشرح في سطر واحد، بأيّ اللغتين · Explanation in one line, in either language:**
 
-**Chapter:**
+**الفصل · Chapter:**

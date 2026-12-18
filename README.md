@@ -1,67 +1,157 @@
-<div dir="rtl">
+<div align="center">
 
-# Gamedemy
+<a href="https://company.loloappspro.com/gamedemy/ar"><img src="docs/img/hero-ar.webp" alt="Gamedemy: قاموس المبتدئين في صناعة الألعاب بالذكاء الاصطناعي" width="100%"></a>
 
-**Gamedemy** قاموس المبتدئين في صناعة الألعاب بالذكاء الاصطناعي: مرجع بصري مفتوح المصدر، بالعربية والإنجليزية، لكل من يصنع لعبة هاتف دون أن يكتب الكود بنفسه.
-لكل مصطلح رسم أو مختبر حيّ يُجرَّب باللمس، وشرح في سطر، وجملة جاهزة تُنسخ إلى أداة الذكاء الاصطناعي.
-
-- **26 فصلًا** بترتيب صناعة اللعبة: أدلّة عملية ومحرّكات الألعاب، ثم العمل مع الذكاء الاصطناعي، ثم الفكرة والفنّ والواجهة والبناء والنشر.
-- **أكثر من 500 مصطلح**، لكلٍّ منها صفحة خاصّة.
-- بحث، وفهرس أبجدي، واختبار، وصفحة «طلبي» تجمع الجمل في طلب واحد.
-- موقع ثابت بلا خادم ولا قاعدة بيانات: يُرفع إلى أيّ استضافة أو مجلّد.
+<a href="README.md"><img src="docs/img/lang-ar-on.png" alt="العربية (اللغة الحالية)" height="44"></a>&nbsp;&nbsp;<a href="README.en.md"><img src="docs/img/lang-en-off.png" alt="Read this page in English" height="44"></a>
 
 </div>
 
-# Gamedemy
+<div dir="rtl">
 
-**Gamedemy** is the beginner's dictionary of making games with AI: an open-source visual reference, in Arabic and English, for anyone making a mobile game without writing the code themselves.
-Every term has a drawing or a hands-on lab, a one-line explanation, and a ready phrase to paste into an AI tool.
+# قاموس المبتدئين في صناعة الألعاب بالذكاء الاصطناعي
 
-- **26 chapters** in the order a game is made: step-by-step guides and game engines, then working with AI, then idea, art, interface, build and launch.
-- **500+ terms**, each with its own page.
-- Search, an A–Z index, a quiz, and a "My brief" page that collects phrases into one prompt.
-- A static site: no server, no database. It can be uploaded to any host or folder.
+تريد أن تصنع لعبة بأدوات الذكاء الاصطناعي، ولا تعرف الكلمات التي تصف بها ما تريد؟
+هذا القاموس يعطيك الكلمة الصحيحة: لكل مصطلح رسم أصلي، وشرح في سطر واحد، وجملة جاهزة تنسخها إلى أداة الذكاء الاصطناعي.
 
-## Build
+القاموس مجاني ومفتوح المصدر، بالعربية والإنجليزية، ومصمَّم للهاتف أوّلًا.
 
-Requirements: Python 3.9+. A full rebuild after content changes also needs [Playwright](https://playwright.dev/python/) with Chrome or Chromium.
+</div>
+
+<div align="center">
+
+<a href="https://company.loloappspro.com/gamedemy/ar"><img src="docs/img/open-ar.png" alt="افتح القاموس" height="60"></a>
+
+</div>
+
+<div dir="rtl">
+
+## كيف يعمل؟
+
+1. **اختر مصطلحك** من الخريطة أو من البحث.
+2. **انسخ جملته الجاهزة** بضغطة واحدة.
+3. **الصقها في أداة الذكاء الاصطناعي** التي تعمل بها.
+
+</div>
+
+<div align="center">
+
+<img src="docs/img/tour-ar.webp" alt="ثلاث شاشات من القاموس: خريطة الفصول، وبطاقات مصوَّرة، وصفحة مصطلح فيها جملة جاهزة" width="100%">
+
+</div>
+
+<div dir="rtl">
+
+## ماذا تجد فيه؟
+
+- **أكثر من 900 مصطلح** في 26 فصلًا، ولكل مصطلح صفحة خاصّة ورسم أصلي.
+- **خريطة واحدة** ترتّب الفصول بترتيب صناعة اللعبة نفسه، من الفكرة إلى المتجر.
+- **جملة جاهزة لكل مصطلح**، وصفحة «طلبي» تجمع الجمل التي اخترتها في طلب واحد.
+- **مشاهد حيّة ثلاثية الأبعاد** يتحكّم فيها القارئ: الروبوت والكاميرا والإضاءة والحركة.
+- **بحث بالعربية والإنجليزية** بنتائج مصوَّرة وتصحيح للخطأ الإملائي.
+- **أدلّة خطوة بخطوة**، وفهرس أبجدي، واختبار قصير.
+- **وضع فاتح ووضع داكن**، وتخطيط خاصّ للشاشات الواسعة.
+
+</div>
+
+<div align="center">
+
+<img src="docs/img/features-ar.webp" alt="ثلاث شاشات أخرى: نتائج البحث، ومشهد حيّ ثلاثي الأبعاد، والوضع الداكن" width="100%">
+
+</div>
+
+<div dir="rtl">
+
+## خريطة الفصول
+
+الفصول 26، موزَّعة على 7 عوالم بترتيب صناعة اللعبة:
+
+| العالم | الفصول |
+| --- | --- |
+| 1. ابدأ من هنا | الأدلّة العملية، محرّكات الألعاب |
+| 2. الذكاء الاصطناعي | العمل مع الذكاء الاصطناعي، صيغ الطلب، أدوات الذكاء الاصطناعي |
+| 3. الفكرة والتخطيط | أنواع الألعاب، تصميم اللعب، تصميم المراحل، وثائق العمل |
+| 4. الفنّ | أنماط الرسم، الشخصيات، البيئة، النماذج ثلاثية الأبعاد، الإضاءة، الكاميرا، الألوان |
+| 5. الواجهة والإحساس | الواجهة، الحركة، الصوت |
+| 6. البناء والاختبار | ملفات التسليم، التقنية، الاختبار |
+| 7. الإطلاق والنموّ | المتجر والنشر، الربح، القياسات، التشغيل بعد الإطلاق |
+
+## لمن هذا القاموس؟
+
+- لمن يصنع أوّل لعبة له بأدوات الذكاء الاصطناعي ولا يكتب الكود بنفسه.
+- لمن يعرف ما يريده ولا يعرف اسمه: يجد الصورة أوّلًا ثم الاسم.
+- لمن يعمل مع رسّام أو مبرمج ويريد أن يتكلّم بلغتهما.
+
+## الخصوصية
+
+الموقع صفحات ثابتة: لا حساب فيه ولا تسجيل.
+الموقع نفسه لا يشغّل أيّ نموذج ذكاء اصطناعي، ولا يرسل ما يكتبه القارئ إلى أيّ خدمة.
+البحث وصفحة «طلبي» يعملان داخل المتصفّح.
+
+## شغّله على جهازك
+
+يكفي Python 3.9 أو أحدث. لا حاجة إلى أيّ حزمة أخرى لتشغيل نسخة محلّية:
+
+</div>
 
 ```bash
-python3 build.py site         # dist/ from the committed snapshots/ — no dependencies, enough to deploy
-python3 build.py app          # build/app.ar.html and build/app.en.html (single-file pages, no dependencies)
-
-pip install playwright
-python3 build.py              # full build after changing content: refreshes snapshots/ and dist/
-LOCAL=1 python3 build.py      # same, with links that open straight from disk
-python3 tools/check.py        # phone-width checks on a LOCAL=1 build
-tools/deploy.sh /path/to/site/folder
+git clone https://github.com/mrAlikhalaf/gamedemy.git
+cd gamedemy
+LOCAL=1 python3 build.py site
+python3 -m http.server --directory dist 8000
 ```
 
-Set `CHROME=/path/to/chrome` if the browser is not found.
-Before publishing, put the site address in `site.json` (`site_url`, for canonical links, `hreflang` and the sitemap) and the repository address (`repo_url`). All links inside the site are relative, so `dist/` works at a domain root or in any sub-folder.
+<div dir="rtl">
 
-## How it is organised
+ثم افتح `http://localhost:8000/ar/index.html` في المتصفّح.
 
-| Path | What it holds |
+باقي الأوامر:
+
+| الأمر | ماذا يفعل |
 | --- | --- |
-| `site.json` | Site name, languages, and the order of chapters |
-| `content/chapters/*.html` | One file per chapter: its panels, labs and card grids |
-| `content/terms/*.json` | Community terms, one file per chapter — the easiest place to contribute |
-| `content/covers.json` | Home-page cover drawings for chapters that open with a lab instead of a card |
-| `src/js/art.js` | The drawings: a small helper language that builds each card's SVG |
-| `src/js/40-labs.js` | The interactive labs |
-| `src/css/` | Styles |
-| `i18n/en.json` | English for the older Arabic text (Arabic string → English string) |
-| `snapshots/` | The rendered chapters and terms, so the site can be rebuilt without a browser |
-| `build.py`, `tools/` | The build, checks and deploy script |
+| `python3 build.py site` | يبني مجلّد `dist` الجاهز للنشر من `snapshots`، بلا متصفّح |
+| `python3 build.py app` | يبني صفحتين منفردتين في `build` للمعاينة السريعة |
+| `python3 build.py` | بناء كامل بعد تغيير المحتوى أو الرسوم، ويحتاج [Playwright](https://playwright.dev/python/) مع Chrome |
+| `LOCAL=1 python3 build.py` | البناء الكامل نفسه بروابط تعمل على جهازك |
+| `python3 tools/check.py` | يفحص الأخطاء والخروج عن عرض شاشة الهاتف، بعد بناء `LOCAL=1` |
+| `tools/deploy.sh /path/to/site/folder` | ينسخ `dist` إلى مجلّد الموقع |
 
-Arabic is the source language. New text is written inline as `عربي¦English`; the build keeps the left side for Arabic and the right side for English.
+قبل النشر ضع في `site.json` عنوان موقعك `site_url` وعنوان المستودع `repo_url`، ثم نفّذ `python3 build.py site`. بهما تُولَّد روابط canonical و hreflang وملفّ `sitemap.xml`.
 
-## Contributing
+## كيف نُظِّم المشروع
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The short version: add an entry to `content/terms/<chapter>.json` and open a pull request, or open an issue with the term you think is missing.
+| المسار | المحتوى |
+| --- | --- |
+| `site.json` | الاسم والوصف واللغات وترتيب الفصول داخل العوالم |
+| `content/chapters` | ملفّ لكل فصل: لوحاته وشبكات بطاقاته |
+| `content/terms` | مصطلحات المساهمين، وهي أسهل طريق لإضافة مصطلح |
+| `content/aliases.json` | الأسماء الأخرى الشائعة للمصطلحات، ليجدها البحث |
+| `src/js/art.js` | الرسوم: دوالّ صغيرة تبني رسم كل بطاقة بصيغة SVG |
+| `src/js3d/scenes.js` | المشاهد الحيّة ثلاثية الأبعاد، مبنيّة على Three.js |
+| `src/css` | المظهر: الألوان في `theme.css`، والخريطة في `map.css` |
+| `i18n/en.json` | ترجمة النصوص العربية القديمة إلى الإنجليزية |
+| `snapshots` | الفصول والمصطلحات بعد رسمها، ليُبنى الموقع بلا متصفّح |
+| `build.py` و `tools` | البناء والفحص والنشر |
+| `docs/img` | صور هذه الصفحة |
 
-## License
+العربية هي لغة المصدر. كل نصّ جديد يُكتب هكذا: `عربي¦English`، فيأخذ البناء الجزء الأوّل للعربية والثاني للإنجليزية.
 
-Code: [MIT](LICENSE). Text and drawings: [CC BY 4.0](LICENSE-CONTENT.md).
-All drawings were made for this reference; none is taken from a published game.
+## ساهم
+
+كل تصحيح وكل مصطلح جديد مرحَّب به، ولا تحتاج إلى خبرة برمجية لإضافة مصطلح.
+اقرأ [دليل المساهمة](CONTRIBUTING.md)، أو افتح [طلبًا جديدًا](https://github.com/mrAlikhalaf/gamedemy/issues/new/choose) بالمصطلح الذي تراه ناقصًا.
+
+## الترخيص
+
+- الكود: [MIT](LICENSE).
+- النصوص والرسوم: [CC BY 4.0](LICENSE-CONTENT.md).
+
+كل الرسوم أُعدّت لهذا المرجع، وليست مأخوذة من ألعاب منشورة.
+
+## عن المشروع
+
+هذا القاموس مشروع من [لولو ابس للبرمجيات](https://company.loloappspro.com/ar/).
+
+- صفحة المنتج: [company.loloappspro.com/ar/products/gamedemy](https://company.loloappspro.com/ar/products/gamedemy)
+- للتواصل: [ali@loloappspro.com](mailto:ali@loloappspro.com)
+
+</div>

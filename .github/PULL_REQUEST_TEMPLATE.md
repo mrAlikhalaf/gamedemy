@@ -1,12 +1,12 @@
-## What changed
+## ما الذي تغيّر؟ · What changed
 
-<!-- One or two lines. A new term? A fixed description? A drawing? -->
+<!-- سطر أو سطران: مصطلح جديد؟ شرح مصحَّح؟ رسم؟ · One or two lines: a new term, a fixed description, a drawing? -->
 
-## Checklist
+## قائمة المراجعة · Checklist
 
-- [ ] Arabic is the source text, in simple Modern Standard Arabic, written as `عربي¦English` in the same text node.
-- [ ] A new term has a drawing, a one-line description and a ready phrase.
-- [ ] Drawings are original: no logos, no known characters, no screenshots of published games.
-- [ ] No prices and no version numbers for tools or engines; names were checked before writing them.
-- [ ] `LOCAL=1 python3 build.py` runs with no errors and `python3 tools/check.py` prints `problems: 0`.
-- [ ] No secrets, keys, private files or server paths.
+- [ ] النصّ العربي هو المصدر، بالفصحى المبسّطة، ومكتوب هكذا: `عربي¦English` · Arabic is the source text, written as `عربي¦English`.
+- [ ] للمصطلح الجديد رسم وشرح في سطر وجملة جاهزة · A new term has a drawing, a one-line description and a ready phrase.
+- [ ] الرسوم أصلية: لا شعارات ولا شخصيات معروفة ولا صور من ألعاب منشورة · Drawings are original: no logos, known characters or screenshots of published games.
+- [ ] لا أسعار ولا أرقام إصدارات للأدوات والمحرّكات · No prices and no version numbers for tools or engines.
+- [ ] نجح `LOCAL=1 python3 build.py` وطبع `python3 tools/check.py` السطر `problems: 0` · The build runs and the check prints `problems: 0`.
+- [ ] لا أسرار ولا مفاتيح ولا ملفات خاصّة · No secrets, keys or private files.

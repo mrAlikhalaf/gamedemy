@@ -1,20 +1,24 @@
-# Contributing · المساهمة
+<div align="center">
 
-<div dir="rtl">
-
-أهلًا بكل تصحيح وكل مصطلح جديد. لا تحتاج إلى خبرة برمجية لإضافة مصطلح.
+<a href="CONTRIBUTING.md"><img src="docs/img/lang-ar-on.png" alt="العربية (اللغة الحالية)" height="44"></a>&nbsp;&nbsp;<a href="CONTRIBUTING.en.md"><img src="docs/img/lang-en-off.png" alt="Read this page in English" height="44"></a>
 
 </div>
 
-Corrections and new terms are welcome. You do not need to be a programmer to add a term.
+<div dir="rtl">
 
-## 1. Suggest a term · اقترِح مصطلحًا
+# المساهمة في Gamedemy
 
-Open an issue with: the English term, its Arabic name, a one-line explanation, and the chapter it belongs to.
+أهلًا بكل تصحيح وكل مصطلح جديد. لا تحتاج إلى خبرة برمجية لإضافة مصطلح.
 
-## 2. Add a term yourself · أضِف المصطلح بنفسك
+## 1. اقترِح مصطلحًا
 
-Each chapter can have a file `content/terms/<chapter-id>.json` (chapter ids are listed in `site.json`). Add an entry:
+افتح [طلبًا جديدًا](https://github.com/mrAlikhalaf/gamedemy/issues/new/choose) واكتب فيه: المصطلح بالإنجليزية، واسمه بالعربية، وشرحه في سطر واحد، والفصل الذي ينتمي إليه.
+
+## 2. أضِف المصطلح بنفسك
+
+لكل فصل ملفّ اختياري داخل المجلّد `content/terms`، واسمه معرّف الفصل، مثل `design.json`. معرّفات الفصول مكتوبة في `site.json`. أضِف إليه مدخلًا بهذا الشكل:
+
+</div>
 
 ```json
 {
@@ -32,21 +36,39 @@ Each chapter can have a file `content/terms/<chapter-id>.json` (chapter ids are 
 }
 ```
 
-- `prompt` is optional: the ready phrase a reader copies into their AI tool. If you leave it out, the description is used.
-- `svg` is optional: the inside of an SVG drawn on a 160×100 board (change it with `"viewBox"`). You can reuse the shared robot with `<use href='#robot' x='..' y='..' width='..' height='..'/>`. Without `svg`, the term's first letter is shown until someone draws it.
+<div dir="rtl">
 
-Then run `python3 build.py app` and open `build/app.ar.html` to see your card, and open a pull request.
+- الحقل `prompt` اختياري: هو الجملة الجاهزة التي ينسخها القارئ إلى أداة الذكاء الاصطناعي. إن تركته استُعمل الشرح مكانه.
+- الحقل `svg` اختياري: هو محتوى رسم SVG على لوحة مقاسها <bdi dir="ltr">160×100</bdi>، ويتغيّر المقاس بالحقل `viewBox`. من دون `svg` يظهر الحرف الأوّل من المصطلح إلى أن يرسمه أحد.
+- تستطيع استعمال الروبوت المشترك في رسمك بهذا السطر:
 
-## 3. Rules · القواعد
+</div>
 
-1. One line that a non-programmer can follow. No jargon inside the explanation of jargon.
-2. Original drawings only: nothing traced or taken from a published game, and no brand logos or known characters.
-3. Arabic in Modern Standard Arabic (الفصحى); the English term spelled as the industry spells it.
-4. Both languages, always. A term with one language is not merged.
-5. Tool and product names go stale quickly: describe the kind of tool, and keep named examples to the "examples" list in the AI tools chapter, with the month they were checked.
+```html
+<use href='#robot' x='..' y='..' width='..' height='..'/>
+```
 
-## 4. Bigger changes · تعديلات أكبر
+<div dir="rtl">
 
-New chapters, new labs and changes to the build are welcome too — open an issue first so we can agree on the shape before you spend time on it.
+ثم نفّذ `python3 build.py app` وافتح الملفّ `build/app.ar.html` لترى بطاقتك، ثم أرسل تعديلك في Pull Request جديد.
 
-By contributing you agree that your code is released under the MIT license and your text and drawings under CC BY 4.0.
+## 3. القواعد
+
+1. سطر واحد يفهمه من لا يبرمج. لا مصطلحات غامضة داخل شرح المصطلح.
+2. الرسوم أصلية فقط: لا شيء منقول من لعبة منشورة، ولا شعارات ولا شخصيات معروفة.
+3. العربية بالفصحى المبسّطة، والمصطلح الإنجليزي كما يكتبه أهل الصناعة.
+4. اللغتان معًا دائمًا. المصطلح المكتوب بلغة واحدة لا يُقبَل.
+5. أسماء الأدوات والمنتجات تتغيّر بسرعة: صِف نوع الأداة، واجعل الأسماء في قائمة الأمثلة بفصل أدوات الذكاء الاصطناعي مع شهر المراجعة. لا أسعار ولا أرقام إصدارات.
+6. لا أسرار ولا مفاتيح ولا ملفات خاصّة في أيّ مساهمة.
+
+## 4. تعديلات أكبر
+
+الفصول الجديدة والمختبرات الجديدة وتعديلات البناء مرحَّب بها أيضًا. افتح طلبًا أوّلًا لنتّفق على الشكل قبل أن تبذل وقتك.
+
+قبل إرسال تعديل كبير نفّذ `LOCAL=1 python3 build.py` ثم `python3 tools/check.py`، ويجب أن يطبع الفحص `problems: 0`.
+
+## الترخيص
+
+بمساهمتك توافق على نشر الكود بترخيص MIT، والنصوص والرسوم بترخيص CC BY 4.0.
+
+</div>
