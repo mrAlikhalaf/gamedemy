@@ -15,6 +15,7 @@ Some chapters adapt ideas, in our own words and with our own drawings, from thes
 
 - [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills),
   Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors, licensed under the
-  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Used for: the enemy AI chapter, the
-  game jam chapter, and the tiles section of the level design chapter. No text was copied; the ideas
+  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Used for: the enemy AI, game jam and
+  Roblox chapters, the tiles section of the level design chapter, and the six genre sections added
+  to the genres chapter. No text was copied; the ideas
   were rewritten and changed.
