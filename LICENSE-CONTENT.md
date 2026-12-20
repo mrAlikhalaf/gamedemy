@@ -8,3 +8,13 @@ You may share and adapt them for any purpose, including commercially, as long as
 credit, link to the license, and say whether you made changes.
 
 Suggested credit: "Gamedemy, by Ali Khalaf and contributors, CC BY 4.0."
+
+## Sources and credits
+
+Some chapters adapt ideas, in our own words and with our own drawings, from these open projects:
+
+- [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills),
+  Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors, licensed under the
+  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Used for: the enemy AI chapter, the
+  game jam chapter, and the tiles section of the level design chapter. No text was copied; the ideas
+  were rewritten and changed.

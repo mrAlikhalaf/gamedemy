@@ -9,3 +9,24 @@
   <div class="grid" data-g="lvl3"></div>
   <h3 class="sub">التحدّي والمكافأة¦Challenge and reward</h3>
   <div class="grid" data-g="lvl4"></div>
+  <h3 class="sub">البلاطات في Godot و Unity¦Tiles in Godot and Unity</h3>
+  <div class="grid" data-g="lvl5"></div>
+  <div class="panel">
+    <h3>أوّل مرحلة بالبلاطات في Godot¦Your first tile level in Godot</h3>
+    <ol class="guide">
+      <li><b>أضِف طبقة بلاطات¦Add a tile layer</b><span class="d">عقدة TileMapLayer لكل طبقة: خلفية، وجدران، وزينة.¦One TileMapLayer node per layer: background, walls, decoration.</span></li>
+      <li><b>أنشئ طقم البلاطات¦Create the tileset</b><span class="d">اسحب صورة البلاطات إلى الطقم، وحدّد مقاس البلاطة، فتُقطَّع وحدها.¦Drag the tile image into the tileset and set the tile size; it is cut up by itself.</span></li>
+      <li><b>أضِف التصادم¦Add collision</b><span class="d">طبقة فيزياء في الطقم، ثم ارسم شكلًا على كل بلاطة صلبة.¦A physics layer in the tileset, then draw a shape on every solid tile.</span></li>
+      <li><b>ارسم المرحلة¦Paint the level</b><span class="d">بالفرشاة أو بالتضاريس، فتظهر الحوافّ وحدها.¦With the brush or with terrains, so the edges appear by themselves.<span class="pp">في Godot: أنشئ TileMapLayer للأرض بطقم بلاطات مقاس كل بلاطة 16، وأضِف تصادمًا وTerrain للأرض، وارسم مرحلة قصيرة للتجربة.¦In Godot: create a TileMapLayer for the ground with a 16-pixel tileset, add collision and a Terrain for the ground, and paint a short test level.</span></span></li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>أوّل مرحلة بالبلاطات في Unity¦Your first tile level in Unity</h3>
+    <ol class="guide">
+      <li><b>أنشئ الشبكة والخريطة¦Create the grid and the map</b><span class="d">شبكة Grid واحدة، وتحتها Tilemap لكل طبقة.¦One Grid, with a Tilemap under it for each layer.</span></li>
+      <li><b>قطّع الصورة¦Slice the image</b><span class="d">قطّع صورة البلاطات في محرّر الصور، ثم اسحبها إلى لوحة البلاطات.¦Slice the tile image in the Sprite Editor, then drag it into the Tile Palette.</span></li>
+      <li><b>ارسم المرحلة¦Paint the level</b><span class="d">تأكّد أنّ الطبقة المختارة في اللوحة هي التي تريد الرسم عليها.¦Make sure the palette's active layer is the one you want to paint on.</span></li>
+      <li><b>أضِف التصادم ودمجه¦Add and merge collision</b><span class="d">تصادم للخريطة، ثم دمج التصادم حتى لا يعلق البطل بين البلاطات.¦A collider for the map, then a composite collider so the hero does not snag between tiles.<span class="pp">في Unity: أضِف Tilemap Collider 2D إلى طبقة الجدران مع Composite Collider 2D وجسم فيزيائي ثابت، حتى يصير التصادم شكلًا واحدًا.¦In Unity: add a Tilemap Collider 2D to the walls layer with a Composite Collider 2D and a static Rigidbody 2D, so the collision becomes one shape.</span></span></li>
+    </ol>
+  </div>
+  <p class="note">قسم البلاطات مقتبس بتصرّف وبكلماتنا من مشروع awesome-gamedev-agent-skills (رخصة Apache-2.0). روجعت أسماء الأدوات في 2026-12-20.¦The tiles section is adapted in our own words from the awesome-gamedev-agent-skills project (Apache-2.0 licence). Tool names reviewed 2026-12-20.</p>

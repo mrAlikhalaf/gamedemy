@@ -21,7 +21,8 @@
       "title": "ابدأ من هنا¦Start here",
       "chapters": [
         "guides",
-        "engines"
+        "engines",
+        "jam"
       ]
     },
     {
@@ -66,6 +67,7 @@
       "chapters": [
         "assets",
         "tech",
+        "enemy-ai",
         "testing"
       ]
     },

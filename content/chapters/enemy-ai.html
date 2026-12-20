@@ -1,0 +1,21 @@
+  <div class="ch-head"><span class="no">{{no}}</span>
+    <h2>ذكاء الأعداء¦Enemy AI <span class="en">Enemy AI</span></h2>
+    <p>كيف يقرّر العدوّ ماذا يفعل، ولماذا يبدو أحيانًا غبيًّا أو غشّاشًا.¦How an enemy decides what to do, and why it sometimes looks dumb or like a cheat.</p>
+  </div>
+  <h3 class="sub">طرق اتّخاذ القرار¦Ways to decide</h3>
+  <div class="grid" data-g="ai1"></div>
+  <div class="panel" data-p="قارن لي بين آلة الحالات وشجرة السلوك وتقييم المنفعة لأعداء لعبتي: [وصف الأعداء]. اقترح الأبسط الذي يكفي، وابدأ به.¦Compare a state machine, a behavior tree and utility scoring for my game's enemies: [enemy description]. Suggest the simplest one that is enough, and start with it.">
+    <h3>أيّها تختار؟¦Which one to choose?</h3>
+    <p>ابدأ بالأبسط، ولا تنتقل إلى غيره إلّا حين يضيق بك.¦Start with the simplest, and move on only when it gets too tight.</p>
+    <ul class="mean">
+      <li><i style="background:#4D7CFE"></i><b>آلة الحالات¦State machine</b><span>من 2 إلى 6 حالات واضحة: باب، أو برج، أو حارس بسيط.¦2 to 6 clear states: a door, a turret or a simple guard.</span></li>
+      <li><i style="background:#B06BFF"></i><b>شجرة السلوك¦Behavior tree</b><span>سلوكيات كثيرة مرتّبة بالأولوية، تتكرّر بين أنواع الأعداء.¦Many behaviours ordered by priority, shared across enemy types.</span></li>
+      <li><i style="background:#FFC83D"></i><b>تقييم المنفعة¦Utility scoring</b><span>موازنة بين خيارات: أيّ هدف أهاجم؟ أعالج نفسي أم أهاجم؟¦Weighing options: which target to attack? Heal or attack?</span></li>
+      <li><i style="background:#2EC4B6"></i><b>الخليط الشائع¦The common mix</b><span>آلة حالات للوضع العامّ، وشجرة سلوك داخل حالة القتال.¦A state machine for the overall mode, with a behavior tree inside combat.</span></li>
+    </ul>
+  </div>
+  <h3 class="sub">الحواسّ والحركة¦Senses and movement</h3>
+  <div class="grid" data-g="ai2"></div>
+  <h3 class="sub">أخطاء شائعة وعلاجها¦Common mistakes and fixes</h3>
+  <div class="grid" data-g="ai3"></div>
+  <p class="note">الفكرة مقتبسة بتصرّف وبكلماتنا من مشروع awesome-gamedev-agent-skills (رخصة Apache-2.0). روجعت في 2026-12-20.¦Ideas adapted in our own words from the awesome-gamedev-agent-skills project (Apache-2.0 licence). Reviewed 2026-12-20.</p>
