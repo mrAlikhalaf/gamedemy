@@ -150,3 +150,9 @@ main .grid .card .meta{padding:0 6px}
 #first-game{counter-reset:fg}
 .grid[data-g^="fg"] .card{counter-increment:fg}
 .grid[data-g^="fg"] .card h4::before{content:counter(fg);display:inline-block;min-width:22px;height:22px;margin-inline-end:7px;padding:0 5px;border-radius:11px;background:var(--gold);color:#3A1D45;font:700 12px/22px var(--display);text-align:center;vertical-align:2px}
+
+/* the longer explanation of a term (content/more.json) */
+.term .more{margin:18px 0;padding:18px 20px 20px;border-radius:22px;background:var(--surface);box-shadow:0 4px 0 var(--shade)}
+.term .more h2{margin:0 0 8px;font:700 19px/1.5 var(--display)}
+.term .more h3{margin:14px 0 2px;font:600 15px/1.6 var(--display);color:var(--accent)}
+.term .more p{margin:0;font-size:16px;line-height:1.85}

@@ -135,6 +135,24 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+MORE = json.loads(read('content/more.json'))  # longer explanations of the terms people search for most, by English name
+PRODUCTS = {'Unity', 'Godot', 'Unreal Engine', 'GameMaker', 'Construct', 'Defold', 'Cocos Creator', 'Phaser', 'itch.io', 'butler'}
+
+
+def question(lang, chapter, term):
+    """The page title of a term as the question people type into a search engine; '' when the name does not fit one (guides, steps)."""
+    name, en = term['name'], term['en']
+    if chapter in ('guides', 'first-game') or re.search('[?؟:]', name + en):
+        return ''
+    if lang == 'ar':
+        both = name if name.lower() == en.lower() else '%s (%s)' % (name, en)
+        return ('ما هو %s؟' % en if en in PRODUCTS else 'ما معنى %s؟' % both) + ' شرح بالصور'
+    if en in PRODUCTS:
+        return 'What Is %s?' % en
+    plural = en.endswith('s') and not re.search(r'(ss|us|is|as|ics|Sports)$|^(Remove|Restore|Apply) ', en)
+    return 'What %s %s Mean in %s?' % ('Do' if plural else 'Does', en, 'AI' if chapter.startswith('ai-') else 'Games')
+
+
 def strip_ids(s):
     return re.sub(r'\sid="[^"]*"', '', s)
 
@@ -368,10 +386,16 @@ class Site:
     def terms(self):
         lang, T = self.lang, self.T
         flat = [(c, t) for c in self.data['chapters'] for t in c['terms']]
+        twice = {}  # a term that stands in two chapters carries the chapter in its title, so no two titles are the same
+        for c, t in flat:
+            twice[t['en'].lower()] = twice.get(t['en'].lower(), 0) + 1
         for n, (c, t) in enumerate(flat):
             second = t.get('alt') or (t['en'] if t['name'].lower() != t['en'].lower() else '')
             h1 = '%s%s' % (esc(t['name']), ' <span class="en"%s>%s</span>' % (' lang="ar" dir="rtl"' if t.get('alt') else '', esc(second)) if second else '')
             desc = t['desc'] or t['p'] or c['intro']
+            more = MORE.get(t['en'])
+            extra = ('<section class="more"><h2>%s</h2><p>%s</p><h3>%s</h3><p>%s</p><h3>%s</h3><p>%s</p></section>' % (
+                esc(T(more['title'])), esc(T(more['answer'])), T('مثال¦Example'), esc(T(more['example'])), T('متى تستعمله؟¦When to use it'), esc(T(more['when'])))) if more else ''
             block = c['blocks'][t['b']] if t['b'] >= 0 else ''
             if block and t['card']:
                 block = '<div class="card solo">%s</div>' % block
@@ -398,14 +422,17 @@ class Site:
             top = '<div class="ch-top"><a class="pillb" href="../%s" aria-label="%s">%s</a><a class="wchip" href="../%s">%s</a></div>' % (
                 IDX, esc(c['title']), BACK, IDX, T('%s · %s من %s¦%s · %s of %s') % (esc(c['title']), '<b>%d</b>' % (c['terms'].index(t) + 1), '<b>%d</b>' % len(c['terms'])))
             content = ('<article class="term">\n%s\n%s\n<h1>%s</h1>\n<p class="tdesc">%s</p>\n%s\n%s\n<p><a class="btn ghost" href="../%s#%s">%s</a></p>\n%s\n%s\n</article>' % (
-                           top, block if t['card'] else '', h1, esc(desc), phrase, '' if t['card'] else block, IDX, t['anchor'],
+                           top, block if t['card'] else '', h1, esc(desc), phrase + extra, '' if t['card'] else block, IDX, t['anchor'],
                            T('اعرضه داخل الفصل¦See it in the chapter'), related, nav))
             both = t['name'] + (' (%s)' % t['en'] if t['name'].lower() != t['en'].lower() else '')
-            title = '%s — %s — %s' % (both, c['title'], self.brand)
+            ask = T(more['title']) if more else question(lang, c['id'], t)
+            title = '%s — %s' % (ask or both, c['title'] if twice[t['en'].lower()] > 1 or not ask else self.brand)
+            if len(title) > 65 and twice[t['en'].lower()] == 1:
+                title = ask or '%s — %s' % (both, self.brand)
             if len(title) > 65:
-                title = '%s — %s' % (both, self.brand)
+                title = title.replace(' شرح بالصور', '')
             # the search snippet: the term itself first, so terms that share one panel text still differ, then where it belongs
-            meta = '%s: %s' % (both, desc)
+            meta = T(more['answer']) if more else '%s: %s' % (both, desc)
             sep = ' ' if meta[-1] in '.!?؟…' else '. '
             for suf in (T('من فصل «%s» في Gamedemy، قاموس صناعة الألعاب بالذكاء الاصطناعي.¦From the %s chapter of Gamedemy, the dictionary of making games with AI.'),
                         T('من فصل «%s» في قاموس Gamedemy.¦From the %s chapter of Gamedemy.')):
@@ -416,7 +443,7 @@ class Site:
                 meta = meta[:157].rsplit(' ', 1)[0].rstrip('،,;:.') + '…'
             self.page('%s/%s/%s/' % (lang, c['id'], t['slug']), title, meta, content, 'home', '', ' data-ch="%s" data-term="%s"' % (c['id'], t['slug']), c['id'],
                       ld=lambda S, c=c, t=t, desc=desc: [dict({
-                          '@type': 'DefinedTerm', '@id': S.url('%s/%s/%s/' % (lang, c['id'], t['slug'])) + '#term', 'name': t['name'], 'description': desc,
+                          '@type': 'DefinedTerm', '@id': S.url('%s/%s/%s/' % (lang, c['id'], t['slug'])) + '#term', 'name': t['name'], 'description': T(MORE[t['en']]['answer']) if t['en'] in MORE else desc,
                           'inLanguage': lang, 'url': S.url('%s/%s/%s/' % (lang, c['id'], t['slug'])),
                           'inDefinedTermSet': {'@type': 'DefinedTermSet', '@id': S.url('%s/%s/' % (lang, c['id'])) + '#set', 'name': c['title'], 'url': S.url('%s/%s/' % (lang, c['id']))}},
                           **({'alternateName': t['en']} if t['name'].lower() != t['en'].lower() else {})),

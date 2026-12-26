@@ -1,0 +1,122 @@
+{
+ "GameMaker": {
+  "title": "ما هو GameMaker؟ محرّك ألعاب 2D للمبتدئين¦What Is GameMaker? The 2D Game Engine Explained",
+  "answer": "GameMaker محرّك لصنع الألعاب ثنائية الأبعاد. تضع الشخصيات والعناصر في غرف، ثم تحدّد ما يفعله كل عنصر: بالكتابة بلغة GML، أو بترتيب أوامر جاهزة في GML Visual بلا كتابة كود.¦GameMaker is an engine for making 2D games. You place characters and objects in rooms, then decide what each object does: by writing code in its GML language, or by arranging ready-made actions in GML Visual without typing code.",
+  "example": "لعبة منصّات: عنصر للّاعب، وعنصر للأرض، وعنصر للعملة، ولكلٍّ أحداثه مثل «عند الضغط» و«عند التصادم».¦A platformer: one object for the player, one for the ground and one for the coin, each with its own events such as “key pressed” and “collision”.",
+  "when": "اختره للعبة ثنائية الأبعاد تريد إنجازها بسرعة. وإن كانت لعبتك ثلاثية الأبعاد فانظر إلى Unity أو Godot أو Unreal.¦Pick it for a 2D game you want to finish quickly. If your game is 3D, look at Unity, Godot or Unreal instead."
+ },
+ "Physics Engine": {
+  "title": "ما هو محرّك الفيزياء (Physics Engine) في الألعاب؟¦What Is a Physics Engine in Games?",
+  "answer": "محرّك الفيزياء هو الجزء الذي يحرّك الأجسام كما في الواقع: يجذبها إلى الأسفل، ويكتشف متى تتلامس، ويحسب كيف ترتدّ أو تنزلق. أنت تعطي كل جسم شكلًا ووزنًا، وهو يحسب الباقي عشرات المرّات في الثانية.¦A physics engine is the part of a game that moves objects the way the real world does: it pulls them down, detects when they touch, and works out how they bounce or slide. You give each object a shape and a mass, and it does the rest dozens of times per second.",
+  "example": "ترمي كرة على برج من الصناديق فينهار بشكل مختلف كل مرّة، دون أن ترسم حركة الانهيار.¦You throw a ball at a tower of boxes and it collapses differently each time, without anyone animating the fall.",
+  "when": "استعمله للسقوط والدفع والسيارات والألغاز الفيزيائية. أمّا قفزة بطل المنصّات فكثيرًا ما تُكتب يدويًّا لتكون أدقّ في اليد.¦Use it for falling, pushing, vehicles and physics puzzles. A platform hero's jump is often written by hand instead, so it feels more precise."
+ },
+ "Class": {
+  "title": "ما معنى فئة الشخصية (Class) في الألعاب؟¦What Is a Character Class in Games?",
+  "answer": "فئة الشخصية دور جاهز يختاره اللاعب، ويحدّد قدراتها وأسلحتها ونقاط قوّتها وضعفها. اختيار الفئة يعني اختيار طريقة لعب، لا مجرّد شكل.¦A character class is a ready-made role the player picks. It sets the character's abilities, weapons, strengths and weaknesses. Choosing a class means choosing a way to play, not just a look.",
+  "example": "المحارب يتحمّل الضرب ويقاتل عن قرب، والرامي ضعيف التحمّل لكنّه يصيب من بعيد، والمعالج يُبقي الفريق حيًّا.¦The warrior takes hits and fights up close, the archer is fragile but strikes from afar, and the healer keeps the team alive.",
+  "when": "أضِف الفئات حين تغيّر طريقة اللعب فعلًا. ابدأ باثنتين أو ثلاث، ولكلٍّ منها شيء لا تفعله الأخرى.¦Add classes when they truly change how the game is played. Start with two or three, each able to do something the others cannot."
+ },
+ "Live Ops": {
+  "title": "ما معنى التشغيل المستمرّ (Live Ops) في الألعاب؟¦What Is Live Ops in Games?",
+  "answer": "التشغيل المستمرّ هو كل ما تفعله للّعبة بعد إطلاقها: فعاليات، وعروض، ومحتوى جديد، وموازنة، وإصلاحات. هدفه أن يجد اللاعب سببًا للعودة هذا الأسبوع.¦Live ops, short for live operations, is everything done to a game after launch: events, offers, new content, balancing and fixes. The goal is to give players a reason to come back this week.",
+  "example": "فعالية نهاية أسبوع: مرحلة خاصّة، ونقاط مضاعفة، ومكافأة لا تُنال إلا خلال يومين.¦A weekend event: a special level, double points and a reward that can only be earned for two days.",
+  "when": "ابدأ به بعد أن يعود اللاعبون من أنفسهم. الفعاليات لا تُنقذ لعبة حلقتها الأساسية مملّة.¦Start once players already come back on their own. Events cannot save a game whose core loop is dull."
+ },
+ "Velocity": {
+  "title": "ما معنى Velocity في الألعاب؟ السرعة المتّجهة بمثال¦What Is Velocity in Games? A Simple Example",
+  "answer": "السرعة المتّجهة رقمان في الألعاب ثنائية الأبعاد: كم يتحرّك الجسم أفقيًّا في الثانية، وكم يتحرّك عموديًّا. في كل إطار تضيف اللعبة هذه السرعة إلى مكان الجسم، فيبدو متحرّكًا.¦In a 2D game, velocity is two numbers: how far an object moves sideways each second, and how far it moves up or down. Every frame, the game adds that velocity to the object's position, and so it appears to move.",
+  "example": "الموضع = الموضع + السرعة × زمن الإطار. سرعة أفقية 200 تعني 200 بكسل إلى اليمين كل ثانية، و-200 تعني إلى اليسار.¦position = position + velocity × delta time. A sideways velocity of 200 means 200 pixels to the right every second; -200 means to the left.",
+  "when": "استعملها في كل ما يتحرّك: المشي، والقفز، والرصاص. للقفز أعطِ سرعة إلى الأعلى مرّة واحدة، ودع الجاذبية تنقصها في كل إطار.¦Use it for anything that moves: walking, jumping, bullets. To jump, give an upward velocity once and let gravity reduce it every frame."
+ },
+ "Session Length": {
+  "title": "ما معنى طول الجلسة (Session Length) في الألعاب؟¦What Is Average Session Length in Games?",
+  "answer": "طول الجلسة هو الوقت بين فتح اللعبة وإغلاقها. ومتوسّطه يساوي مجموع وقت اللعب مقسومًا على عدد الجلسات.¦Session length is the time between opening the game and closing it. The average is total play time divided by the number of sessions.",
+  "example": "لعب الناس اليوم 1000 دقيقة في 200 جلسة، فمتوسّط الجلسة 5 دقائق.¦People played 1,000 minutes today over 200 sessions, so the average session is 5 minutes.",
+  "when": "قارنه بنوع لعبتك وبنسختك السابقة، لا برقم عامّ. الجلسة القصيرة ليست عيبًا إن كان اللاعب يعود مرّات في اليوم.¦Compare it with your genre and your own last version, not with a general number. A short session is fine if the player returns several times a day."
+ },
+ "Delta Time": {
+  "title": "ما معنى زمن الإطار (Delta Time) في الألعاب؟¦What Is Delta Time in Games?",
+  "answer": "زمن الإطار هو الثواني التي مرّت منذ الإطار السابق. تضرب فيه كل سرعة، فيقطع البطل المسافة نفسها في الثانية على هاتف بطيء وعلى هاتف سريع.¦Delta time is the number of seconds since the previous frame. You multiply every speed by it, so the hero covers the same distance per second on a slow phone and on a fast one.",
+  "example": "عند 60 إطارًا في الثانية يكون نحو 0.016، وعند 30 يكون نحو 0.033. سرعة 300 تعطي نحو 5 بكسل في الإطار الأوّل و10 في الثاني، والنتيجة 300 في الثانية في الحالتين.¦At 60 frames per second it is about 0.016, and at 30 about 0.033. A speed of 300 moves about 5 pixels per frame in the first case and 10 in the second: 300 per second either way.",
+  "when": "استعمله في الحركة والمؤقّتات. إن صارت لعبتك أسرع على شاشة 120 إطارًا، فالسبب غالبًا سرعة لم تُضرب فيه.¦Use it for movement and timers. If your game runs faster on a 120 Hz screen, the usual cause is a speed that was not multiplied by it."
+ },
+ "Defold": {
+  "title": "ما هو Defold؟ محرّك ألعاب مجاني وخفيف¦What Is Defold? A Free, Lightweight Game Engine",
+  "answer": "Defold محرّك ألعاب مجاني يُكتب منطقه بلغة Lua. يُعرف بصغر حجم الألعاب الناتجة، ويركّز على الألعاب ثنائية الأبعاد مع دعم للأبعاد الثلاثة، ويصدّر إلى الهاتف والويب والحاسوب.¦Defold is a free game engine whose logic is written in Lua. It is known for small game builds, is mostly used for 2D while also supporting 3D, and exports to mobile, web and desktop.",
+  "example": "لعبة ألغاز صغيرة للمتصفّح يجب أن تُفتح في ثوانٍ على اتّصال ضعيف.¦A small puzzle game for the browser that must open within seconds on a weak connection.",
+  "when": "اختره حين يكون حجم اللعبة وسرعة فتحها أهمّ من كثرة الدروس والإضافات، فمجتمعه أصغر من مجتمع Unity وGodot.¦Pick it when build size and loading speed matter more than having many tutorials and add-ons, since its community is smaller than Unity's or Godot's."
+ },
+ "Core Loop": {
+  "title": "ما معنى الحلقة الأساسية (Core Loop) في الألعاب؟¦What Is a Core Loop in Games?",
+  "answer": "الحلقة الأساسية هي الأفعال القليلة التي يكرّرها اللاعب طوال اللعبة: يفعل شيئًا، فينال مكافأة، فيصير أقوى أو أبعد، ثم يعيد. كل ما عداها يخدمها.¦The core loop is the handful of actions a player repeats for the whole game: do something, get a reward, become stronger or go further, and do it again. Everything else serves it.",
+  "example": "لعبة مزرعة: ازرع، ثم احصد، ثم بِع، ثم اشترِ بذورًا أفضل، ثم ازرع من جديد.¦A farming game: plant, harvest, sell, buy better seeds, then plant again.",
+  "when": "ارسمها في 3 أو 4 خطوات قبل كتابة أيّ كود، وجرّبها بمربّعات بسيطة. إن لم ترغب في تكرارها عشر مرّات فغيّرها.¦Draw it in 3 or 4 steps before writing any code, and test it with plain boxes. If you do not want to repeat it ten times, change it."
+ },
+ "God Rays": {
+  "title": "ما معنى أشعّة الضوء (God Rays) في الألعاب؟¦What Are God Rays in Games?",
+  "answer": "أشعّة الضوء حزم مرئية تظهر حين يمرّ ضوء قويّ من فتحة ويصيب غبارًا أو ضبابًا في الهواء. تعطي المشهد عمقًا، وتوجّه العين إلى مصدر الضوء.¦God rays are visible beams that appear when strong light passes through a gap and hits dust or mist in the air. They add depth to a scene and lead the eye to the light.",
+  "example": "غابة في الصباح: تنزل الحزم بين الأغصان وتقع على الباب الذي يجب أن يجده اللاعب.¦A forest in the morning: beams fall between the branches and land on the door the player must find.",
+  "when": "استعملها في لحظات قليلة مهمّة. حسابها الحقيقي ثقيل على الهواتف، والبديل صورة شفّافة مائلة تتحرّك ببطء.¦Save them for a few important moments. Computing them for real is heavy on phones; a slanted transparent picture that moves slowly is the light alternative."
+ },
+ "Phaser": {
+  "title": "ما هو Phaser؟ مكتبة ألعاب المتصفّح¦What Is Phaser? The Browser Game Framework",
+  "answer": "Phaser إطار عمل مجاني ومفتوح المصدر لصنع ألعاب ثنائية الأبعاد تعمل في المتصفّح، بلغة JavaScript أو TypeScript. يعطيك الصور والحركة والفيزياء والأصوات والتحكّم جاهزة، وأنت تكتب قواعد لعبتك.¦Phaser is a free, open-source framework for making 2D games that run in the browser, using JavaScript or TypeScript. It gives you images, animation, physics, sound and input ready-made, and you write the rules of your game.",
+  "example": "لعبة قفز تُفتح من رابط واحد على الهاتف والحاسوب، بلا تثبيت.¦A jumping game that opens from one link on a phone or a computer, with nothing to install.",
+  "when": "اختره لألعاب الويب وللعمل مع الذكاء الاصطناعي، لأنّ المشروع كلّه ملفّات كود. وإن أردت محرّرًا مرئيًّا تسحب فيه العناصر فانظر إلى Godot أو Construct.¦Pick it for web games and for working with AI, because the whole project is code files. If you want a visual editor where you drag things around, look at Godot or Construct."
+ },
+ "Hit Flash": {
+  "title": "ما معنى وميض الضربة (Hit Flash) في الألعاب؟¦What Is a Hit Flash in Games?",
+  "answer": "وميض الضربة أن يصير لون العدو أبيض أو أحمر لجزء من الثانية حين يُصاب. يفهم اللاعب فورًا أنّ ضربته وصلت، دون أن يقرأ رقمًا.¦A hit flash turns an enemy white or red for a fraction of a second when it is hit. The player knows at once that the blow landed, without reading a number.",
+  "example": "يضرب اللاعب الزعيم، فيبيضّ جسمه نحو عُشر ثانية ثم يعود إلى لونه.¦The player strikes the boss, its body turns white for about a tenth of a second, then goes back to normal.",
+  "when": "أضِفه إلى كل ما يمكن ضربه، ومعه صوت قصير. واجعله هادئًا إن تكرّر بسرعة، لأنّ الوميض المتتابع يضرّ بعض اللاعبين.¦Add it to everything that can be hit, together with a short sound. Keep it gentle if it repeats quickly, because rapid flashing can harm some players."
+ },
+ "Vignette": {
+  "title": "ما معنى التعتيم الطرفي (Vignette) في الألعاب؟¦What Is a Vignette in Games?",
+  "answer": "التعتيم الطرفي تدرّج داكن عند حوافّ الشاشة يترك الوسط مضيئًا. يركّز النظر على المهمّ، ويعطي المشهد جوًّا سينمائيًّا.¦A vignette is a dark gradient around the edges of the screen that leaves the centre bright. It focuses the eye on what matters and gives the scene a cinematic mood.",
+  "example": "حين تقلّ صحّة اللاعب تحمرّ الأطراف وتنبض، فيشعر بالخطر دون أن ينظر إلى شريط الصحّة.¦When the player's health is low the edges turn red and pulse, so they feel the danger without looking at the health bar.",
+  "when": "استعمله خفيفًا في اللعب العادي، وأقوى في الخطر أو المشاهد القصصية. إن لاحظه اللاعب طوال الوقت فهو أكثر من اللازم.¦Keep it light during normal play, and stronger for danger or story scenes. If the player notices it all the time, it is too much."
+ },
+ "LocalScript": {
+  "title": "ما هو LocalScript في روبلوكس؟¦What Is a LocalScript in Roblox?",
+  "answer": "سكربت LocalScript كود في روبلوكس يعمل على جهاز اللاعب لا على الخادم. يناسب ما يراه اللاعب وحده ويحتاج إلى استجابة فورية: الواجهة، والكاميرا، وقراءة الأزرار.¦A LocalScript is Roblox code that runs on the player's own device, not on the server. It suits things only that player sees and that must react at once: the interface, the camera and reading buttons.",
+  "example": "يضغط اللاعب زرّ الشراء، فيرسل LocalScript طلبًا عبر RemoteEvent، ثم يتأكّد الخادم من الرصيد ويعطيه السلعة.¦The player taps Buy, the LocalScript sends a request through a RemoteEvent, then the server checks the balance and gives the item.",
+  "when": "ضعه في StarterPlayerScripts أو StarterGui. لا تجعله يقرّر النقود أو الضرر أو الفوز، فهذه قرارات الخادم.¦Put it in StarterPlayerScripts or StarterGui. Never let it decide money, damage or winning; those are the server's decisions."
+ },
+ "Rate Limit": {
+  "title": "ما معنى حدّ المعدّل (Rate Limit) في روبلوكس؟¦What Is a Rate Limit in Roblox Games?",
+  "answer": "حدّ المعدّل قاعدة على الخادم تقول: لا يُقبل من اللاعب أكثر من عدد معيّن من الطلبات في مدّة معيّنة. تحمي اللعبة من الغشّ ومن الضغط الزائد.¦A rate limit is a rule on the server that says: accept no more than a set number of requests from one player in a set time. It protects the game from cheating and from overload.",
+  "example": "زرّ الهجوم يُقبل مرّتين في الثانية على الأكثر، حتى لو أرسل برنامج غشّ مئات الطلبات.¦The attack button is accepted twice a second at most, even if a cheat program sends hundreds of requests.",
+  "when": "ضعه على كل RemoteEvent يغيّر شيئًا مهمًّا، ولكل لاعب على حدة. الانتظار المكتوب في جهاز اللاعب وحده لا يكفي، لأنّ الغشّاش يتجاوزه.¦Put one on every RemoteEvent that changes something important, counted separately for each player. A wait written only on the player's device is not enough, because a cheater can skip it."
+ },
+ "D-pad": {
+  "title": "ما معنى D-pad؟ أزرار الاتّجاهات في الألعاب¦What Is a D-pad on a Controller?",
+  "answer": "كلمة D-pad اختصار Directional Pad، أي لوحة الاتّجاهات: أربعة أزرار على شكل صليب في يد التحكّم أو على الشاشة. كل ضغطة تعني خطوة واضحة في اتّجاه واحد، بخلاف العصا التي تعطي درجات كثيرة.¦D-pad is short for directional pad: four buttons in a cross on a controller or on the screen. Each press is one clear step in one direction, unlike a stick, which gives many degrees.",
+  "example": "في لعبة ألغاز على خانات، ضغطة واحدة إلى اليمين تنقل القطعة خانة واحدة بالضبط.¦In a grid puzzle, one press to the right moves the piece exactly one cell.",
+  "when": "استعملها للقوائم وألعاب الخانات والقتال. أمّا الحركة الحرّة في عالم ثلاثي الأبعاد فالعصا أريح لها.¦Use it for menus, grid games and fighting games. For free movement in a 3D world, a stick is more comfortable."
+ },
+ "Core Shadow": {
+  "title": "ما معنى الظلّ الذاتي (Core Shadow) في الرسم؟¦What Is a Core Shadow in Art and Lighting?",
+  "answer": "الظلّ الذاتي هو الشريط الأغمق على الجسم نفسه، حيث ينحني السطح بعيدًا عن الضوء. هو ما يجعل الدائرة تبدو كرة. ويختلف عن الظلّ الساقط الذي يقع على الأرض.¦The core shadow is the darkest band on the object itself, where the surface turns away from the light. It is what makes a circle look like a ball. It is different from the cast shadow, which falls on the ground.",
+  "example": "كرة مضاءة من اليسار: نقطة لمعان، ثم لون فاتح، ثم الظلّ الذاتي، ثم ضوء خافت منعكس عند الحافّة اليمنى.¦A ball lit from the left: a highlight, then a light tone, then the core shadow, then faint reflected light near the right edge.",
+  "when": "اذكره حين تبدو شخصيتك مسطّحة. اطلب مصدر ضوء واحدًا واضحًا وظلًّا ذاتيًّا ناعمًا في الجهة المقابلة.¦Mention it when your character looks flat. Ask for one clear light source and a soft core shadow on the opposite side."
+ },
+ "Low-poly": {
+  "title": "ما معنى Low-poly؟ أسلوب قليل المضلّعات في الألعاب¦What Is Low-Poly Art in Games?",
+  "answer": "أسلوب Low-poly يصنع المجسّمات من عدد قليل من المثلّثات، فتظهر أسطحها كأوجه مقصوصة. بدأ لأنّ الأجهزة كانت ضعيفة، وصار اليوم اختيارًا فنّيًّا.¦Low-poly art builds 3D models from a small number of triangles, so their surfaces show as cut facets. It began because old machines were weak, and today it is a style chosen on purpose.",
+  "example": "شجرة من مخروطين وأسطوانة، ولكل وجه لون واحد بلا خامات مرسومة.¦A tree made of two cones and a cylinder, with one colour per facet and no painted textures.",
+  "when": "يناسب الفرق الصغيرة وألعاب الهاتف. سرّ جماله في الألوان والإضاءة، فحدّد لوحة ألوان قبل المجسّمات.¦It suits small teams and mobile games. Its beauty comes from colour and light, so choose a palette before the models."
+ },
+ "A-Pose": {
+  "title": "ما معنى وقفة A (A-Pose)؟ والفرق بينها وبين T-Pose¦What Is an A-Pose? A-Pose vs T-Pose",
+  "answer": "وقفة A وضع البداية الذي تُصنع به الشخصية ثلاثية الأبعاد قبل تحريكها: الذراعان مائلتان إلى الأسفل نحو 45 درجة. في وقفة T تكون الذراعان ممدودتين أفقيًّا.¦An A-pose is the starting stance a 3D character is modelled in before it is animated: the arms point down at about 45 degrees. In a T-pose the arms stretch straight out to the sides.",
+  "example": "شخصية تقف معظم الوقت وذراعاها إلى الأسفل: كتفاها أنظف من وقفة A، لأنّ المجسّم لا ينثني كثيرًا.¦A character that mostly stands with its arms down has cleaner shoulders from an A-pose, because the mesh bends less.",
+  "when": "اطلبها لأغلب الشخصيات البشرية. واطلب وقفة T إن كانت أداة التحريك الآلي تشترطها.¦Ask for it for most human characters. Ask for a T-pose if your auto-rigging tool requires one."
+ },
+ "Lobby": {
+  "title": "ما معنى غرفة الانتظار (Lobby) في الألعاب؟¦What Is a Lobby in Games?",
+  "answer": "غرفة الانتظار شاشة يجتمع فيها اللاعبون قبل المباراة: يرون من انضمّ، ويختارون الشخصية أو الفريق، ويعلن كلٌّ منهم أنّه جاهز.¦A lobby is the screen where players gather before a match: they see who has joined, choose a character or a team, and mark themselves ready.",
+  "example": "أربع خانات: ثلاث فيها أسماء وعلامة خضراء، والرابعة فيها زرّ «ادعُ صديقًا».¦Four slots: three with names and a green mark, and the fourth with an “Invite a friend” button.",
+  "when": "تحتاج إليها حين يلعب الأصدقاء معًا. وفي المباريات السريعة مع غرباء اجعلها قصيرة، مع عدّاد يبدأ وحده.¦You need one when friends play together. For quick matches with strangers keep it short, with a countdown that starts by itself."
+ }
+}
