@@ -145,3 +145,8 @@ main .grid .card .meta{padding:0 6px}
   .tabbar{left:50%;right:auto;width:460px;transform:translateX(-50%);bottom:16px;border-radius:22px;box-shadow:0 4px 0 var(--shade),0 0 0 1px var(--line);padding-bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){.pbar i{transition:none}}
+
+/* the step numbers of "Your first complete game": one count across its four grids */
+#first-game{counter-reset:fg}
+.grid[data-g^="fg"] .card{counter-increment:fg}
+.grid[data-g^="fg"] .card h4::before{content:counter(fg);display:inline-block;min-width:22px;height:22px;margin-inline-end:7px;padding:0 5px;border-radius:11px;background:var(--gold);color:#3A1D45;font:700 12px/22px var(--display);text-align:center;vertical-align:2px}

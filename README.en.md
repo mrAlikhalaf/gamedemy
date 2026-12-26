@@ -33,7 +33,7 @@ It is free and open source, in Arabic and English, and designed for phones first
 
 ## What is inside
 
-- **More than 900 terms** in 26 chapters, each with its own page and an original drawing.
+- **More than 900 terms** in 30 chapters, each with its own page and an original drawing.
 - **One map** that puts the chapters in the order a game is made, from the idea to the store.
 - **A ready phrase for every term**, and a "My brief" page that collects the phrases you picked into one prompt.
 - **Live 3D scenes** the reader controls: the robot, the camera, the lighting and the motion.
@@ -49,16 +49,16 @@ It is free and open source, in Arabic and English, and designed for phones first
 
 ## The chapter map
 
-There are 26 chapters in 7 worlds, in the order a game is made:
+There are 30 chapters in 7 worlds, in the order a game is made:
 
 | World | Chapters |
 | --- | --- |
-| 1. Start here | Step-by-step guides, Game engines |
+| 1. Start here | Step-by-step guides, Your first complete game, Game engines, Game jams and fast prototypes |
 | 2. Working with AI | Working with AI, Prompt patterns, AI tools |
 | 3. Idea and planning | Game genres, Game design, Level design, Working documents |
 | 4. Art | Art styles, Characters, Environment, 3D models, Lighting, Camera, Colours |
 | 5. Interface and feel | Interface, Motion, Audio |
-| 6. Build and test | Delivery files, Tech, Testing |
+| 6. Build and test | Delivery files, Tech, Enemy AI, Roblox for beginners, Testing |
 | 7. Launch and growth | Store and launch, Monetization, Metrics, Running the live game |
 
 ## Who it is for
