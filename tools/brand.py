@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Draw the brand files into src/img/: icons from the approved logo and one share image per language.
-Run after the logo or the counts change:  python3 tools/brand.py   (needs Playwright and Chrome, like the full build)"""
-import json, os, sys
+"""Draw the brand files into src/img/: icons from the approved logo, one share image per language and one per chapter (src/img/share/).
+Run after the logo, a chapter title or a chapter cover changes:  python3 tools/brand.py   (needs Playwright and Chrome, like the full build)"""
+import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from build import ROOT, SITE, read, write, Tr  # noqa: E402
@@ -51,7 +51,31 @@ def share(lang, data):
             '%s<svg class="bot" viewBox="0 0 120 120"><use href="#robot"/></svg></div></body></html>') % (
         lang, 'rtl' if lang == 'ar' else 'ltr', FONT, ROBOT, 'end' if lang == 'ar' else 'start', read('src/shell/defs.html'), icon(),
         T('صناعة الألعاب¦Making games'), T('بالذكاء الاصطناعي¦with AI'),
-        T('قاموس المبتدئين: %d فصلًا و %d مصطلحًا بالصور.¦The beginner\'s dictionary: %d chapters and %d terms in pictures.') % (len(data['chapters']), n_terms), nodes)
+        T('قاموس المبتدئين: أكثر من %d مصطلح بالصور.¦The beginner\'s dictionary: more than %d terms in pictures.') % (n_terms // 100 * 100), nodes)
+
+
+def share_chapter(lang, ch, covers):
+    """One chapter: its name beside its whole cover (never cropped), standing on the road of the map."""
+    T = Tr(lang).s
+    svg = covers[ch['id']]['svg'] if ch['id'] in covers else ''
+    cv = '<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice">%s</svg>' % svg if svg else prerender.strip_ids(ch['cover'])
+    road = 'M250 -40C250 90 120 120 190 315C260 510 330 560 300 680'
+    line = '<path d="%s" fill="none" stroke="%%s" stroke-width="%%s" stroke-linecap="round" %%s/>' % road
+    return ('<!DOCTYPE html><html lang="%s" dir="%s"><meta charset="utf-8"><style>%s%s'
+            "*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;position:relative;background:linear-gradient(#FFCFA8,#FFE9D6 70%%,#FFF6EE);color:#3A1D45;font-family:'Plex'}"
+            ".t{position:absolute;inset-inline-start:64px;top:0;height:630px;width:530px;display:flex;flex-direction:column;justify-content:center}"
+            ".lk{display:flex;align-items:center;gap:14px;direction:ltr;justify-content:flex-%s}.lk svg{width:64px;height:64px}.lk b{font:700 40px 'Alexandria'}.lk i{font-style:normal;color:#C2410C}"
+            "h1{font:700 70px/1.28 'Alexandria';margin-top:36px;color:#A3320B;text-wrap:balance}p{font:500 29px/1.55 'Plex';color:#6A4A6E;margin-top:18px}"
+            ".m{position:absolute;inset-inline-end:0;top:0;width:580px;height:630px}.m>svg.rd{position:absolute;left:60px;top:0;width:420px;height:630px}"
+            ".c{position:absolute;left:44px;top:114px;width:492px;height:412px;border:10px solid #fff;border-radius:44px;overflow:hidden;background:#20264A;box-shadow:0 12px 0 rgba(58,29,69,.16)}"
+            ".c .board{width:100%%;height:100%%}.c svg{width:100%%;height:100%%;display:block}.c svg[viewBox='0 0 120 120']{padding:22px}"
+            '</style><body>%s<div class="t"><div class="lk">%s<b>Game<i>demy</i></b></div><h1>%s</h1><p>%s</p></div>'
+            '<div class="m"><svg class="rd" viewBox="0 0 420 630">%s</svg><div class="c">%s</div></div>'
+            "<script>var h=document.querySelector('h1'),s=70;document.fonts.ready.then(function(){while(s>40&&(h.offsetHeight>s*1.28*2+4||h.scrollWidth>h.clientWidth)){s-=2;h.style.fontSize=s+'px'}})</script></body></html>") % (
+        lang, 'rtl' if lang == 'ar' else 'ltr', FONT, ROBOT, 'end' if lang == 'ar' else 'start', read('src/shell/defs.html'), icon(),
+        ch['title'].replace('Step-by-step', '<span style="white-space:nowrap">Step-by-step</span>'),
+        T('شرح مبسّط بالصور للمبتدئين في صناعة الألعاب بالذكاء الاصطناعي¦A simple picture guide for beginners making games with AI'),
+        line % ('#fff', 46, '') + line % ('#FF7A59', 28, '') + line % ('#fff', 4, 'stroke-dasharray="3 18"'), cv)
 
 
 def main():
@@ -73,6 +97,17 @@ def main():
             pg.wait_for_timeout(400)
             pg.screenshot(path=os.path.join(ROOT, 'src', 'img', 'share-%s.png' % lang))
             pg.close()
+        out = os.path.join(ROOT, 'src', 'img', 'share')
+        shutil.rmtree(out, ignore_errors=True)
+        os.makedirs(out)
+        covers = json.loads(read('content/covers.json'))
+        pg = b.new_page(viewport={'width': 1200, 'height': 630})
+        for lang in SITE['langs']:
+            for ch in json.loads(read('snapshots/%s.json' % lang))['chapters']:
+                write('build/_brand.html', share_chapter(lang, ch, covers))
+                pg.goto('file://' + tmp)
+                pg.wait_for_timeout(250)
+                pg.screenshot(path=os.path.join(out, '%s-%s.jpg' % (ch['id'], lang)), type='jpeg', quality=88)
         b.close()
     os.remove(tmp)
     print('src/img:', ', '.join(sorted(os.listdir(os.path.join(ROOT, 'src', 'img')))))

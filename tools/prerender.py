@@ -52,10 +52,12 @@ def version():
     h = hashlib.sha1((build.css() + build.js_site() + read('src/js3d/scenes.js')).encode('utf8'))
     for l in SITE['langs']:
         h.update(read('snapshots/%s.json' % l).encode('utf8'))
-    for d in ('img', 'vendor'):
+    for d in ('img', 'img/share', 'vendor'):
         for f in sorted(os.listdir(os.path.join(ROOT, 'src', d))):
-            with open(os.path.join(ROOT, 'src', d, f), 'rb') as fh:
-                h.update(fh.read())
+            path = os.path.join(ROOT, 'src', d, f)
+            if os.path.isfile(path):
+                with open(path, 'rb') as fh:
+                    h.update(fh.read())
     return h.hexdigest()[:8]
 
 
@@ -70,6 +72,8 @@ EXTRACT = r"""
   function txt(s){return (s||'').replace(/\s+/g,' ').trim();}
   function clean(el){var c=el.cloneNode(true);c.querySelectorAll('.act,.chnav,.rdc').forEach(function(n){n.remove();});
     c.querySelectorAll('.card').forEach(function(n){n.removeAttribute('tabindex');n.removeAttribute('role');n.classList.remove('picked');});return c;}
+  // the text of an element without its English tag, which always stands last (the title may hold the same word earlier)
+  function less(t,s){var i=s?t.lastIndexOf(s):-1;return i<0?t:t.slice(0,i)+t.slice(i+s.length);}
   var out=[];
   document.querySelectorAll('#main .ch:not(.util)').forEach(function(sec,ci){
     var seen={},slugs={},terms=[],blocks=[],bmap=new Map(),labels=[],hosts=[];
@@ -90,14 +94,14 @@ EXTRACT = r"""
       labels.push(label);hosts.push(host);
     }
     sec.querySelectorAll('.en').forEach(function(s){if(s.closest('h2'))return;var host=s.parentNode,name;
-      if(host.tagName==='LI'){var b=host.querySelector('b');name=b?b.textContent:'';}else name=host.textContent.replace(s.textContent,'');
+      if(host.tagName==='LI'){var b=host.querySelector('b');name=b?b.textContent:'';}else name=less(host.textContent,s.textContent);
       add(s.textContent,name,host,s);});
-    sec.querySelectorAll('.chip small, .opt small').forEach(function(s){add(s.textContent,s.parentNode.textContent.replace(s.textContent,''),s.parentNode,s);});
+    sec.querySelectorAll('.chip small, .opt small').forEach(function(s){add(s.textContent,less(s.parentNode.textContent,s.textContent),s.parentNode,s);});
     if(alt){var a=alt[ci]||[];terms.forEach(function(t,i){if(a[i]&&a[i]!==t.en){labels[i].textContent=a[i];labels[i].setAttribute('lang','ar');labels[i].setAttribute('dir','rtl');t.alt=a[i];}});}
     var bh=blocks.map(function(b){var c=clean(b);if(b.classList.contains('card')){var bd=c.querySelector('.board');return bd?bd.outerHTML:'';}return c.outerHTML;});
     terms.forEach(function(t,i){if(!t.card)return;var h=hosts[i],n=h.firstChild;if(n&&n.nodeType===3){var a2=document.createElement('a');a2.className='tl';a2.setAttribute('href','@@'+t.slug+'/');a2.textContent=n.textContent.trim();h.replaceChild(a2,n);h.insertBefore(document.createTextNode(' '),a2.nextSibling);}});
     var h2=sec.querySelector('h2'),e2=h2.querySelector('.en'),intro=sec.querySelector('.ch-head p');
-    out.push({id:sec.id,title:txt(h2.textContent.replace(e2?e2.textContent:'','')),en:e2?txt(e2.textContent):'',intro:intro?txt(intro.textContent):'',
+    out.push({id:sec.id,title:txt(less(h2.textContent,e2?e2.textContent:'')),en:e2?txt(e2.textContent):'',intro:intro?txt(intro.textContent):'',
       html:clean(sec).innerHTML,terms:terms,blocks:bh,cover:(function(){var b=sec.querySelector('.card .board')||sec.querySelector('.board');return b?clean(b).outerHTML:'';})()});
   });
   var sug=["t-outline","t-side","p-limited","p-contrast","p-uirules","lab-ease","p-btn"].map(function(id){var el=document.getElementById(id);return el?el.getAttribute('data-p'):'';}).filter(Boolean);
@@ -190,9 +194,13 @@ class Site:
                     '<meta property="og:description" content="%s">\n<meta property="og:locale" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (
                         esc(title), esc(desc[:200]), {'ar': 'ar_AR', 'en': 'en_US'}.get(lang, lang)))
         if SITE.get('site_url'):
-            head.append('<meta property="og:url" content="%s">\n<meta property="og:image" content="%sassets/img/share-%s.png%s">\n'
+            # a chapter and its terms share the picture of the chapter (tools/brand.py), every other page the general one
+            shot = 'share/%s-%s.jpg' % (cur, lang)
+            if not cur or not os.path.isfile(os.path.join(ROOT, 'src', 'img', shot)):
+                shot = 'share-%s.png' % lang
+            head.append('<meta property="og:url" content="%s">\n<meta property="og:image" content="%sassets/img/%s%s">\n'
                         '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' % (
-                            clean(SITE['site_url'].rstrip('/') + '/' + rel), SITE['site_url'].rstrip('/') + '/', lang, V))
+                            clean(SITE['site_url'].rstrip('/') + '/' + rel), SITE['site_url'].rstrip('/') + '/', shot, V))
         head.append('<link rel="stylesheet" href="%sassets/site.css%s">\n</head>\n' % (root, V))
         bottom = self.bottom
         for k, v in UTIL.items():
